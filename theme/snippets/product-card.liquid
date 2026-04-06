@@ -2,13 +2,13 @@
   Reusable product card.
   @param product     — product object
   @param card_style  — 'bordered' or 'flat'
-  @param scheme      — 'light' or 'dark'
   @param show_badge  — show sale badge (boolean)
   @param show_atc    — show add to cart button (boolean)
+  @param quick_add   — show quick-add button (boolean)
   @param ratio       — image aspect ratio ('4/3', '1/1', '3/4')
 {%- endcomment -%}
 
-<div class="pcard pcard--{{ card_style }} pcard--{{ scheme }}">
+<div class="pcard pcard--{{ card_style }}">
   <a href="{{ product.url }}" class="pcard__image-link">
     <div class="pcard__image" style="aspect-ratio:{{ ratio | default: '4/3' }};">
       {% if show_badge and product.compare_at_price > product.price %}
@@ -16,9 +16,14 @@
         <span class="pcard__badge">{{ disc }}% OFF</span>
       {% endif %}
       {% if product.featured_image %}
-        {{ product.featured_image | image_url: width: 600 | image_tag: loading: 'lazy', class: 'pcard__img' }}
+        {{ product.featured_image | image_url: width: 600 | image_tag: loading: 'lazy', class: 'pcard__img', sizes: '(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw' }}
       {% else %}
         <svg class="pcard__placeholder-icon" fill="none" stroke="currentColor" stroke-width="1" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="2"/><path d="M7 2v20M17 2v20M2 12h20"/></svg>
+      {% endif %}
+      {% if quick_add and product.available %}
+        <button type="button" class="pcard__quick-add" data-quick-add="{{ product.url }}" aria-label="{{ 'products.product.quick_add' | t }}">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        </button>
       {% endif %}
     </div>
   </a>

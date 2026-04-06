@@ -14,6 +14,10 @@ import { init as initGallery } from '@theme/product-gallery';
 import { init as initFilters } from '@theme/collection-filters';
 import { init as initPlCarousel } from '@theme/product-list-carousel';
 import { init as initPredictiveSearch } from '@theme/predictive-search';
+import { init as initRecentlyViewed } from '@theme/recently-viewed';
+import { init as initStickyAtc } from '@theme/sticky-atc';
+import { init as initQuickAdd } from '@theme/quick-add';
+import { init as initViewTransitions } from '@theme/view-transitions';
 
 function init() {
   initHeader();
@@ -24,6 +28,10 @@ function init() {
   initFilters();
   initPlCarousel();
   initPredictiveSearch();
+  initRecentlyViewed();
+  initStickyAtc();
+  initQuickAdd();
+  initViewTransitions();
 }
 
 onDocumentReady(init);

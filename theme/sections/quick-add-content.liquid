@@ -1,0 +1,56 @@
+<div class="quick-add">
+  <div class="quick-add__media">
+    {% if product.featured_image %}
+      {{ product.featured_image | image_url: width: 400 | image_tag: loading: 'lazy', class: 'quick-add__img' }}
+    {% endif %}
+  </div>
+
+  <div class="quick-add__info">
+    <h3 class="quick-add__title">{{ product.title }}</h3>
+
+    <div class="quick-add__prices">
+      <span class="quick-add__price">{{ product.price | money }}</span>
+      {% if product.compare_at_price > product.price %}
+        <span class="quick-add__compare">{{ product.compare_at_price | money }}</span>
+      {% endif %}
+    </div>
+
+    {% form 'product', product %}
+      {% if product.variants.size > 1 %}
+        {% for option in product.options_with_values %}
+          <label class="quick-add__label">{{ option.name }}</label>
+          <select name="id" class="quick-add__select">
+            {% for variant in product.variants %}
+              <option value="{{ variant.id }}"
+                      {% if variant == product.selected_or_first_available_variant %}selected{% endif %}>
+                {{ variant.title }} — {{ variant.price | money }}
+              </option>
+            {% endfor %}
+          </select>
+        {% endfor %}
+      {% else %}
+        <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+      {% endif %}
+
+      <button type="submit" class="btn btn-outline btn-full quick-add__submit"
+              data-adding="{{ 'products.product.adding_to_cart' | t }}"
+              data-added="{{ 'products.product.added_to_cart' | t }}"
+              {% unless product.selected_or_first_available_variant.available %}disabled{% endunless %}>
+        {% if product.selected_or_first_available_variant.available %}
+          {{ 'products.product.add_to_cart' | t }}
+        {% else %}
+          {{ 'products.product.sold_out' | t }}
+        {% endif %}
+      </button>
+    {% endform %}
+
+    <a href="{{ product.url }}" class="quick-add__view-link">{{ 'products.product.view_full_details' | t }}</a>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "t:sections.quick_add_content.name",
+  "settings": []
+}
+{% endschema %}

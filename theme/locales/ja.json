@@ -288,6 +288,14 @@
     "blog_post_date": "日付",
     "blog_post_description": "ブログ記事の内容の抜粋"
   },
+  "password": {
+    "days": "日",
+    "hours": "時間",
+    "minutes": "分",
+    "seconds": "秒",
+    "enter_with_password": "パスワードで入る",
+    "newsletter_success": "ご登録ありがとうございます！"
+  },
   "products": {
     "product": {
       "add_to_cart": "カートに追加する",
@@ -303,6 +311,9 @@
       "quantity_maximum": "最大{{ maximum }}",
       "in_cart": "カート内",
       "default_title": "デフォルトのタイトル",
+      "quick_add": "クイック追加",
+      "view_full_details": "商品の詳細を見る",
+      "variant": "バリエーション",
       "sticky_add_to_cart": "クイック「カートに追加」バー"
     }
   },

@@ -18,7 +18,7 @@
   assign pr = section.settings.padding_right
 -%}
 
-<div class="pdp" style="padding:{{ pt }}px {{ pr }}px {{ pb }}px {{ pl }}px;">
+<div class="pdp" data-product-handle="{{ product.handle }}" style="padding:{{ pt }}px {{ pr }}px {{ pb }}px {{ pl }}px;">
   <div class="{% unless full_width %}page-width{% endunless %}" style="padding-top:1.5rem;padding-bottom:1.5rem;">
     {% if section.settings.show_breadcrumb %}
       {% render 'breadcrumbs' %}
@@ -123,7 +123,7 @@
                     </div>
                   {% endif %}
 
-                  <button type="submit" class="btn btn-outline btn-full" style="height:3.5rem;margin-bottom:.75rem;letter-spacing:.2em;"
+                  <button type="submit" class="btn btn-outline btn-full" data-atc-button style="height:3.5rem;margin-bottom:.75rem;letter-spacing:.2em;"
                           data-adding="{{ 'products.product.adding_to_cart' | t }}"
                           data-added="{{ 'products.product.added_to_cart' | t }}"
                           {% unless product.selected_or_first_available_variant.available %}disabled{% endunless %}>
@@ -159,7 +159,7 @@
               <details class="pdp__collapsible" {{ block.shopify_attributes }}>
                 <summary class="pdp__collapsible-header">
                   <span>{{ block.settings.heading }}</span>
-                  <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"/></svg>
+                  {%- render 'icon', name: 'chevron-down', size: 16 -%}
                 </summary>
                 <div class="pdp__collapsible-body">
                   {% if block.settings.content_source == 'description' %}
@@ -180,6 +180,36 @@
       </div>
     </div>
   </div>
+
+  {%- if section.settings.enable_sticky_atc -%}
+    <div class="sticky-atc" data-sticky-atc>
+      <div class="page-width sticky-atc__inner">
+        <div class="sticky-atc__info">
+          <p class="sticky-atc__title">{{ product.title }}</p>
+          <p class="sticky-atc__price">
+            {{ product.selected_or_first_available_variant.price | money }}
+            {% if product.compare_at_price > product.price %}
+              <s class="sticky-atc__compare">{{ product.compare_at_price | money }}</s>
+            {% endif %}
+          </p>
+        </div>
+        {% if product.variants.size > 1 %}
+          <select class="sticky-atc__select" data-sticky-variant aria-label="{{ 'products.product.variant' | t }}">
+            {% for variant in product.variants %}
+              <option value="{{ variant.id }}"
+                      {% if variant == product.selected_or_first_available_variant %}selected{% endif %}>
+                {{ variant.title }}
+              </option>
+            {% endfor %}
+          </select>
+        {% endif %}
+        <button type="button" class="btn btn-outline sticky-atc__btn" data-sticky-submit
+                {% unless product.selected_or_first_available_variant.available %}disabled{% endunless %}>
+          {% if product.selected_or_first_available_variant.available %}{{ 'products.product.add_to_cart' | t }}{% else %}{{ 'products.product.sold_out' | t }}{% endif %}
+        </button>
+      </div>
+    </div>
+  {%- endif -%}
 </div>
 
 {% schema %}
@@ -188,6 +218,12 @@
   "tag": "section",
   "class": "section-main-product",
   "settings": [
+    {
+      "type": "checkbox",
+      "id": "enable_sticky_atc",
+      "label": "t:sections.main_product.settings.enable_sticky_atc.label",
+      "default": true
+    },
     {
       "type": "checkbox",
       "id": "show_breadcrumb",

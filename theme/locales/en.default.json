@@ -236,6 +236,14 @@
     "blog_post_date": "Date",
     "blog_post_description": "An excerpt of your blog post's content"
   },
+  "password": {
+    "days": "Days",
+    "hours": "Hours",
+    "minutes": "Min",
+    "seconds": "Sec",
+    "enter_with_password": "Enter using password",
+    "newsletter_success": "Thanks for subscribing!"
+  },
   "products": {
     "product": {
       "add_to_cart": "Add to cart",
@@ -250,7 +258,10 @@
       "quantity_minimum": "Minimum of {{ minimum }}",
       "quantity_maximum": "Maximum of {{ maximum }}",
       "in_cart": "in cart",
-      "default_title": "Default Title"
+      "default_title": "Default Title",
+      "quick_add": "Quick add",
+      "view_full_details": "View full details",
+      "variant": "Variant"
     }
   }
 }
