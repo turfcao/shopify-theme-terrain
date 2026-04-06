@@ -1,0 +1,108 @@
+<div class="cart-page">
+  <div class="page-width" style="padding-top:3rem;padding-bottom:3rem;">
+    <div class="cart-page__header">
+      <h1 class="cart-page__title">{{ 'content.cart_title' | t }}</h1>
+      <a href="/" class="cart-page__continue">{{ 'actions.continue_shopping' | t }}</a>
+    </div>
+
+    {% if cart.item_count > 0 %}
+      <div class="cart-page__layout">
+        <div class="cart-page__items">
+          <div class="cart-page__table-head">
+            <span>Product</span><span>Quantity</span><span>Total</span>
+          </div>
+          {% for item in cart.items %}
+            <div class="cart-page__row">
+              <div class="cart-page__product">
+                <div class="cart-page__product-image">
+                  {% if item.image %}
+                    {{ item.image | image_url: width: 288 | image_tag: loading: 'lazy' }}
+                  {% else %}
+                    <svg style="width:3rem;height:3rem;color:#d1d5db;" fill="none" stroke="currentColor" stroke-width="1" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="2"/></svg>
+                  {% endif %}
+                </div>
+                <div class="cart-page__product-info">
+                  <a href="{{ item.url }}" class="cart-page__product-name">{{ item.product.title }}</a>
+                  {% if item.variant.title != 'Default Title' %}
+                    <p class="cart-page__product-variant">{{ item.variant.title }}</p>
+                  {% endif %}
+                  <a href="/cart/change?id={{ item.key }}&quantity=0" class="cart-page__remove">{{ 'actions.remove' | t }}</a>
+                </div>
+              </div>
+              <div class="cart-page__qty">
+                <a href="/cart/change?id={{ item.key }}&quantity={{ item.quantity | minus: 1 | at_least: 1 }}">
+                  <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                </a>
+                <span>{{ item.quantity }}</span>
+                <a href="/cart/change?id={{ item.key }}&quantity={{ item.quantity | plus: 1 }}">
+                  <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                </a>
+              </div>
+              <div class="cart-page__line-price">{{ item.line_price | money }}</div>
+            </div>
+          {% endfor %}
+          <div class="cart-page__payments">
+            {%- for type in shop.enabled_payment_types -%}
+              <div class="cart-page__payment-icon">{{ type | payment_type_svg_tag }}</div>
+            {%- endfor -%}
+          </div>
+        </div>
+
+        <div class="cart-page__sidebar">
+          <div class="cart-page__summary">
+            {% if section.settings.show_order_note %}
+              <h3 class="cart-page__note-label">{{ 'content.seller_note' | t | default: 'ORDER NOTE' }}</h3>
+              <textarea name="note" form="cart" class="cart-page__note" placeholder="{{ 'content.seller_note' | t }}...">{{ cart.note }}</textarea>
+            {% endif %}
+            <div class="cart-page__subtotal">
+              <span>{{ 'content.cart_subtotal' | t }}</span>
+              <span>{{ cart.total_price | money }}</span>
+            </div>
+            <form action="/cart" method="post" id="cart">
+              <button type="submit" name="checkout" class="btn btn-dark btn-full" style="padding:1rem;letter-spacing:.3em;margin-bottom:.75rem;">{{ 'content.checkout' | t }}</button>
+            </form>
+            <p class="cart-page__shipping-note">{{ 'content.shipping_policy' | t }}</p>
+          </div>
+        </div>
+      </div>
+    {% else %}
+      <div class="cart-page__empty">
+        <p>{{ section.settings.empty_heading | default: 'Your cart is empty' }}</p>
+        <a href="{{ section.settings.empty_button_link | default: '/' }}" class="btn btn-dark">{{ section.settings.empty_button_label | default: 'Continue shopping' }}</a>
+      </div>
+    {% endif %}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "t:sections.main_cart.name",
+  "tag": "section",
+  "class": "section-main-cart",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_order_note",
+      "label": "t:sections.main_cart.settings.show_order_note.label",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "empty_heading",
+      "label": "t:sections.main_cart.settings.empty_heading.label",
+      "default": "Your cart is empty"
+    },
+    {
+      "type": "text",
+      "id": "empty_button_label",
+      "label": "t:sections.main_cart.settings.empty_button_label.label",
+      "default": "Continue shopping"
+    },
+    {
+      "type": "url",
+      "id": "empty_button_link",
+      "label": "t:sections.main_cart.settings.empty_button_link.label"
+    }
+  ]
+}
+{% endschema %}
