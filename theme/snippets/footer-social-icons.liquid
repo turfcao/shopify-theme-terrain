@@ -1,24 +1,34 @@
 {%- comment -%}
-  Renders social icons from a block's URL settings.
-  Reusable across footer and footer-policies sections.
+  Renders social icons from a block or section's URL settings.
   Usage: {% render 'footer-social-icons', block: block %}
+         {% render 'footer-social-icons', block: section %}
 {%- endcomment -%}
 
-{%- assign social_keys = 'facebook_url,instagram_url,youtube_url,x_url,tiktok_url,whatsapp_url,telegram_url,discord_url,threads_url,pinterest_url,linkedin_url,reddit_url,tumblr_url,twitch_url,vimeo_url,spotify_url,mastodon_url,signal_url,snapchat_url,wechat_url,line_url,weibo_url,custom_url' | split: ',' -%}
+{%- assign social_keys = 'instagram_url,facebook_url,youtube_url,x_url,tiktok_url,linkedin_url,threads_url,discord_url,reddit_url,whatsapp_url,telegram_url,pinterest_url,spotify_url,snapchat_url,twitch_url,signal_url,mastodon_url,line_url,custom_url' | split: ',' -%}
 
-<div class="social-icons">
-  {%- for key in social_keys -%}
-    {%- assign url = block.settings[key] -%}
-    {%- if url != blank -%}
-      {%- liquid
-        assign platform = key | remove: '_url'
-        if platform == 'custom'
-          assign platform = url | split: '//' | last | remove: 'www.' | split: '.' | first
-        endif
-      -%}
-      <a href="{{ url }}" class="social-icons__link" aria-label="{{ platform | capitalize }}" target="_blank" rel="noopener">
-        {%- render 'social-svg', platform: platform -%}
-      </a>
-    {%- endif -%}
-  {%- endfor -%}
-</div>
+{%- assign has_any = false -%}
+{%- for key in social_keys -%}
+  {%- if block.settings[key] != blank -%}
+    {%- assign has_any = true -%}
+    {%- break -%}
+  {%- endif -%}
+{%- endfor -%}
+
+{%- if has_any -%}
+  <div class="social-icons">
+    {%- for key in social_keys -%}
+      {%- assign url = block.settings[key] -%}
+      {%- if url != blank -%}
+        {%- liquid
+          assign platform = key | remove: '_url'
+          if platform == 'custom'
+            assign platform = url | split: '//' | last | remove: 'www.' | split: '.' | first
+          endif
+        -%}
+        <a href="{{ url }}" class="social-icons__link" aria-label="{{ platform | capitalize }}" target="_blank" rel="noopener">
+          {%- render 'social-svg', platform: platform -%}
+        </a>
+      {%- endif -%}
+    {%- endfor -%}
+  </div>
+{%- endif -%}

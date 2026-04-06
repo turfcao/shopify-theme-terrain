@@ -5,32 +5,63 @@
     "footer": {
       "type": "footer",
       "settings": {
-        "description": "Premium UTV & ATV accessories. Quality parts for every trail."
+        "show_social": true,
+        "instagram_url": "https://instagram.com/kemimoto_official",
+        "facebook_url": "https://facebook.com/kemimoto",
+        "youtube_url": "https://youtube.com/@kemimoto",
+        "x_url": "https://x.com/kemimoto",
+        "tiktok_url": "https://tiktok.com/@kemimoto",
+        "linkedin_url": "https://linkedin.com/company/kemimoto"
       },
       "blocks": {
-        "col1": {
-          "type": "link_column",
+        "contact": {
+          "type": "contact_info",
           "settings": {
-            "heading": "Shop",
-            "menu": "main-menu"
+            "heading": "CONTACT US",
+            "content": "<p><em>E-mail:</em></p><p>hello@kemimoto.com</p>"
           }
         },
-        "col2": {
+        "help": {
           "type": "link_column",
-          "settings": {
-            "heading": "Support",
-            "menu": "footer"
-          }
+          "settings": { "heading": "HELP", "menu": "footer" }
         },
-        "social": {
-          "type": "social_links",
+        "about": {
+          "type": "link_column",
+          "settings": { "heading": "ABOUT US", "menu": "main-menu" }
+        },
+        "program": {
+          "type": "link_column",
+          "settings": { "heading": "PROGRAM", "menu": "main-menu" }
+        },
+        "shop": {
+          "type": "link_column",
+          "settings": { "heading": "SHOP FOR", "menu": "main-menu" }
+        }
+      },
+      "block_order": ["contact", "help", "about", "program", "shop"]
+    },
+    "footer-policies": {
+      "type": "footer-policies",
+      "settings": {},
+      "blocks": {
+        "payments": {
+          "type": "payment_icons",
+          "settings": {}
+        },
+        "copyright": {
+          "type": "copyright",
+          "settings": { "text": "All rights reserved." }
+        },
+        "trust": {
+          "type": "trust_badge",
           "settings": {
-            "heading": "Follow us"
+            "text": "See our reviews on",
+            "url": "https://trustpilot.com"
           }
         }
       },
-      "block_order": ["col1", "col2", "social"]
+      "block_order": ["payments", "copyright", "trust"]
     }
   },
-  "order": ["footer"]
+  "order": ["footer", "footer-policies"]
 }
