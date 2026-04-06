@@ -11,6 +11,8 @@ import { init as initCartDrawer } from '@theme/cart-drawer';
 import { init as initProductForm } from '@theme/product-form';
 import { init as initCartPage } from '@theme/cart-page';
 import { init as initGallery } from '@theme/product-gallery';
+import { init as initFilters } from '@theme/collection-filters';
+import { init as initPlCarousel } from '@theme/product-list-carousel';
 
 function init() {
   initHeader();
@@ -18,6 +20,8 @@ function init() {
   initProductForm();
   initCartPage();
   initGallery();
+  initFilters();
+  initPlCarousel();
 }
 
 onDocumentReady(init);

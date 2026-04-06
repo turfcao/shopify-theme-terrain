@@ -1,68 +1,176 @@
 {% paginate collection.products by section.settings.products_per_page %}
 <div class="collection-page">
+  {%- comment -%} Promo banner (optional) {%- endcomment -%}
+  {% if section.settings.promo_text != blank %}
+    <div class="collection-page__promo">
+      <div class="page-width">{{ section.settings.promo_text }}</div>
+    </div>
+  {% endif %}
+
   <div class="page-width" style="padding-top:1.5rem;">
-    <div class="collection-page__header">
-      <h1 class="collection-page__title">{{ collection.title }}</h1>
-      {% if collection.description != blank %}
-        <p class="collection-page__desc">{{ collection.description }}</p>
+    {%- comment -%} Mobile filter toggle {%- endcomment -%}
+    {% if section.settings.enable_filtering %}
+      <button class="collection-page__filter-toggle" data-filter-toggle>
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg>
+        {{ 'content.filters' | t | default: 'Filters' }}
+      </button>
+    {% endif %}
+
+    <div class="collection-page__layout">
+      {%- comment -%} ===== Left sidebar: Filters ===== {%- endcomment -%}
+      {% if section.settings.enable_filtering %}
+        <aside class="collection-page__sidebar" data-filter-sidebar>
+          <div class="collection-page__sidebar-header">
+            <h2 class="collection-page__sidebar-title">{{ 'content.filters' | t | default: 'Filters' }}</h2>
+            <button class="collection-page__sidebar-close" data-filter-close>
+              <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+          </div>
+          <div class="collection-page__sidebar-overlay" data-filter-close></div>
+
+          <form class="collection-page__filters">
+            {% for filter in collection.filters %}
+              <details class="collection-filter" open>
+                <summary class="collection-filter__header">
+                  <span>{{ filter.label }}</span>
+                  <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"/></svg>
+                </summary>
+                <div class="collection-filter__body">
+                  {% case filter.type %}
+                    {% when 'list' %}
+                      <div class="collection-filter__options">
+                        {% for value in filter.values %}
+                          <label class="collection-filter__option">
+                            <input type="checkbox" name="{{ value.param_name }}" value="{{ value.value }}"
+                                   {% if value.active %}checked{% endif %}
+                                   onchange="this.form.submit();">
+                            <span>{{ value.label }} <span class="collection-filter__count">({{ value.count }})</span></span>
+                          </label>
+                        {% endfor %}
+                      </div>
+
+                    {% when 'price_range' %}
+                      <div class="collection-filter__price">
+                        <div class="collection-filter__price-inputs">
+                          <input type="number" name="{{ filter.min_value.param_name }}"
+                                 value="{{ filter.min_value.value | money_without_currency }}"
+                                 placeholder="{{ filter.range_min | money_without_currency }}"
+                                 min="{{ filter.range_min | money_without_currency }}"
+                                 max="{{ filter.range_max | money_without_currency }}"
+                                 onchange="this.form.submit();">
+                          <span>–</span>
+                          <input type="number" name="{{ filter.max_value.param_name }}"
+                                 value="{{ filter.max_value.value | money_without_currency }}"
+                                 placeholder="{{ filter.range_max | money_without_currency }}"
+                                 min="{{ filter.range_min | money_without_currency }}"
+                                 max="{{ filter.range_max | money_without_currency }}"
+                                 onchange="this.form.submit();">
+                        </div>
+                      </div>
+                  {% endcase %}
+                </div>
+              </details>
+            {% endfor %}
+
+            {% if collection.filters.size > 0 %}
+              <a href="{{ collection.url }}" class="collection-filter__clear">{{ 'actions.clear_all' | t | default: 'Clear all' }}</a>
+            {% endif %}
+          </form>
+        </aside>
       {% endif %}
-    </div>
 
-    <div class="collection-page__toolbar">
-      <p class="collection-page__count"><strong>{{ collection.products_count }}</strong> Products</p>
-      <div class="collection-page__sort">
-        <label for="SortBy">Sort</label>
-        <select id="SortBy" onchange="window.location.href=this.value;">
-          {% for option in collection.sort_options %}
-            <option value="{{ collection.url }}?sort_by={{ option.value }}" {% if collection.sort_by == option.value %}selected{% endif %}>{{ option.name }}</option>
-          {% endfor %}
-        </select>
-      </div>
-    </div>
+      {%- comment -%} ===== Right: Products ===== {%- endcomment -%}
+      <div class="collection-page__main">
+        {%- comment -%} Header {%- endcomment -%}
+        <div class="collection-page__header">
+          <h1 class="collection-page__title">{{ collection.title }}</h1>
+          {% if collection.description != blank %}
+            <p class="collection-page__desc">{{ collection.description }}</p>
+          {% endif %}
+        </div>
 
-    <div class="product-grid" style="--grid-cols: {{ section.settings.grid_columns }}; --image-ratio: {{ section.settings.image_ratio }};">
-      <style>.product-grid[style] { grid-template-columns: repeat(var(--grid-cols), 1fr); } @media(max-width:1023px){.product-grid[style]{grid-template-columns:repeat(2,1fr);}} @media(max-width:639px){.product-grid[style]{grid-template-columns:1fr;}} .product-grid[style] .product-card__image { aspect-ratio: var(--image-ratio); }</style>
-      {% for product in collection.products %}
-        <div class="product-card">
-          <a href="{{ product.url }}">
-            <div class="product-card__image">
-              {% if product.compare_at_price > product.price %}
-                {% assign disc = product.compare_at_price | minus: product.price | times: 100.0 | divided_by: product.compare_at_price | round %}
-                <span class="product-card__badge product-card__badge--right">{{ disc }}% OFF</span>
-              {% endif %}
-              {% if product.featured_image %}
-                {{ product.featured_image | image_url: width: 600 | image_tag: loading: 'lazy' }}
-              {% else %}
-                <svg class="product-card__placeholder" fill="none" stroke="currentColor" stroke-width="1" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="2"/></svg>
-              {% endif %}
-            </div>
-          </a>
-          <div class="product-card__info">
-            <a href="{{ product.url }}"><h3 class="product-card__title">{{ product.title }}</h3></a>
-            <div class="product-card__prices">
-              <span class="product-card__price">{{ product.price | money }}</span>
-              {% if product.compare_at_price > product.price %}
-                <span class="product-card__price-old">{{ product.compare_at_price | money }}</span>
-              {% endif %}
-            </div>
+        {%- comment -%} Toolbar: count + sort {%- endcomment -%}
+        <div class="collection-page__toolbar">
+          <p class="collection-page__count"><strong>{{ collection.products_count }}</strong> {{ 'content.search_results_resource_products' | t | downcase | default: 'products' }}</p>
+          <div class="collection-page__sort-wrap">
+            {% if section.settings.show_sort %}
+              <label for="SortBy" class="collection-page__sort-label">{{ 'actions.sort' | t }}</label>
+              <select id="SortBy" class="collection-page__sort-select" onchange="window.location.href=this.value;">
+                {% for option in collection.sort_options %}
+                  <option value="{{ collection.url }}?sort_by={{ option.value }}{% if current_tags %}&q={{ current_tags | join: '+' }}{% endif %}" {% if collection.sort_by == option.value %}selected{% endif %}>
+                    {{ option.name }}
+                  </option>
+                {% endfor %}
+              </select>
+            {% endif %}
           </div>
         </div>
-      {% endfor %}
-    </div>
 
-    {% if paginate.pages > 1 %}
-      <div class="collection-page__pagination">
-        {% if paginate.previous %}<a href="{{ paginate.previous.url }}">&larr;</a>{% endif %}
-        {% for part in paginate.parts %}
-          {% if part.is_link %}
-            <a href="{{ part.url }}">{{ part.title }}</a>
-          {% else %}
-            <span class="is-current">{{ part.title }}</span>
+        {%- comment -%} Active filter tags {%- endcomment -%}
+        {% if collection.filters != empty %}
+          {%- assign has_active = false -%}
+          {% for filter in collection.filters %}
+            {% if filter.active_values.size > 0 or filter.min_value.value != nil or filter.max_value.value != nil %}
+              {%- assign has_active = true -%}
+            {% endif %}
+          {% endfor %}
+          {% if has_active %}
+            <div class="collection-page__active-filters">
+              {% for filter in collection.filters %}
+                {% for value in filter.active_values %}
+                  <a href="{{ value.url_to_remove }}" class="collection-page__active-tag">
+                    {{ value.label }}
+                    <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                  </a>
+                {% endfor %}
+              {% endfor %}
+            </div>
           {% endif %}
-        {% endfor %}
-        {% if paginate.next %}<a href="{{ paginate.next.url }}">&rarr;</a>{% endif %}
+        {% endif %}
+
+        {%- comment -%} Product grid {%- endcomment -%}
+        <div class="product-grid" style="--grid-cols:{{ section.settings.grid_columns }};--image-ratio:{{ section.settings.image_ratio }};">
+          {% for product in collection.products %}
+            <div class="product-card">
+              <a href="{{ product.url }}">
+                <div class="product-card__image">
+                  {% if section.settings.show_sale_badge and product.compare_at_price > product.price %}
+                    {% assign disc = product.compare_at_price | minus: product.price | times: 100.0 | divided_by: product.compare_at_price | round %}
+                    <span class="product-card__badge product-card__badge--right">{{ disc }}% OFF</span>
+                  {% endif %}
+                  {% if product.featured_image %}
+                    {{ product.featured_image | image_url: width: 600 | image_tag: loading: 'lazy' }}
+                  {% else %}
+                    <svg class="product-card__placeholder" fill="none" stroke="currentColor" stroke-width="1" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="2"/></svg>
+                  {% endif %}
+                </div>
+              </a>
+              <div class="product-card__info">
+                <a href="{{ product.url }}"><h3 class="product-card__title">{{ product.title }}</h3></a>
+                <div class="product-card__prices">
+                  <span class="product-card__price">{{ product.price | money }}</span>
+                  {% if product.compare_at_price > product.price %}
+                    <span class="product-card__price-old">{{ product.compare_at_price | money }}</span>
+                  {% endif %}
+                </div>
+              </div>
+            </div>
+          {% endfor %}
+        </div>
+
+        {%- comment -%} Pagination {%- endcomment -%}
+        {% if paginate.pages > 1 %}
+          <div class="collection-page__pagination">
+            {% if paginate.previous %}<a href="{{ paginate.previous.url }}">&larr;</a>{% endif %}
+            {% for part in paginate.parts %}
+              {% if part.is_link %}<a href="{{ part.url }}">{{ part.title }}</a>
+              {% else %}<span class="is-current">{{ part.title }}</span>{% endif %}
+            {% endfor %}
+            {% if paginate.next %}<a href="{{ paginate.next.url }}">&rarr;</a>{% endif %}
+          </div>
+        {% endif %}
       </div>
-    {% endif %}
+    </div>
   </div>
 </div>
 {% endpaginate %}
@@ -87,11 +195,11 @@
       "id": "grid_columns",
       "label": "t:sections.main_collection.settings.grid_columns.label",
       "options": [
-        { "value": "2", "label": "t:sections.main_collection.settings.grid_columns.options.2" },
-        { "value": "3", "label": "t:sections.main_collection.settings.grid_columns.options.3" },
-        { "value": "4", "label": "t:sections.main_collection.settings.grid_columns.options.4" }
+        { "value": "2", "label": "2" },
+        { "value": "3", "label": "3" },
+        { "value": "4", "label": "4" }
       ],
-      "default": "3"
+      "default": "2"
     },
     {
       "type": "select",
@@ -115,6 +223,18 @@
       "id": "show_sale_badge",
       "label": "t:sections.main_collection.settings.show_sale_badge.label",
       "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_filtering",
+      "label": "Enable filtering",
+      "default": true,
+      "info": "Filters are configured in Shopify Search & Discovery app"
+    },
+    {
+      "type": "text",
+      "id": "promo_text",
+      "label": "Promo banner text"
     }
   ]
 }
