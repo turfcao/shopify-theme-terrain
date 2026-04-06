@@ -13,6 +13,7 @@ import { init as initCartPage } from '@theme/cart-page';
 import { init as initGallery } from '@theme/product-gallery';
 import { init as initFilters } from '@theme/collection-filters';
 import { init as initPlCarousel } from '@theme/product-list-carousel';
+import { init as initPredictiveSearch } from '@theme/predictive-search';
 
 function init() {
   initHeader();
@@ -22,6 +23,7 @@ function init() {
   initGallery();
   initFilters();
   initPlCarousel();
+  initPredictiveSearch();
 }
 
 onDocumentReady(init);

@@ -1,0 +1,23 @@
+{%- comment -%}
+  Predictive Search dropdown.
+  Renders inside header. JS fetches from Shopify predictive search API.
+{%- endcomment -%}
+
+<div class="predictive-search" data-predictive-search aria-live="polite">
+  <div class="predictive-search__overlay" data-predictive-close></div>
+  <div class="predictive-search__panel">
+    <form action="{{ routes.search_url }}" method="get" role="search" class="predictive-search__form">
+      <input type="hidden" name="type" value="product,article,page">
+      <svg class="predictive-search__icon" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+      <input type="search" name="q" class="predictive-search__input"
+             placeholder="{{ 'content.search_input_placeholder' | t }}"
+             autocomplete="off"
+             data-predictive-input
+             aria-label="{{ 'content.search' | t }}">
+      <button type="button" class="predictive-search__close" data-predictive-close aria-label="{{ 'actions.close' | t }}">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </form>
+    <div class="predictive-search__results" data-predictive-results></div>
+  </div>
+</div>
