@@ -42,6 +42,20 @@
         }
       }
     },
+    "color_schemes": {
+      "name": "カラースキーム",
+      "headers": {
+        "scheme_1": "スキーム1（ライト）",
+        "scheme_2": "スキーム2（ダーク）",
+        "scheme_3": "スキーム3（ニュートラル）"
+      },
+      "settings": {
+        "background": { "label": "背景色" },
+        "text": { "label": "テキスト色" },
+        "accent": { "label": "アクセント色" },
+        "border": { "label": "ボーダー色" }
+      }
+    },
     "typography": {
       "name": "タイポグラフィ",
       "headers": {
@@ -284,31 +298,91 @@
     "footer": {
       "name": "フッター",
       "settings": {
-        "description": {
-          "label": "説明"
-        },
-        "social_facebook": {
-          "label": "Facebook URL"
-        },
-        "social_instagram": {
-          "label": "Instagram URL"
-        },
-        "social_youtube": {
-          "label": "YouTube URL"
-        }
+        "show_social": { "label": "ソーシャルアイコン行を表示" },
+        "instagram_url": { "label": "Instagram" },
+        "facebook_url": { "label": "Facebook" },
+        "youtube_url": { "label": "YouTube" },
+        "x_url": { "label": "X (Twitter)" },
+        "tiktok_url": { "label": "TikTok" },
+        "linkedin_url": { "label": "LinkedIn" },
+        "threads_url": { "label": "Threads" },
+        "discord_url": { "label": "Discord" },
+        "reddit_url": { "label": "Reddit" },
+        "whatsapp_url": { "label": "WhatsApp" },
+        "telegram_url": { "label": "Telegram" },
+        "pinterest_url": { "label": "Pinterest" },
+        "snapchat_url": { "label": "Snapchat" },
+        "spotify_url": { "label": "Spotify" },
+        "twitch_url": { "label": "Twitch" },
+        "signal_url": { "label": "Signal" },
+        "mastodon_url": { "label": "Mastodon" },
+        "line_url": { "label": "LINE" },
+        "custom_url": { "label": "カスタムリンク" }
+      },
+      "headers": {
+        "social": "ソーシャルメディア"
       },
       "blocks": {
-        "link_column": {
-          "name": "リンクカラム",
+        "contact_info": {
+          "name": "連絡先情報",
           "settings": {
-            "heading": {
-              "label": "見出し"
-            },
-            "menu": {
-              "label": "メニュー"
-            }
+            "heading": { "label": "見出し" },
+            "content": { "label": "コンテンツ" },
+            "badge_image": { "label": "バッジ／認証画像" }
+          }
+        },
+        "link_column": {
+          "name": "リンク列",
+          "settings": {
+            "heading": { "label": "見出し" },
+            "menu": { "label": "メニュー" }
+          }
+        },
+        "text": {
+          "name": "リッチテキスト",
+          "settings": {
+            "heading": { "label": "見出し" },
+            "content": { "label": "コンテンツ" }
+          }
+        },
+        "email_signup": {
+          "name": "メール登録",
+          "settings": {
+            "heading": { "label": "見出し" },
+            "text": { "label": "テキスト" }
+          }
+        },
+        "image": {
+          "name": "画像",
+          "settings": {
+            "image": { "label": "画像" }
           }
         }
+      }
+    },
+    "footer_policies": {
+      "name": "ポリシーとリンク",
+      "blocks": {
+        "payment_icons": { "name": "支払いアイコン" },
+        "copyright": {
+          "name": "著作権",
+          "settings": { "text": { "label": "追加テキスト" } }
+        },
+        "trust_badge": {
+          "name": "信頼バッジ／レビュー",
+          "settings": {
+            "text": { "label": "テキスト" },
+            "image": { "label": "バッジ画像" },
+            "url": { "label": "リンク" }
+          }
+        },
+        "policy_links": {
+          "name": "ポリシーリンク",
+          "settings": {
+            "menu": { "label": "メニュー", "info": "空欄にするとショップポリシーを自動表示" }
+          }
+        },
+        "locale_selector": { "name": "言語と通貨" }
       }
     },
     "header": {
@@ -388,6 +462,20 @@
         "button_link": {
           "label": "ボタンリンク"
         }
+      },
+      "blocks": {
+        "featured_link": {
+          "name": "おすすめリンク",
+          "settings": {
+            "title": { "label": "タイトル" },
+            "link": { "label": "リンク" },
+            "image": { "label": "画像" },
+            "bg_color": { "label": "背景色" }
+          }
+        }
+      },
+      "presets": {
+        "404": { "name": "404" }
       }
     },
     "main_blog": {
@@ -451,6 +539,9 @@
     "main_product": {
       "name": "商品",
       "settings": {
+        "enable_sticky_atc": {
+          "label": "固定カートバーを有効にする"
+        },
         "show_breadcrumb": {
           "label": "パンくずリストを表示"
         },
@@ -795,32 +886,29 @@
       }
     },
     "product_list": {
-      "name": "ベストセラー",
+      "name": "商品リスト",
       "settings": {
-        "heading": {
-          "label": "見出し"
-        },
-        "collection": {
-          "label": "コレクション"
-        },
-        "products_to_show": {
-          "label": "表示する商品数"
-        },
-        "button_label": {
-          "label": "ボタンラベル"
-        },
-        "padding_top": {
-          "label": "上の余白"
-        },
-        "padding_bottom": {
-          "label": "下の余白"
-        }
+        "heading": { "label": "見出し" },
+        "subheading": { "label": "サブ見出し" },
+        "collection": { "label": "コレクション" },
+        "products_to_show": { "label": "表示する商品数" },
+        "layout": { "label": "レイアウト", "options": { "grid": "グリッド", "carousel": "カルーセル" } },
+        "columns": { "label": "列数（デスクトップ）" },
+        "image_ratio": { "label": "画像比率", "options": { "4_3": "横長 (4:3)", "1_1": "正方形 (1:1)", "3_4": "縦長 (3:4)" } },
+        "color_scheme": { "label": "カラースキーム", "options": { "1": "スキーム1", "2": "スキーム2", "3": "スキーム3" } },
+        "card_style": { "label": "カードスタイル", "options": { "bordered": "枠あり", "flat": "フラット（枠なし）" } },
+        "show_badge": { "label": "セールバッジを表示" },
+        "show_add_to_cart": { "label": "カートに追加ボタンを表示" },
+        "button_label": { "label": "すべて見るボタン" },
+        "padding_top": { "label": "上余白" },
+        "padding_bottom": { "label": "下余白" }
       },
-      "presets": {
-        "best_sellers": {
-          "name": "ベストセラー"
-        }
-      }
+      "headers": {
+        "layout": "レイアウト",
+        "style": "スタイル",
+        "spacing": "余白"
+      },
+      "presets": { "product_list": { "name": "商品リスト" } }
     },
     "collection_list": {
       "name": "注目カテゴリー",
@@ -896,6 +984,130 @@
           "label": "著者を表示"
         }
       }
+    },
+    "password": {
+      "name": "パスワード",
+      "settings": {
+        "logo": { "label": "ロゴ" },
+        "heading": { "label": "見出し" },
+        "subheading": { "label": "サブ見出し" },
+        "show_countdown": { "label": "カウントダウンを表示" },
+        "countdown_date": {
+          "label": "カウントダウン日時",
+          "info": "形式: YYYY-MM-DD（例: 2026-06-01）"
+        },
+        "show_newsletter": { "label": "ニュースレター登録を表示" },
+        "newsletter_text": { "label": "ニュースレターテキスト" },
+        "show_password_form": { "label": "パスワードフォームを表示" },
+        "show_social": { "label": "ソーシャルリンクを表示" }
+      },
+      "headers": {
+        "countdown": "カウントダウン",
+        "newsletter": "ニュースレター",
+        "password": "パスワード",
+        "social": "ソーシャルリンク"
+      }
+    },
+    "divider": {
+      "name": "区切り線",
+      "settings": {
+        "thickness": { "label": "太さ" },
+        "width": { "label": "幅" },
+        "color_scheme": { "label": "カラースキーム" },
+        "padding_top": { "label": "上余白" },
+        "padding_bottom": { "label": "下余白" }
+      },
+      "presets": {
+        "divider": { "name": "区切り線" }
+      }
+    },
+    "custom_liquid": {
+      "name": "カスタムLiquid",
+      "settings": {
+        "liquid": {
+          "label": "Liquidコード",
+          "info": "アプリスニペットやLiquidコードでカスタムセクションを作成"
+        },
+        "color_scheme": { "label": "カラースキーム" },
+        "padding_top": { "label": "上余白" },
+        "padding_bottom": { "label": "下余白" }
+      },
+      "presets": {
+        "custom_liquid": { "name": "カスタムLiquid" }
+      }
+    },
+    "image_with_text": {
+      "name": "画像とテキスト",
+      "settings": {
+        "image": { "label": "画像" },
+        "image_position": {
+          "label": "画像の位置",
+          "options": {
+            "left": "左",
+            "right": "右"
+          }
+        },
+        "subheading": { "label": "サブ見出し" },
+        "heading": { "label": "見出し" },
+        "text": { "label": "テキスト" },
+        "button_label": { "label": "ボタンラベル" },
+        "button_link": { "label": "ボタンリンク" },
+        "color_scheme": { "label": "カラースキーム" },
+        "padding_top": { "label": "上余白" },
+        "padding_bottom": { "label": "下余白" }
+      },
+      "presets": {
+        "image_with_text": { "name": "画像とテキスト" }
+      }
+    },
+    "marquee": {
+      "name": "マーキー",
+      "settings": {
+        "speed": { "label": "スクロール速度" },
+        "separator": { "label": "区切り文字" },
+        "pause_on_hover": { "label": "ホバーで一時停止" },
+        "color_scheme": { "label": "カラースキーム" },
+        "padding_top": { "label": "上余白" },
+        "padding_bottom": { "label": "下余白" }
+      },
+      "blocks": {
+        "text": {
+          "name": "テキスト",
+          "settings": {
+            "text": { "label": "テキスト" }
+          }
+        }
+      },
+      "presets": {
+        "marquee": { "name": "マーキー" }
+      }
+    },
+    "recently_viewed": {
+      "name": "最近見た商品",
+      "settings": {
+        "heading": { "label": "見出し" },
+        "products_to_show": { "label": "表示する商品数" },
+        "columns": { "label": "列数" },
+        "color_scheme": { "label": "カラースキーム", "options": { "1": "スキーム1", "2": "スキーム2", "3": "スキーム3" } },
+        "padding_top": { "label": "上余白" },
+        "padding_bottom": { "label": "下余白" }
+      },
+      "presets": { "recently_viewed": { "name": "最近見た商品" } }
+    },
+    "product_recommendations": {
+      "name": "おすすめ商品",
+      "settings": {
+        "heading": { "label": "見出し" },
+        "products_to_show": { "label": "表示する商品数" },
+        "columns": { "label": "列数" },
+        "color_scheme": { "label": "カラースキーム", "options": { "1": "スキーム1", "2": "スキーム2", "3": "スキーム3" } },
+        "card_style": { "label": "カードスタイル", "options": { "bordered": "枠あり", "flat": "フラット" } },
+        "padding_top": { "label": "上余白" },
+        "padding_bottom": { "label": "下余白" }
+      }
+    },
+    "quick_add_content": {
+      "name": "クイック追加コンテンツ"
     }
   }
 }

@@ -65,50 +65,50 @@
 
 {% schema %}
 {
-  "name": "Policies & links",
+  "name": "t:sections.footer_policies.name",
   "class": "section-footer-policies",
   "settings": [],
   "blocks": [
     {
       "type": "payment_icons",
-      "name": "Payment icons",
+      "name": "t:sections.footer_policies.blocks.payment_icons.name",
       "limit": 1,
       "settings": []
     },
     {
       "type": "copyright",
-      "name": "Copyright",
+      "name": "t:sections.footer_policies.blocks.copyright.name",
       "limit": 1,
       "settings": [
-        { "type": "text", "id": "text", "label": "Additional text", "default": "All rights reserved." }
+        { "type": "text", "id": "text", "label": "t:sections.footer_policies.blocks.copyright.settings.text.label", "default": "All rights reserved." }
       ]
     },
     {
       "type": "trust_badge",
-      "name": "Trust badge / review",
+      "name": "t:sections.footer_policies.blocks.trust_badge.name",
       "limit": 1,
       "settings": [
-        { "type": "text", "id": "text", "label": "Text", "default": "See our reviews on" },
-        { "type": "image_picker", "id": "image", "label": "Badge image" },
-        { "type": "url", "id": "url", "label": "Link" }
+        { "type": "text", "id": "text", "label": "t:sections.footer_policies.blocks.trust_badge.settings.text.label", "default": "See our reviews on" },
+        { "type": "image_picker", "id": "image", "label": "t:sections.footer_policies.blocks.trust_badge.settings.image.label" },
+        { "type": "url", "id": "url", "label": "t:sections.footer_policies.blocks.trust_badge.settings.url.label" }
       ]
     },
     {
       "type": "policy_links",
-      "name": "Policy links",
+      "name": "t:sections.footer_policies.blocks.policy_links.name",
       "limit": 1,
       "settings": [
         {
           "type": "link_list",
           "id": "menu",
-          "label": "Menu",
-          "info": "Leave empty to auto-render shop policies"
+          "label": "t:sections.footer_policies.blocks.policy_links.settings.menu.label",
+          "info": "t:sections.footer_policies.blocks.policy_links.settings.menu.info"
         }
       ]
     },
     {
       "type": "locale_selector",
-      "name": "Language & currency",
+      "name": "t:sections.footer_policies.blocks.locale_selector.name",
       "limit": 1,
       "settings": []
     }

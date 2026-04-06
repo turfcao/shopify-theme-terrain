@@ -42,6 +42,20 @@
         }
       }
     },
+    "color_schemes": {
+      "name": "Color schemes",
+      "headers": {
+        "scheme_1": "Scheme 1 (Light)",
+        "scheme_2": "Scheme 2 (Dark)",
+        "scheme_3": "Scheme 3 (Neutral)"
+      },
+      "settings": {
+        "background": { "label": "Background" },
+        "text": { "label": "Text" },
+        "accent": { "label": "Accent" },
+        "border": { "label": "Border" }
+      }
+    },
     "typography": {
       "name": "Typography",
       "headers": {
@@ -284,31 +298,91 @@
     "footer": {
       "name": "Footer",
       "settings": {
-        "description": {
-          "label": "Description"
-        },
-        "social_facebook": {
-          "label": "Facebook URL"
-        },
-        "social_instagram": {
-          "label": "Instagram URL"
-        },
-        "social_youtube": {
-          "label": "YouTube URL"
-        }
+        "show_social": { "label": "Show social icons row" },
+        "instagram_url": { "label": "Instagram" },
+        "facebook_url": { "label": "Facebook" },
+        "youtube_url": { "label": "YouTube" },
+        "x_url": { "label": "X (Twitter)" },
+        "tiktok_url": { "label": "TikTok" },
+        "linkedin_url": { "label": "LinkedIn" },
+        "threads_url": { "label": "Threads" },
+        "discord_url": { "label": "Discord" },
+        "reddit_url": { "label": "Reddit" },
+        "whatsapp_url": { "label": "WhatsApp" },
+        "telegram_url": { "label": "Telegram" },
+        "pinterest_url": { "label": "Pinterest" },
+        "snapchat_url": { "label": "Snapchat" },
+        "spotify_url": { "label": "Spotify" },
+        "twitch_url": { "label": "Twitch" },
+        "signal_url": { "label": "Signal" },
+        "mastodon_url": { "label": "Mastodon" },
+        "line_url": { "label": "LINE" },
+        "custom_url": { "label": "Custom link" }
+      },
+      "headers": {
+        "social": "Social media"
       },
       "blocks": {
+        "contact_info": {
+          "name": "Contact info",
+          "settings": {
+            "heading": { "label": "Heading" },
+            "content": { "label": "Content" },
+            "badge_image": { "label": "Badge / certification image" }
+          }
+        },
         "link_column": {
           "name": "Link column",
           "settings": {
-            "heading": {
-              "label": "Heading"
-            },
-            "menu": {
-              "label": "Menu"
-            }
+            "heading": { "label": "Heading" },
+            "menu": { "label": "Menu" }
+          }
+        },
+        "text": {
+          "name": "Rich text",
+          "settings": {
+            "heading": { "label": "Heading" },
+            "content": { "label": "Content" }
+          }
+        },
+        "email_signup": {
+          "name": "Email signup",
+          "settings": {
+            "heading": { "label": "Heading" },
+            "text": { "label": "Text" }
+          }
+        },
+        "image": {
+          "name": "Image",
+          "settings": {
+            "image": { "label": "Image" }
           }
         }
+      }
+    },
+    "footer_policies": {
+      "name": "Policies & links",
+      "blocks": {
+        "payment_icons": { "name": "Payment icons" },
+        "copyright": {
+          "name": "Copyright",
+          "settings": { "text": { "label": "Additional text" } }
+        },
+        "trust_badge": {
+          "name": "Trust badge / review",
+          "settings": {
+            "text": { "label": "Text" },
+            "image": { "label": "Badge image" },
+            "url": { "label": "Link" }
+          }
+        },
+        "policy_links": {
+          "name": "Policy links",
+          "settings": {
+            "menu": { "label": "Menu", "info": "Leave empty to auto-render shop policies" }
+          }
+        },
+        "locale_selector": { "name": "Language & currency" }
       }
     },
     "header": {
@@ -388,6 +462,20 @@
         "button_link": {
           "label": "Button link"
         }
+      },
+      "blocks": {
+        "featured_link": {
+          "name": "Featured link",
+          "settings": {
+            "title": { "label": "Title" },
+            "link": { "label": "Link" },
+            "image": { "label": "Image" },
+            "bg_color": { "label": "Background color" }
+          }
+        }
+      },
+      "presets": {
+        "404": { "name": "404" }
       }
     },
     "main_blog": {
@@ -451,6 +539,9 @@
     "main_product": {
       "name": "Product",
       "settings": {
+        "enable_sticky_atc": {
+          "label": "Enable sticky add-to-cart bar"
+        },
         "show_breadcrumb": {
           "label": "Show breadcrumb"
         },
@@ -795,32 +886,29 @@
       }
     },
     "product_list": {
-      "name": "Best sellers",
+      "name": "Product list",
       "settings": {
-        "heading": {
-          "label": "Heading"
-        },
-        "collection": {
-          "label": "Collection"
-        },
-        "products_to_show": {
-          "label": "Products to show"
-        },
-        "button_label": {
-          "label": "Button label"
-        },
-        "padding_top": {
-          "label": "Top padding"
-        },
-        "padding_bottom": {
-          "label": "Bottom padding"
-        }
+        "heading": { "label": "Heading" },
+        "subheading": { "label": "Subheading" },
+        "collection": { "label": "Collection" },
+        "products_to_show": { "label": "Products to show" },
+        "layout": { "label": "Layout", "options": { "grid": "Grid", "carousel": "Carousel" } },
+        "columns": { "label": "Columns (desktop)" },
+        "image_ratio": { "label": "Image ratio", "options": { "4_3": "Landscape (4:3)", "1_1": "Square (1:1)", "3_4": "Portrait (3:4)" } },
+        "color_scheme": { "label": "Color scheme", "options": { "1": "Scheme 1", "2": "Scheme 2", "3": "Scheme 3" } },
+        "card_style": { "label": "Card style", "options": { "bordered": "Bordered", "flat": "Flat (no border)" } },
+        "show_badge": { "label": "Show sale badge" },
+        "show_add_to_cart": { "label": "Show add to cart button" },
+        "button_label": { "label": "View all button" },
+        "padding_top": { "label": "Top padding" },
+        "padding_bottom": { "label": "Bottom padding" }
       },
-      "presets": {
-        "best_sellers": {
-          "name": "Best sellers"
-        }
-      }
+      "headers": {
+        "layout": "Layout",
+        "style": "Style",
+        "spacing": "Spacing"
+      },
+      "presets": { "product_list": { "name": "Product list" } }
     },
     "collection_list": {
       "name": "Featured categories",
@@ -896,6 +984,130 @@
           "label": "Show author"
         }
       }
+    },
+    "password": {
+      "name": "Password",
+      "settings": {
+        "logo": { "label": "Logo" },
+        "heading": { "label": "Heading" },
+        "subheading": { "label": "Subheading" },
+        "show_countdown": { "label": "Show countdown timer" },
+        "countdown_date": {
+          "label": "Countdown date",
+          "info": "Format: YYYY-MM-DD (e.g. 2026-06-01)"
+        },
+        "show_newsletter": { "label": "Show newsletter signup" },
+        "newsletter_text": { "label": "Newsletter text" },
+        "show_password_form": { "label": "Show password form" },
+        "show_social": { "label": "Show social links" }
+      },
+      "headers": {
+        "countdown": "Countdown",
+        "newsletter": "Newsletter",
+        "password": "Password",
+        "social": "Social links"
+      }
+    },
+    "divider": {
+      "name": "Divider",
+      "settings": {
+        "thickness": { "label": "Thickness" },
+        "width": { "label": "Width" },
+        "color_scheme": { "label": "Color scheme" },
+        "padding_top": { "label": "Top padding" },
+        "padding_bottom": { "label": "Bottom padding" }
+      },
+      "presets": {
+        "divider": { "name": "Divider" }
+      }
+    },
+    "custom_liquid": {
+      "name": "Custom Liquid",
+      "settings": {
+        "liquid": {
+          "label": "Liquid code",
+          "info": "Add app snippets or other Liquid code to create custom sections"
+        },
+        "color_scheme": { "label": "Color scheme" },
+        "padding_top": { "label": "Top padding" },
+        "padding_bottom": { "label": "Bottom padding" }
+      },
+      "presets": {
+        "custom_liquid": { "name": "Custom Liquid" }
+      }
+    },
+    "image_with_text": {
+      "name": "Image with text",
+      "settings": {
+        "image": { "label": "Image" },
+        "image_position": {
+          "label": "Image position",
+          "options": {
+            "left": "Left",
+            "right": "Right"
+          }
+        },
+        "subheading": { "label": "Subheading" },
+        "heading": { "label": "Heading" },
+        "text": { "label": "Text" },
+        "button_label": { "label": "Button label" },
+        "button_link": { "label": "Button link" },
+        "color_scheme": { "label": "Color scheme" },
+        "padding_top": { "label": "Top padding" },
+        "padding_bottom": { "label": "Bottom padding" }
+      },
+      "presets": {
+        "image_with_text": { "name": "Image with text" }
+      }
+    },
+    "marquee": {
+      "name": "Marquee",
+      "settings": {
+        "speed": { "label": "Scroll speed" },
+        "separator": { "label": "Separator" },
+        "pause_on_hover": { "label": "Pause on hover" },
+        "color_scheme": { "label": "Color scheme" },
+        "padding_top": { "label": "Top padding" },
+        "padding_bottom": { "label": "Bottom padding" }
+      },
+      "blocks": {
+        "text": {
+          "name": "Text",
+          "settings": {
+            "text": { "label": "Text" }
+          }
+        }
+      },
+      "presets": {
+        "marquee": { "name": "Marquee" }
+      }
+    },
+    "recently_viewed": {
+      "name": "Recently viewed",
+      "settings": {
+        "heading": { "label": "Heading" },
+        "products_to_show": { "label": "Products to show" },
+        "columns": { "label": "Columns" },
+        "color_scheme": { "label": "Color scheme", "options": { "1": "Scheme 1", "2": "Scheme 2", "3": "Scheme 3" } },
+        "padding_top": { "label": "Top padding" },
+        "padding_bottom": { "label": "Bottom padding" }
+      },
+      "presets": { "recently_viewed": { "name": "Recently viewed" } }
+    },
+    "product_recommendations": {
+      "name": "Product recommendations",
+      "settings": {
+        "heading": { "label": "Heading" },
+        "products_to_show": { "label": "Products to show" },
+        "columns": { "label": "Columns" },
+        "color_scheme": { "label": "Color scheme", "options": { "1": "Scheme 1", "2": "Scheme 2", "3": "Scheme 3" } },
+        "card_style": { "label": "Card style", "options": { "bordered": "Bordered", "flat": "Flat" } },
+        "padding_top": { "label": "Top padding" },
+        "padding_bottom": { "label": "Bottom padding" }
+      }
+    },
+    "quick_add_content": {
+      "name": "Quick add content"
     }
   }
 }
