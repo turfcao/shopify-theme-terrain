@@ -70,7 +70,18 @@
       ]
     }
   },
+  "recommendations": {
+    "type": "product-recommendations",
+    "settings": {
+      "heading": "You may also like",
+      "products_to_show": 4,
+      "columns": "4",
+      "color_scheme": "light",
+      "card_style": "bordered"
+    }
+  },
   "order": [
-    "main"
+    "main",
+    "recommendations"
   ]
 }
