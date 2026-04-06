@@ -27,10 +27,6 @@
       assign body_font_medium = body_font | font_modify: 'weight', '500'
       assign body_font_semibold = body_font | font_modify: 'weight', '600'
       assign body_font_bold = body_font | font_modify: 'weight', 'bold'
-      assign subheading_font_bold = subheading_font | font_modify: 'weight', 'bold'
-      assign heading_font_bold = heading_font | font_modify: 'weight', 'bold'
-      assign heading_font_extrabold = heading_font | font_modify: 'weight', '800'
-      assign accent_font_bold = accent_font | font_modify: 'weight', 'bold'
     -%}
 
     {%- unless body_font.system? -%}
@@ -54,12 +50,8 @@
       {{ body_font_semibold | font_face: font_display: 'swap' }}
       {{ body_font_bold | font_face: font_display: 'swap' }}
       {{ subheading_font | font_face: font_display: 'swap' }}
-      {{ subheading_font_bold | font_face: font_display: 'swap' }}
       {{ heading_font | font_face: font_display: 'swap' }}
-      {{ heading_font_bold | font_face: font_display: 'swap' }}
-      {{ heading_font_extrabold | font_face: font_display: 'swap' }}
       {{ accent_font | font_face: font_display: 'swap' }}
-      {{ accent_font_bold | font_face: font_display: 'swap' }}
 
       :root {
         /* Font families */
@@ -147,6 +139,10 @@
         --section-spacing: {{ settings.section_spacing }}px;
         --button-radius: {{ settings.button_radius }}px;
       }
+
+      .color-scheme-1 { --scheme-bg: {{ settings.scheme_1_bg }}; --scheme-text: {{ settings.scheme_1_text }}; --scheme-accent: {{ settings.scheme_1_accent }}; --scheme-border: {{ settings.scheme_1_border }}; background: var(--scheme-bg); color: var(--scheme-text); }
+      .color-scheme-2 { --scheme-bg: {{ settings.scheme_2_bg }}; --scheme-text: {{ settings.scheme_2_text }}; --scheme-accent: {{ settings.scheme_2_accent }}; --scheme-border: {{ settings.scheme_2_border }}; background: var(--scheme-bg); color: var(--scheme-text); }
+      .color-scheme-3 { --scheme-bg: {{ settings.scheme_3_bg }}; --scheme-text: {{ settings.scheme_3_text }}; --scheme-accent: {{ settings.scheme_3_accent }}; --scheme-border: {{ settings.scheme_3_border }}; background: var(--scheme-bg); color: var(--scheme-text); }
     </style>
 
     {{ 'base.css' | asset_url | stylesheet_tag }}

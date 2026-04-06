@@ -38,6 +38,28 @@
     ]
   },
   {
+    "name": "t:settings_schema.color_schemes.name",
+    "settings": [
+      { "type": "header", "content": "t:settings_schema.color_schemes.headers.scheme_1" },
+      { "type": "color", "id": "scheme_1_bg", "label": "t:settings_schema.color_schemes.settings.background.label", "default": "#ffffff" },
+      { "type": "color", "id": "scheme_1_text", "label": "t:settings_schema.color_schemes.settings.text.label", "default": "#111111" },
+      { "type": "color", "id": "scheme_1_accent", "label": "t:settings_schema.color_schemes.settings.accent.label", "default": "#E31937" },
+      { "type": "color", "id": "scheme_1_border", "label": "t:settings_schema.color_schemes.settings.border.label", "default": "#e5e7eb" },
+
+      { "type": "header", "content": "t:settings_schema.color_schemes.headers.scheme_2" },
+      { "type": "color", "id": "scheme_2_bg", "label": "t:settings_schema.color_schemes.settings.background.label", "default": "#0a0a0a" },
+      { "type": "color", "id": "scheme_2_text", "label": "t:settings_schema.color_schemes.settings.text.label", "default": "#ffffff" },
+      { "type": "color", "id": "scheme_2_accent", "label": "t:settings_schema.color_schemes.settings.accent.label", "default": "#E31937" },
+      { "type": "color", "id": "scheme_2_border", "label": "t:settings_schema.color_schemes.settings.border.label", "default": "#222222" },
+
+      { "type": "header", "content": "t:settings_schema.color_schemes.headers.scheme_3" },
+      { "type": "color", "id": "scheme_3_bg", "label": "t:settings_schema.color_schemes.settings.background.label", "default": "#f3f4f6" },
+      { "type": "color", "id": "scheme_3_text", "label": "t:settings_schema.color_schemes.settings.text.label", "default": "#111111" },
+      { "type": "color", "id": "scheme_3_accent", "label": "t:settings_schema.color_schemes.settings.accent.label", "default": "#E31937" },
+      { "type": "color", "id": "scheme_3_border", "label": "t:settings_schema.color_schemes.settings.border.label", "default": "#d1d5db" }
+    ]
+  },
+  {
     "name": "t:settings_schema.typography.name",
     "settings": [
       {

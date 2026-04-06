@@ -43,7 +43,7 @@
         "button_label": "VIEW ALL",
         "layout": "grid",
         "columns": "4",
-        "color_scheme": "light",
+        "color_scheme": "1",
         "card_style": "bordered",
         "show_badge": true,
         "show_add_to_cart": false
@@ -58,7 +58,7 @@
         "button_label": "VIEW ALL",
         "layout": "carousel",
         "columns": "4",
-        "color_scheme": "dark",
+        "color_scheme": "2",
         "card_style": "flat",
         "show_badge": true,
         "show_add_to_cart": true,
