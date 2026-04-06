@@ -1,0 +1,44 @@
+<section class="value-props" style="padding-top: {{ section.settings.padding_top }}px; padding-bottom: {{ section.settings.padding_bottom }}px;">
+  <div class="page-width">
+    <div class="value-props__grid">
+      {% for block in section.blocks %}
+        <div class="value-prop" {{ block.shopify_attributes }}>
+          <div class="value-prop__icon">
+            {% case block.settings.icon %}
+              {% when 'truck' %}<svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><rect x="1" y="3" width="15" height="13" rx="2"/><path d="M16 8h4l3 5v5h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+              {% when 'refresh' %}<svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M1 4v6h6"/><path d="M3.51 15a9 9 0 102.13-9.36L1 10"/></svg>
+              {% when 'shield' %}<svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+              {% when 'headphones' %}<svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M3 18v-6a9 9 0 0118 0v6"/><path d="M21 19a2 2 0 01-2 2h-1a2 2 0 01-2-2v-3a2 2 0 012-2h3zM3 19a2 2 0 002 2h1a2 2 0 002-2v-3a2 2 0 00-2-2H3z"/></svg>
+            {% endcase %}
+          </div>
+          <h3 class="value-prop__title">{{ block.settings.title }}</h3>
+          <p class="value-prop__text">{{ block.settings.description }}</p>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.value_props.name",
+  "settings": [
+    { "type": "range", "id": "padding_top", "label": "t:sections.value_props.settings.padding_top.label", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 64 },
+    { "type": "range", "id": "padding_bottom", "label": "t:sections.value_props.settings.padding_bottom.label", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 64 }
+  ],
+  "blocks": [{ "type": "prop", "name": "t:sections.value_props.blocks.prop.name", "settings": [
+    { "type": "select", "id": "icon", "label": "t:sections.value_props.blocks.prop.settings.icon.label", "options": [
+      { "value": "truck", "label": "t:sections.value_props.blocks.prop.settings.icon.options.truck" }, { "value": "refresh", "label": "t:sections.value_props.blocks.prop.settings.icon.options.refresh" },
+      { "value": "shield", "label": "t:sections.value_props.blocks.prop.settings.icon.options.shield" }, { "value": "headphones", "label": "t:sections.value_props.blocks.prop.settings.icon.options.headphones" }
+    ], "default": "truck" },
+    { "type": "text", "id": "title", "label": "t:sections.value_props.blocks.prop.settings.title.label", "default": "Free Shipping" },
+    { "type": "text", "id": "description", "label": "t:sections.value_props.blocks.prop.settings.description.label", "default": "Fast delivery nationwide" }
+  ]}],
+  "presets": [{ "name": "t:sections.value_props.presets.value_props.name", "blocks": [
+    { "type": "prop", "settings": { "icon": "truck", "title": "Free Shipping Over $99", "description": "Fast delivery nationwide" } },
+    { "type": "prop", "settings": { "icon": "refresh", "title": "Easy 30-Day Returns", "description": "Hassle-free returns" } },
+    { "type": "prop", "settings": { "icon": "shield", "title": "2-Year Warranty", "description": "Quality guaranteed" } },
+    { "type": "prop", "settings": { "icon": "headphones", "title": "24/7 Support", "description": "Always here to help" } }
+  ]}]
+}
+{% endschema %}

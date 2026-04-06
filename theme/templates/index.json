@@ -1,0 +1,110 @@
+{
+  "sections": {
+    "vehicle-selector": {
+      "type": "vehicle-selector",
+      "settings": {},
+      "blocks": {
+        "d1": { "type": "dropdown", "settings": { "placeholder": "TYPE", "options": "UTV, ATV, Side-by-Side" } },
+        "d2": { "type": "dropdown", "settings": { "placeholder": "SELECT YEAR", "options": "2026, 2025, 2024, 2023, 2022" } },
+        "d3": { "type": "dropdown", "settings": { "placeholder": "SELECT MAKE", "options": "Can-Am, Polaris, CFMoto, Honda, Kawasaki, Yamaha" } },
+        "d4": { "type": "dropdown", "settings": { "placeholder": "SELECT MODEL", "options": "Maverick X3, RZR XP 1000, Talon 1000R, TERYX KRX" } }
+      },
+      "block_order": ["d1", "d2", "d3", "d4"]
+    },
+    "hero": {
+      "type": "hero",
+      "settings": {
+        "eyebrow": "2026 COLLECTION",
+        "heading": "GEAR UP FOR EVERY TRAIL",
+        "text": "Premium UTV accessories designed to withstand the toughest terrain.",
+        "button_label": "SHOP NOW",
+        "button_link": "/collections/all",
+        "content_position": "start",
+        "height": 600,
+        "overlay_opacity": 40
+      }
+    },
+    "promo-cards": {
+      "type": "promo-cards",
+      "settings": {},
+      "blocks": {
+        "c1": { "type": "card", "settings": { "title": "NEW ARRIVALS", "subtitle": "Shop the Latest 2026 Gear", "icon": "sparkles", "bg_color": "#111111", "text_color": "#ffffff" } },
+        "c2": { "type": "card", "settings": { "title": "VIP MEMBER CLUB", "subtitle": "JOIN & EARN POINTS", "icon": "crown", "bg_color": "#1a1a1a", "text_color": "#ffffff" } },
+        "c3": { "type": "card", "settings": { "title": "WEEKLY FLASH", "subtitle": "EXTRA 20% OFF", "icon": "zap", "bg_color": "#E31937", "text_color": "#ffffff" } },
+        "c4": { "type": "card", "settings": { "title": "CLEARANCE", "subtitle": "UP TO 50% OFF", "icon": "tag", "bg_color": "#111111", "text_color": "#ffffff" } }
+      },
+      "block_order": ["c1", "c2", "c3", "c4"]
+    },
+    "product-list": {
+      "type": "product-list",
+      "settings": {
+        "heading": "BEST SELLERS",
+        "products_to_show": 4,
+        "button_label": "VIEW ALL"
+      }
+    },
+    "bundle-banner": {
+      "type": "bundle-banner",
+      "settings": {
+        "heading": "BUY BUNDLES SAVE MORE",
+        "button_label": "SHOP NOW",
+        "bg_color": "#E31937"
+      },
+      "blocks": {
+        "b1": { "type": "bullet", "settings": { "text": "Hand-picked items for maximum compatibility" } },
+        "b2": { "type": "bullet", "settings": { "text": "Extra savings compared to buying each item individually" } },
+        "b3": { "type": "bullet", "settings": { "text": "Ideal for gifting or treating yourself" } }
+      },
+      "block_order": ["b1", "b2", "b3"]
+    },
+    "collection-list": {
+      "type": "collection-list",
+      "settings": { "heading": "FEATURED CATEGORIES" },
+      "blocks": {
+        "cat1": { "type": "category", "settings": { "title": "Doors", "icon": "door" } },
+        "cat2": { "type": "category", "settings": { "title": "Roof", "icon": "roof" } },
+        "cat3": { "type": "category", "settings": { "title": "Seat", "icon": "seat" } },
+        "cat4": { "type": "category", "settings": { "title": "Bumpers", "icon": "shield" } },
+        "cat5": { "type": "category", "settings": { "title": "Windshield", "icon": "wind" } },
+        "cat6": { "type": "category", "settings": { "title": "Mirror", "icon": "circle" } }
+      },
+      "block_order": ["cat1", "cat2", "cat3", "cat4", "cat5", "cat6"]
+    },
+    "value-props": {
+      "type": "value-props",
+      "settings": {},
+      "blocks": {
+        "v1": { "type": "prop", "settings": { "icon": "truck", "title": "Free Shipping Over $99", "description": "Fast delivery nationwide" } },
+        "v2": { "type": "prop", "settings": { "icon": "refresh", "title": "Easy 30-Day Returns", "description": "Hassle-free returns" } },
+        "v3": { "type": "prop", "settings": { "icon": "shield", "title": "2-Year Warranty", "description": "Quality guaranteed" } },
+        "v4": { "type": "prop", "settings": { "icon": "headphones", "title": "24/7 Support", "description": "Always here to help" } }
+      },
+      "block_order": ["v1", "v2", "v3", "v4"]
+    },
+    "seasonal-banner": {
+      "type": "seasonal-banner",
+      "settings": {
+        "heading": "SEASONAL BESTSELLERS",
+        "height": 400
+      }
+    },
+    "subscribe": {
+      "type": "subscribe",
+      "settings": {
+        "heading": "SUBSCRIBE HERE",
+        "text": "Get exclusive deals and be the first to know about new products"
+      }
+    }
+  },
+  "order": [
+    "vehicle-selector",
+    "hero",
+    "promo-cards",
+    "product-list",
+    "bundle-banner",
+    "collection-list",
+    "value-props",
+    "seasonal-banner",
+    "subscribe"
+  ]
+}

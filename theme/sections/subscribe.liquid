@@ -1,0 +1,35 @@
+<section class="subscribe" style="padding-top: {{ section.settings.padding_top }}px; padding-bottom: {{ section.settings.padding_bottom }}px;">
+  <div class="subscribe__inner page-width">
+    {% if section.settings.heading != blank %}
+      <h2 class="subscribe__heading">{{ section.settings.heading }}</h2>
+    {% endif %}
+    {% if section.settings.text != blank %}
+      <p class="subscribe__text">{{ section.settings.text }}</p>
+    {% endif %}
+    {% form 'customer', id: 'subscribe-form' %}
+      <input type="hidden" name="contact[tags]" value="newsletter">
+      <div class="subscribe__form">
+        <div class="subscribe__input-wrap">
+          <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          <input type="email" name="contact[email]" required placeholder="{{ section.settings.placeholder | default: 'Enter your email' }}" class="subscribe__input">
+        </div>
+        <button type="submit" class="btn btn-primary">{{ section.settings.button_label | default: 'Subscribe' }}</button>
+      </div>
+    {% endform %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.subscribe.name",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "t:sections.subscribe.settings.heading.label", "default": "SUBSCRIBE HERE" },
+    { "type": "text", "id": "text", "label": "t:sections.subscribe.settings.text.label", "default": "Get exclusive deals and be the first to know about new products" },
+    { "type": "text", "id": "placeholder", "label": "t:sections.subscribe.settings.placeholder.label", "default": "Enter your email" },
+    { "type": "text", "id": "button_label", "label": "t:sections.subscribe.settings.button_label.label", "default": "Subscribe" },
+    { "type": "range", "id": "padding_top", "label": "t:sections.subscribe.settings.padding_top.label", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 64 },
+    { "type": "range", "id": "padding_bottom", "label": "t:sections.subscribe.settings.padding_bottom.label", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 64 }
+  ],
+  "presets": [{ "name": "t:sections.subscribe.presets.subscribe.name" }]
+}
+{% endschema %}

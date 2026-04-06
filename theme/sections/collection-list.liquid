@@ -1,0 +1,56 @@
+<section class="featured-categories" style="padding-top: {{ section.settings.padding_top }}px; padding-bottom: {{ section.settings.padding_bottom }}px;">
+  <div class="page-width">
+    {% if section.settings.heading != blank %}
+      <h2 class="featured-categories__heading">{{ section.settings.heading }}</h2>
+    {% endif %}
+    <div class="featured-categories__scroll">
+      {% for block in section.blocks %}
+        <a href="{{ block.settings.link | default: '#' }}" class="category-circle" {{ block.shopify_attributes }}>
+          <div class="category-circle__icon">
+            {% if block.settings.image != blank %}
+              {{ block.settings.image | image_url: width: 160 | image_tag }}
+            {% else %}
+              {% case block.settings.icon %}
+                {% when 'door' %}<svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><rect x="3" y="2" width="14" height="20" rx="1"/><circle cx="14" cy="12" r="1"/></svg>
+                {% when 'roof' %}<svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M3 21h18l-3-9H6z"/><path d="M12 3L6 12h12L12 3z"/></svg>
+                {% when 'seat' %}<svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M5 11a2 2 0 012-2h10a2 2 0 012 2v4a2 2 0 01-2 2H7a2 2 0 01-2-2v-4z"/><path d="M6 17v4M18 17v4M8 9V5a2 2 0 012-2h4a2 2 0 012 2v4"/></svg>
+                {% when 'shield' %}<svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                {% when 'wind' %}<svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M9.59 4.59A2 2 0 1111 8H2M12.59 19.41A2 2 0 1014 16H2M17.73 7.73A2.5 2.5 0 1119.5 12H2"/></svg>
+                {% when 'circle' %}<svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/></svg>
+              {% endcase %}
+            {% endif %}
+          </div>
+          <span class="category-circle__label">{{ block.settings.title }}</span>
+        </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.collection_list.name",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "t:sections.collection_list.settings.heading.label", "default": "FEATURED CATEGORIES" },
+    { "type": "range", "id": "padding_top", "label": "t:sections.collection_list.settings.padding_top.label", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 64 },
+    { "type": "range", "id": "padding_bottom", "label": "t:sections.collection_list.settings.padding_bottom.label", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 64 }
+  ],
+  "blocks": [{ "type": "category", "name": "t:sections.collection_list.blocks.category.name", "settings": [
+    { "type": "text", "id": "title", "label": "t:sections.collection_list.blocks.category.settings.title.label", "default": "Doors" },
+    { "type": "url", "id": "link", "label": "t:sections.collection_list.blocks.category.settings.link.label" },
+    { "type": "image_picker", "id": "image", "label": "t:sections.collection_list.blocks.category.settings.image.label" },
+    { "type": "select", "id": "icon", "label": "t:sections.collection_list.blocks.category.settings.icon.label", "options": [
+      { "value": "door", "label": "t:sections.collection_list.blocks.category.settings.icon.options.door" }, { "value": "roof", "label": "t:sections.collection_list.blocks.category.settings.icon.options.roof" }, { "value": "seat", "label": "t:sections.collection_list.blocks.category.settings.icon.options.seat" },
+      { "value": "shield", "label": "t:sections.collection_list.blocks.category.settings.icon.options.shield" }, { "value": "wind", "label": "t:sections.collection_list.blocks.category.settings.icon.options.wind" }, { "value": "circle", "label": "t:sections.collection_list.blocks.category.settings.icon.options.circle" }
+    ], "default": "door" }
+  ]}],
+  "presets": [{ "name": "t:sections.collection_list.presets.featured_categories.name", "blocks": [
+    { "type": "category", "settings": { "title": "Doors", "icon": "door" } },
+    { "type": "category", "settings": { "title": "Roof", "icon": "roof" } },
+    { "type": "category", "settings": { "title": "Seat", "icon": "seat" } },
+    { "type": "category", "settings": { "title": "Bumpers", "icon": "shield" } },
+    { "type": "category", "settings": { "title": "Windshield", "icon": "wind" } },
+    { "type": "category", "settings": { "title": "Mirror", "icon": "circle" } }
+  ]}]
+}
+{% endschema %}

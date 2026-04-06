@@ -1,0 +1,51 @@
+<section class="vehicle-selector">
+  <div class="page-width">
+    <div class="vehicle-selector__inner">
+      <div class="vehicle-selector__label">
+        <div class="vehicle-selector__icon">
+          <svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><rect x="1" y="3" width="15" height="13" rx="2"/><path d="M16 8h2a2 2 0 012 2v1a2 2 0 01-2 2h-2"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+        </div>
+        <div>
+          <div class="vehicle-selector__title">{{ section.settings.heading | default: 'Vehicle Selector' }}</div>
+          <div class="vehicle-selector__subtitle">{{ section.settings.subheading | default: 'SELECT A VEHICLE' }}</div>
+        </div>
+      </div>
+      <div class="vehicle-selector__dropdowns">
+        {% for block in section.blocks %}
+          <div class="vehicle-selector__select-wrap" {{ block.shopify_attributes }}>
+            <select class="vehicle-selector__select">
+              <option>{{ block.settings.placeholder }}</option>
+              {% assign options = block.settings.options | split: ',' %}
+              {% for opt in options %}<option value="{{ opt | strip | handleize }}">{{ opt | strip }}</option>{% endfor %}
+            </select>
+            <svg class="vehicle-selector__chevron" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"/></svg>
+          </div>
+        {% endfor %}
+      </div>
+      <div class="vehicle-selector__actions">
+        <button class="btn btn-primary">SEARCH</button>
+        <button class="vehicle-selector__reset">Reset</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.vehicle_selector.name",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "t:sections.vehicle_selector.settings.heading.label", "default": "Vehicle Selector" },
+    { "type": "text", "id": "subheading", "label": "t:sections.vehicle_selector.settings.subheading.label", "default": "SELECT A VEHICLE" }
+  ],
+  "blocks": [{ "type": "dropdown", "name": "t:sections.vehicle_selector.blocks.dropdown.name", "settings": [
+    { "type": "text", "id": "placeholder", "label": "t:sections.vehicle_selector.blocks.dropdown.settings.placeholder.label", "default": "SELECT" },
+    { "type": "text", "id": "options", "label": "t:sections.vehicle_selector.blocks.dropdown.settings.options.label", "default": "Option 1, Option 2" }
+  ]}],
+  "presets": [{ "name": "t:sections.vehicle_selector.presets.vehicle_selector.name", "blocks": [
+    { "type": "dropdown", "settings": { "placeholder": "TYPE", "options": "UTV, ATV, Side-by-Side" } },
+    { "type": "dropdown", "settings": { "placeholder": "SELECT YEAR", "options": "2026, 2025, 2024, 2023, 2022" } },
+    { "type": "dropdown", "settings": { "placeholder": "SELECT MAKE", "options": "Can-Am, Polaris, CFMoto, Honda, Kawasaki, Yamaha" } },
+    { "type": "dropdown", "settings": { "placeholder": "SELECT MODEL", "options": "Maverick X3, RZR XP 1000, Talon 1000R, TERYX KRX" } }
+  ]}]
+}
+{% endschema %}

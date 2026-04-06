@@ -1,0 +1,25 @@
+<section class="seasonal-banner" style="height: {{ section.settings.height }}px;">
+  {% if section.settings.image != blank %}
+    <div class="seasonal-banner__bg">{{ section.settings.image | image_url: width: 1600 | image_tag: loading: 'lazy' }}</div>
+  {% else %}
+    <div class="seasonal-banner__bg" style="background: linear-gradient(90deg, var(--color-background), var(--color-background-secondary));"></div>
+  {% endif %}
+  <div class="seasonal-banner__overlay"></div>
+  <div class="seasonal-banner__content">
+    {% if section.settings.heading != blank %}
+      <h2 class="seasonal-banner__heading">{{ section.settings.heading }}</h2>
+    {% endif %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.seasonal_banner.name",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "t:sections.seasonal_banner.settings.heading.label", "default": "SEASONAL BESTSELLERS" },
+    { "type": "image_picker", "id": "image", "label": "t:sections.seasonal_banner.settings.image.label" },
+    { "type": "range", "id": "height", "label": "t:sections.seasonal_banner.settings.height.label", "min": 200, "max": 600, "step": 50, "unit": "px", "default": 400 }
+  ],
+  "presets": [{ "name": "t:sections.seasonal_banner.presets.seasonal_banner.name" }]
+}
+{% endschema %}

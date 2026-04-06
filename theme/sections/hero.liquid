@@ -1,0 +1,52 @@
+<section class="hero" style="min-height: {{ section.settings.height }}px;">
+  {% if section.settings.image != blank %}
+    <div class="hero__bg">
+      {{ section.settings.image | image_url: width: 2400 | image_tag: loading: 'eager' }}
+    </div>
+  {% else %}
+    <div class="hero__bg" style="background: linear-gradient(135deg, var(--color-background), var(--color-background-secondary));"></div>
+  {% endif %}
+
+  <div class="hero__overlay" style="opacity: {{ section.settings.overlay_opacity | divided_by: 100.0 }};"></div>
+
+  <div class="hero__content" style="min-height: {{ section.settings.height }}px;">
+    <div class="page-width" style="width:100%;">
+      <div class="hero__text{% if section.settings.content_position == 'center' %} hero__text--center{% endif %}">
+        {% if section.settings.eyebrow != blank %}
+          <p class="hero__eyebrow">{{ section.settings.eyebrow }}</p>
+        {% endif %}
+        {% if section.settings.heading != blank %}
+          <h1 class="hero__heading">{{ section.settings.heading }}</h1>
+        {% endif %}
+        {% if section.settings.text != blank %}
+          <p class="hero__description">{{ section.settings.text }}</p>
+        {% endif %}
+        {% if section.settings.button_label != blank and section.settings.button_link != blank %}
+          <a href="{{ section.settings.button_link }}" class="btn btn-primary">{{ section.settings.button_label }}</a>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.hero.name",
+  "tag": "section",
+  "class": "section-hero",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "t:sections.hero.settings.image.label" },
+    { "type": "range", "id": "height", "label": "t:sections.hero.settings.height.label", "min": 300, "max": 800, "step": 50, "unit": "px", "default": 600 },
+    { "type": "range", "id": "overlay_opacity", "label": "t:sections.hero.settings.overlay_opacity.label", "min": 0, "max": 90, "step": 10, "default": 40 },
+    { "type": "text", "id": "eyebrow", "label": "t:sections.hero.settings.eyebrow.label", "default": "2026 COLLECTION" },
+    { "type": "text", "id": "heading", "label": "t:sections.hero.settings.heading.label", "default": "GEAR UP FOR EVERY TRAIL" },
+    { "type": "textarea", "id": "text", "label": "t:sections.hero.settings.text.label", "default": "Premium UTV accessories designed to withstand the toughest terrain." },
+    { "type": "text", "id": "button_label", "label": "t:sections.hero.settings.button_label.label", "default": "SHOP NOW" },
+    { "type": "url", "id": "button_link", "label": "t:sections.hero.settings.button_link.label" },
+    { "type": "select", "id": "content_position", "label": "t:sections.hero.settings.content_position.label", "options": [
+      { "value": "start", "label": "t:sections.hero.settings.content_position.options.start" }, { "value": "center", "label": "t:sections.hero.settings.content_position.options.center" }
+    ], "default": "start" }
+  ],
+  "presets": [{ "name": "t:sections.hero.presets.hero.name" }]
+}
+{% endschema %}
