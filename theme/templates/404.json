@@ -2,7 +2,18 @@
   "sections": {
     "main": {
       "type": "main-404",
-      "settings": {}
+      "settings": {
+        "heading": "404 Page Not Found",
+        "description": "The page you were looking for does not exist.",
+        "button_label": "Continue shopping"
+      },
+      "blocks": {
+        "v1": { "type": "featured_link", "settings": { "title": "Polaris RZR XP 1000", "bg_color": "#fef2f2" } },
+        "v2": { "type": "featured_link", "settings": { "title": "Can-Am Maverick X3", "bg_color": "#fff7ed" } },
+        "v3": { "type": "featured_link", "settings": { "title": "Honda Pioneer 1000", "bg_color": "#f0fdf4" } },
+        "v4": { "type": "featured_link", "settings": { "title": "Kawasaki Teryx KRX", "bg_color": "#eff6ff" } }
+      },
+      "block_order": ["v1", "v2", "v3", "v4"]
     }
   },
   "order": ["main"]

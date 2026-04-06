@@ -2,17 +2,17 @@
 
 <div class="search-page section-light">
   <div class="page-width" style="padding-top:3rem;padding-bottom:5rem;">
-    {%- comment -%} Header {%- endcomment -%}
+    {%- comment -%} Header + breadcrumb {%- endcomment -%}
     <div class="search-page__header">
       {% if search.performed %}
-        <p class="search-page__meta">
-          {{ search.results_count }} {{ 'content.search_results' | t | downcase }} "{{ terms }}"
+        <p class="search-page__breadcrumb">
+          <a href="/">{{ 'general.breadcrumbs.home' | t | default: 'Home' }}</a> / {{ 'content.search' | t }}: {{ search.results_count }} {{ 'content.search_results' | t | downcase }} "{{ terms }}"
         </p>
       {% endif %}
       <h1 class="search-page__title">{{ 'content.search' | t }}</h1>
     </div>
 
-    {%- comment -%} Search input {%- endcomment -%}
+    {%- comment -%} Search input (centered, full width) {%- endcomment -%}
     <div class="search-page__input-wrap">
       <form action="{{ routes.search_url }}" method="get" role="search">
         <input type="hidden" name="type" value="{{ section.settings.search_type }}">
@@ -23,81 +23,128 @@
       </form>
     </div>
 
+    {%- comment -%} Divider {%- endcomment -%}
+    <div class="search-page__divider"></div>
+
     {%- comment -%} Results {%- endcomment -%}
     {% if search.performed %}
       {% if search.results_count > 0 %}
         {% paginate search.results by section.settings.results_per_page %}
-          {%- comment -%} Toolbar {%- endcomment -%}
-          <div class="search-page__toolbar">
-            <p class="search-page__count"><strong>{{ search.results_count }}</strong> {{ 'content.search_results_resource_products' | t | downcase }}</p>
-          </div>
+          <div class="search-page__layout">
+            {%- comment -%} Sidebar: search filters {%- endcomment -%}
+            {% if search.filters.size > 0 %}
+              <aside class="search-page__sidebar">
+                <form>
+                  <input type="hidden" name="q" value="{{ terms }}">
+                  <input type="hidden" name="type" value="{{ section.settings.search_type }}">
+                  {% for filter in search.filters %}
+                    <details class="collection-filter" open>
+                      <summary class="collection-filter__header">
+                        <span>{{ filter.label }}</span>
+                        <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"/></svg>
+                      </summary>
+                      <div class="collection-filter__body">
+                        {% if filter.type == 'list' %}
+                          <div class="collection-filter__options">
+                            {% for value in filter.values %}
+                              <label class="collection-filter__option">
+                                <input type="checkbox" name="{{ value.param_name }}" value="{{ value.value }}"
+                                       {% if value.active %}checked{% endif %}
+                                       onchange="this.form.submit();">
+                                <span>{{ value.label }} <span class="collection-filter__count">({{ value.count }})</span></span>
+                              </label>
+                            {% endfor %}
+                          </div>
+                        {% elsif filter.type == 'price_range' %}
+                          <div class="collection-filter__price-inputs">
+                            <input type="number" name="{{ filter.min_value.param_name }}" value="{{ filter.min_value.value | money_without_currency }}" placeholder="{{ filter.range_min | money_without_currency }}" onchange="this.form.submit();">
+                            <span>–</span>
+                            <input type="number" name="{{ filter.max_value.param_name }}" value="{{ filter.max_value.value | money_without_currency }}" placeholder="{{ filter.range_max | money_without_currency }}" onchange="this.form.submit();">
+                          </div>
+                        {% endif %}
+                      </div>
+                    </details>
+                  {% endfor %}
+                </form>
+              </aside>
+            {% endif %}
 
-          {%- comment -%} Results grid {%- endcomment -%}
-          <div class="product-grid product-grid--3">
-            {% for item in search.results %}
-              {% if item.object_type == 'product' %}
-                {%- assign product = item -%}
-                <div class="product-card">
-                  <a href="{{ product.url }}">
-                    <div class="product-card__image">
-                      {% if product.compare_at_price > product.price %}
-                        {% assign disc = product.compare_at_price | minus: product.price | times: 100.0 | divided_by: product.compare_at_price | round %}
-                        <span class="product-card__badge product-card__badge--right">{{ disc }}% OFF</span>
-                      {% endif %}
-                      {% if product.featured_image %}
-                        {{ product.featured_image | image_url: width: 600 | image_tag: loading: 'lazy' }}
-                      {% else %}
-                        <svg class="product-card__placeholder" fill="none" stroke="currentColor" stroke-width="1" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="2"/></svg>
-                      {% endif %}
-                    </div>
-                  </a>
-                  <div class="product-card__info">
-                    <a href="{{ product.url }}"><h3 class="product-card__title">{{ product.title }}</h3></a>
-                    <div class="product-card__prices">
-                      <span class="product-card__price">{{ product.price | money }}</span>
-                      {% if product.compare_at_price > product.price %}
-                        <span class="product-card__price-old">{{ product.compare_at_price | money }}</span>
-                      {% endif %}
-                    </div>
-                  </div>
+            {%- comment -%} Results grid {%- endcomment -%}
+            <div class="search-page__main">
+              <div class="search-page__toolbar">
+                <p class="search-page__count"><strong>{{ search.results_count }}</strong> {{ 'content.search_results_resource_products' | t | default: 'Products' }}</p>
+                <div class="search-page__sort-wrap">
+                  <span class="search-page__sort-label">{{ 'content.search_results_view_all' | t | default: 'Relevance' }}</span>
                 </div>
+              </div>
 
-              {% elsif item.object_type == 'article' %}
-                <div class="product-card">
-                  <a href="{{ item.url }}">
-                    <div class="product-card__image">
-                      {% if item.image %}
-                        {{ item.image | image_url: width: 600 | image_tag: loading: 'lazy' }}
-                      {% endif %}
+              <div class="product-grid product-grid--3">
+                {% for item in search.results %}
+                  {% if item.object_type == 'product' %}
+                    {%- assign product = item -%}
+                    <div class="product-card">
+                      <a href="{{ product.url }}">
+                        <div class="product-card__image">
+                          {% if product.compare_at_price > product.price %}
+                            {% assign disc = product.compare_at_price | minus: product.price | times: 100.0 | divided_by: product.compare_at_price | round %}
+                            <span class="product-card__badge product-card__badge--right">{{ disc }}% OFF</span>
+                          {% endif %}
+                          {% if product.featured_image %}
+                            {{ product.featured_image | image_url: width: 600 | image_tag: loading: 'lazy' }}
+                          {% else %}
+                            <svg class="product-card__placeholder" fill="none" stroke="currentColor" stroke-width="1" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="2"/></svg>
+                          {% endif %}
+                        </div>
+                      </a>
+                      <div class="product-card__info">
+                        <a href="{{ product.url }}"><h3 class="product-card__title">{{ product.title }}</h3></a>
+                        <div class="product-card__prices">
+                          <span class="product-card__price">{{ product.price | money }}</span>
+                          {% if product.compare_at_price > product.price %}
+                            <span class="product-card__price-old">{{ product.compare_at_price | money }}</span>
+                          {% endif %}
+                        </div>
+                      </div>
                     </div>
-                  </a>
-                  <div class="product-card__info">
-                    <a href="{{ item.url }}"><h3 class="product-card__title" style="text-transform:none;">{{ item.title }}</h3></a>
-                    <p style="font-size:.8125rem;color:#6b7280;">{{ item.content | strip_html | truncate: 100 }}</p>
-                  </div>
-                </div>
 
-              {% elsif item.object_type == 'page' %}
-                <div class="product-card">
-                  <div class="product-card__info">
-                    <a href="{{ item.url }}"><h3 class="product-card__title" style="text-transform:none;">{{ item.title }}</h3></a>
-                    <p style="font-size:.8125rem;color:#6b7280;">{{ item.content | strip_html | truncate: 100 }}</p>
-                  </div>
+                  {% elsif item.object_type == 'article' %}
+                    <div class="product-card">
+                      <a href="{{ item.url }}">
+                        <div class="product-card__image">
+                          {% if item.image %}
+                            {{ item.image | image_url: width: 600 | image_tag: loading: 'lazy' }}
+                          {% endif %}
+                        </div>
+                      </a>
+                      <div class="product-card__info">
+                        <a href="{{ item.url }}"><h3 class="product-card__title" style="text-transform:none;">{{ item.title }}</h3></a>
+                        <p style="font-size:.8125rem;color:#6b7280;">{{ item.content | strip_html | truncate: 100 }}</p>
+                      </div>
+                    </div>
+
+                  {% elsif item.object_type == 'page' %}
+                    <div class="product-card">
+                      <div class="product-card__info">
+                        <a href="{{ item.url }}"><h3 class="product-card__title" style="text-transform:none;">{{ item.title }}</h3></a>
+                        <p style="font-size:.8125rem;color:#6b7280;">{{ item.content | strip_html | truncate: 100 }}</p>
+                      </div>
+                    </div>
+                  {% endif %}
+                {% endfor %}
+              </div>
+
+              {% if paginate.pages > 1 %}
+                <div class="collection-page__pagination">
+                  {% if paginate.previous %}<a href="{{ paginate.previous.url }}">&larr;</a>{% endif %}
+                  {% for part in paginate.parts %}
+                    {% if part.is_link %}<a href="{{ part.url }}">{{ part.title }}</a>
+                    {% else %}<span class="is-current">{{ part.title }}</span>{% endif %}
+                  {% endfor %}
+                  {% if paginate.next %}<a href="{{ paginate.next.url }}">&rarr;</a>{% endif %}
                 </div>
               {% endif %}
-            {% endfor %}
-          </div>
-
-          {% if paginate.pages > 1 %}
-            <div class="collection-page__pagination">
-              {% if paginate.previous %}<a href="{{ paginate.previous.url }}">&larr;</a>{% endif %}
-              {% for part in paginate.parts %}
-                {% if part.is_link %}<a href="{{ part.url }}">{{ part.title }}</a>
-                {% else %}<span class="is-current">{{ part.title }}</span>{% endif %}
-              {% endfor %}
-              {% if paginate.next %}<a href="{{ paginate.next.url }}">&rarr;</a>{% endif %}
             </div>
-          {% endif %}
+          </div>
         {% endpaginate %}
 
       {% else %}
@@ -113,7 +160,7 @@
 {
   "name": "t:sections.search_results.name",
   "tag": "section",
-  "class": "section-main-search",
+  "class": "section-search-results",
   "settings": [
     {
       "type": "select",
@@ -121,7 +168,7 @@
       "label": "t:sections.search_results.settings.search_type.label",
       "options": [
         { "value": "product", "label": "t:sections.search_results.settings.search_type.options.product" },
-        { "value": "product,article,page", "label": "t:sections.search_results.settings.search_type.options.product_article_page" }
+        { "value": "product,article,page", "label": "t:sections.search_results.settings.search_type.options.all" }
       ],
       "default": "product,article,page"
     },
