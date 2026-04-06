@@ -1,0 +1,27 @@
+<section class="main-list-collections">
+  <div class="page-width">
+    <h1>{{ 'collections.general.title' | t | default: 'Collections' }}</h1>
+
+    <div class="collection-grid">
+      {% for collection in collections %}
+        {% if collection.handle != 'frontpage' %}
+          <a href="{{ collection.url }}" class="collection-card">
+            {% if collection.image %}
+              {{ collection.image | image_url: width: 600 | image_tag: loading: 'lazy' }}
+            {% endif %}
+            <h3>{{ collection.title }}</h3>
+            <p>{{ collection.products_count }} {{ 'collections.general.items' | t | default: 'products' }}</p>
+          </a>
+        {% endif %}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.main_collection_list.name",
+  "tag": "section",
+  "class": "section section-main-list-collections"
+}
+{% endschema %}

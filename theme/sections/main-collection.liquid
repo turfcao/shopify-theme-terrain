@@ -1,0 +1,121 @@
+{% paginate collection.products by section.settings.products_per_page %}
+<div class="collection-page">
+  <div class="page-width" style="padding-top:1.5rem;">
+    <div class="collection-page__header">
+      <h1 class="collection-page__title">{{ collection.title }}</h1>
+      {% if collection.description != blank %}
+        <p class="collection-page__desc">{{ collection.description }}</p>
+      {% endif %}
+    </div>
+
+    <div class="collection-page__toolbar">
+      <p class="collection-page__count"><strong>{{ collection.products_count }}</strong> Products</p>
+      <div class="collection-page__sort">
+        <label for="SortBy">Sort</label>
+        <select id="SortBy" onchange="window.location.href=this.value;">
+          {% for option in collection.sort_options %}
+            <option value="{{ collection.url }}?sort_by={{ option.value }}" {% if collection.sort_by == option.value %}selected{% endif %}>{{ option.name }}</option>
+          {% endfor %}
+        </select>
+      </div>
+    </div>
+
+    <div class="product-grid" style="--grid-cols: {{ section.settings.grid_columns }}; --image-ratio: {{ section.settings.image_ratio }};">
+      <style>.product-grid[style] { grid-template-columns: repeat(var(--grid-cols), 1fr); } @media(max-width:1023px){.product-grid[style]{grid-template-columns:repeat(2,1fr);}} @media(max-width:639px){.product-grid[style]{grid-template-columns:1fr;}} .product-grid[style] .product-card__image { aspect-ratio: var(--image-ratio); }</style>
+      {% for product in collection.products %}
+        <div class="product-card">
+          <a href="{{ product.url }}">
+            <div class="product-card__image">
+              {% if product.compare_at_price > product.price %}
+                {% assign disc = product.compare_at_price | minus: product.price | times: 100.0 | divided_by: product.compare_at_price | round %}
+                <span class="product-card__badge product-card__badge--right">{{ disc }}% OFF</span>
+              {% endif %}
+              {% if product.featured_image %}
+                {{ product.featured_image | image_url: width: 600 | image_tag: loading: 'lazy' }}
+              {% else %}
+                <svg class="product-card__placeholder" fill="none" stroke="currentColor" stroke-width="1" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="2"/></svg>
+              {% endif %}
+            </div>
+          </a>
+          <div class="product-card__info">
+            <a href="{{ product.url }}"><h3 class="product-card__title">{{ product.title }}</h3></a>
+            <div class="product-card__prices">
+              <span class="product-card__price">{{ product.price | money }}</span>
+              {% if product.compare_at_price > product.price %}
+                <span class="product-card__price-old">{{ product.compare_at_price | money }}</span>
+              {% endif %}
+            </div>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+
+    {% if paginate.pages > 1 %}
+      <div class="collection-page__pagination">
+        {% if paginate.previous %}<a href="{{ paginate.previous.url }}">&larr;</a>{% endif %}
+        {% for part in paginate.parts %}
+          {% if part.is_link %}
+            <a href="{{ part.url }}">{{ part.title }}</a>
+          {% else %}
+            <span class="is-current">{{ part.title }}</span>
+          {% endif %}
+        {% endfor %}
+        {% if paginate.next %}<a href="{{ paginate.next.url }}">&rarr;</a>{% endif %}
+      </div>
+    {% endif %}
+  </div>
+</div>
+{% endpaginate %}
+
+{% schema %}
+{
+  "name": "t:sections.main_collection.name",
+  "tag": "section",
+  "class": "section-main-collection",
+  "settings": [
+    {
+      "type": "range",
+      "id": "products_per_page",
+      "label": "t:sections.main_collection.settings.products_per_page.label",
+      "min": 6,
+      "max": 48,
+      "step": 6,
+      "default": 12
+    },
+    {
+      "type": "select",
+      "id": "grid_columns",
+      "label": "t:sections.main_collection.settings.grid_columns.label",
+      "options": [
+        { "value": "2", "label": "t:sections.main_collection.settings.grid_columns.options.2" },
+        { "value": "3", "label": "t:sections.main_collection.settings.grid_columns.options.3" },
+        { "value": "4", "label": "t:sections.main_collection.settings.grid_columns.options.4" }
+      ],
+      "default": "3"
+    },
+    {
+      "type": "select",
+      "id": "image_ratio",
+      "label": "t:sections.main_collection.settings.image_ratio.label",
+      "options": [
+        { "value": "4/3", "label": "t:sections.main_collection.settings.image_ratio.options.4_3" },
+        { "value": "1/1", "label": "t:sections.main_collection.settings.image_ratio.options.1_1" },
+        { "value": "3/4", "label": "t:sections.main_collection.settings.image_ratio.options.3_4" }
+      ],
+      "default": "4/3"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_sort",
+      "label": "t:sections.main_collection.settings.show_sort.label",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_sale_badge",
+      "label": "t:sections.main_collection.settings.show_sale_badge.label",
+      "default": true
+    }
+  ]
+}
+{% endschema %}

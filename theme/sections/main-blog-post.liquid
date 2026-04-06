@@ -1,0 +1,88 @@
+<div class="article-page section-light">
+  <div class="page-width" style="padding-top:3rem;padding-bottom:5rem;">
+    {%- comment -%} Breadcrumb {%- endcomment -%}
+    <nav class="pdp__breadcrumb">
+      <a href="/">{{ 'general.breadcrumbs.home' | t | default: 'Home' }}</a>
+      <span>/</span>
+      <a href="{{ blog.url }}">{{ blog.title }}</a>
+      <span>/</span>
+      <strong style="color:#111;">{{ article.title }}</strong>
+    </nav>
+
+    <article class="article" itemscope itemtype="https://schema.org/BlogPosting">
+      {%- comment -%} Header {%- endcomment -%}
+      <header class="article__header">
+        <h1 class="article__title" itemprop="headline">{{ article.title }}</h1>
+        <div class="article__meta">
+          <time datetime="{{ article.published_at | date: '%Y-%m-%d' }}" itemprop="datePublished">{{ article.published_at | date: '%B %d, %Y' }}</time>
+          <span>&middot;</span>
+          <span itemprop="author">{{ article.author }}</span>
+          {% if article.tags.size > 0 %}
+            <span>&middot;</span>
+            {% for tag in article.tags %}
+              <a href="{{ blog.url }}/tagged/{{ tag | handleize }}">{{ tag }}</a>{% unless forloop.last %}, {% endunless %}
+            {% endfor %}
+          {% endif %}
+        </div>
+      </header>
+
+      {%- comment -%} Featured image {%- endcomment -%}
+      {% if article.image %}
+        <div class="article__image" itemprop="image">
+          {{ article.image | image_url: width: 1200 | image_tag: loading: 'eager' }}
+        </div>
+      {% endif %}
+
+      {%- comment -%} Content {%- endcomment -%}
+      <div class="article__content prose" itemprop="articleBody">
+        {{ article.content }}
+      </div>
+
+      {%- comment -%} Comments {%- endcomment -%}
+      {% if blog.comments_enabled? %}
+        <div class="article__comments">
+          <h2>{{ 'blogs.article.comments_heading' | t: count: article.comments_count | default: 'Comments' }}</h2>
+
+          {% for comment in article.comments %}
+            <div class="article__comment">
+              <p class="article__comment-meta"><strong>{{ comment.author }}</strong> &middot; {{ comment.created_at | date: '%B %d, %Y' }}</p>
+              <div>{{ comment.content }}</div>
+            </div>
+          {% endfor %}
+
+          {% form 'new_comment', article %}
+            <h3>{{ 'blogs.comment_form.heading' | t }}</h3>
+            <div class="article__comment-form">
+              <input type="text" name="comment[author]" placeholder="{{ 'blogs.comment_form.name' | t }}" required class="search-page__input" style="border-color:#d1d5db;font-size:.875rem;">
+              <input type="email" name="comment[email]" placeholder="{{ 'blogs.comment_form.email' | t }}" required class="search-page__input" style="border-color:#d1d5db;font-size:.875rem;">
+              <textarea name="comment[body]" placeholder="{{ 'blogs.comment_form.message' | t }}" required class="cart-page__note" style="min-height:8rem;"></textarea>
+              <button type="submit" class="btn btn-dark">{{ 'blogs.comment_form.post' | t }}</button>
+            </div>
+          {% endform %}
+        </div>
+      {% endif %}
+    </article>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "t:sections.main_blog_post.name",
+  "tag": "section",
+  "class": "section-main-article",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_date",
+      "label": "t:sections.main_blog_post.settings.show_date.label",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_author",
+      "label": "t:sections.main_blog_post.settings.show_author.label",
+      "default": true
+    }
+  ]
+}
+{% endschema %}

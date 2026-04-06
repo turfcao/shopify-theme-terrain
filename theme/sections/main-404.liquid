@@ -1,0 +1,38 @@
+<div class="page-404">
+  <h1>{{ section.settings.heading | default: '404' }}</h1>
+  <p>{{ section.settings.description | default: 'The page you were looking for does not exist.' }}</p>
+  <a href="{{ section.settings.button_link | default: '/' }}">{{ section.settings.button_label | default: 'Continue shopping' }}</a>
+</div>
+
+{% schema %}
+{
+  "name": "t:sections.main_404.name",
+  "tag": "section",
+  "class": "section-main-404",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:sections.main_404.settings.heading.label",
+      "default": "404"
+    },
+    {
+      "type": "text",
+      "id": "description",
+      "label": "t:sections.main_404.settings.description.label",
+      "default": "The page you were looking for does not exist."
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "t:sections.main_404.settings.button_label.label",
+      "default": "Continue shopping"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "t:sections.main_404.settings.button_link.label"
+    }
+  ]
+}
+{% endschema %}
