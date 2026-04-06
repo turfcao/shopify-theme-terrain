@@ -1,50 +1,63 @@
 {%- assign collection = collections[section.settings.collection] -%}
-<section class="best-sellers" style="padding-top: {{ section.settings.padding_top }}px; padding-bottom: {{ section.settings.padding_bottom }}px;">
+{%- assign cols = section.settings.columns | default: '4' -%}
+{%- assign layout = section.settings.layout | default: 'grid' -%}
+{%- assign scheme = section.settings.color_scheme | default: 'light' -%}
+{%- assign card_style = section.settings.card_style | default: 'bordered' -%}
+{%- assign ratio = section.settings.image_ratio | default: '4/3' -%}
+{%- assign show_badge = section.settings.show_badge -%}
+{%- assign show_atc = section.settings.show_add_to_cart -%}
+
+<section class="product-list product-list--{{ scheme }}"
+         style="padding-top:{{ section.settings.padding_top }}px;padding-bottom:{{ section.settings.padding_bottom }}px;">
   <div class="page-width">
     {% if section.settings.heading != blank %}
-      <h2 class="best-sellers__heading">{{ section.settings.heading }}</h2>
+      <h2 class="product-list__heading">{{ section.settings.heading }}</h2>
     {% endif %}
-    <div class="product-grid product-grid--4">
-      {% for product in collection.products limit: section.settings.products_to_show %}
-        <div class="product-card">
-          <a href="{{ product.url }}">
-            <div class="product-card__image">
-              {% if product.compare_at_price > product.price %}
-                <span class="product-card__badge">SALE</span>
-              {% endif %}
-              {% if product.featured_image %}
-                {{ product.featured_image | image_url: width: 600 | image_tag: loading: 'lazy' }}
-              {% else %}
-                <svg class="product-card__placeholder" fill="none" stroke="currentColor" stroke-width="1" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="2"/><path d="M7 2v20M17 2v20M2 12h20"/></svg>
-              {% endif %}
+    {% if section.settings.subheading != blank %}
+      <p class="product-list__subheading">{{ section.settings.subheading }}</p>
+    {% endif %}
+
+    {%- comment -%} Grid mode {%- endcomment -%}
+    {% if layout == 'grid' %}
+      <div class="product-list__grid" style="--pl-cols:{{ cols }};--pl-ratio:{{ ratio }};">
+        {% for product in collection.products limit: section.settings.products_to_show %}
+          {% render 'product-card', product: product, card_style: card_style, scheme: scheme, show_badge: show_badge, show_atc: show_atc, ratio: ratio %}
+        {% else %}
+          {% for i in (1..4) %}
+            <div class="pcard pcard--{{ card_style }}">
+              <div class="pcard__image"><svg style="width:4rem;height:4rem;color:#d1d5db;" fill="none" stroke="currentColor" stroke-width="1" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="2"/></svg></div>
+              <div class="pcard__info"><div style="height:1rem;background:rgba(128,128,128,.15);border-radius:.25rem;width:75%;margin-bottom:.75rem;"></div><div style="height:1.25rem;background:rgba(128,128,128,.15);border-radius:.25rem;width:33%;"></div></div>
             </div>
-          </a>
-          <div class="product-card__info">
-            <a href="{{ product.url }}"><h3 class="product-card__title">{{ product.title }}</h3></a>
-            <div class="product-card__prices">
-              {% if product.compare_at_price > product.price %}
-                <span class="product-card__price-old">{{ product.compare_at_price | money }}</span>
-              {% endif %}
-              <span class="product-card__price">{{ product.price | money }}</span>
-            </div>
-          </div>
-        </div>
-      {% else %}
-        {% for i in (1..4) %}
-          <div class="product-card">
-            <div class="product-card__image">
-              <svg class="product-card__placeholder" fill="none" stroke="currentColor" stroke-width="1" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="2"/><path d="M7 2v20M17 2v20M2 12h20"/></svg>
-            </div>
-            <div class="product-card__info">
-              <div style="height:1rem;background:#e5e7eb;border-radius:.25rem;width:75%;margin-bottom:.75rem;"></div>
-              <div style="height:1.25rem;background:#e5e7eb;border-radius:.25rem;width:33%;"></div>
-            </div>
-          </div>
+          {% endfor %}
         {% endfor %}
-      {% endfor %}
-    </div>
+      </div>
+    {% endif %}
+
+    {%- comment -%} Carousel mode {%- endcomment -%}
+    {% if layout == 'carousel' %}
+      <div class="product-list__carousel" data-product-list-carousel>
+        <div class="product-list__carousel-track" data-product-list-track style="--pl-ratio:{{ ratio }};">
+          {% for product in collection.products limit: section.settings.products_to_show %}
+            <div class="product-list__carousel-slide" style="--pl-cols:{{ cols }};">
+              {% render 'product-card', product: product, card_style: card_style, scheme: scheme, show_badge: show_badge, show_atc: show_atc, ratio: ratio %}
+            </div>
+          {% endfor %}
+        </div>
+        {% assign product_count = collection.products | size %}
+        {% assign cols_num = cols | plus: 0 %}
+        {% if product_count > cols_num %}
+          <button class="product-list__arrow product-list__arrow--prev" data-pl-prev aria-label="{{ 'accessibility.slideshow_previous' | t }}">
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>
+          </button>
+          <button class="product-list__arrow product-list__arrow--next" data-pl-next aria-label="{{ 'accessibility.slideshow_next' | t }}">
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg>
+          </button>
+        {% endif %}
+      </div>
+    {% endif %}
+
     {% if section.settings.button_label != blank %}
-      <div class="best-sellers__cta">
+      <div class="product-list__cta">
         <a href="{{ collection.url | default: '/collections/all' }}" class="btn btn-primary">{{ section.settings.button_label }}</a>
       </div>
     {% endif %}
@@ -53,15 +66,44 @@
 
 {% schema %}
 {
-  "name": "t:sections.product_list.name",
+  "name": "Product list",
+  "class": "section-product-list",
   "settings": [
-    { "type": "text", "id": "heading", "label": "t:sections.product_list.settings.heading.label", "default": "BEST SELLERS" },
-    { "type": "collection", "id": "collection", "label": "t:sections.product_list.settings.collection.label" },
-    { "type": "range", "id": "products_to_show", "label": "t:sections.product_list.settings.products_to_show.label", "min": 2, "max": 12, "step": 1, "default": 4 },
-    { "type": "text", "id": "button_label", "label": "t:sections.product_list.settings.button_label.label", "default": "VIEW ALL" },
-    { "type": "range", "id": "padding_top", "label": "t:sections.product_list.settings.padding_top.label", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 64 },
-    { "type": "range", "id": "padding_bottom", "label": "t:sections.product_list.settings.padding_bottom.label", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 64 }
+    { "type": "text", "id": "heading", "label": "Heading", "default": "BEST SELLERS" },
+    { "type": "text", "id": "subheading", "label": "Subheading" },
+    { "type": "collection", "id": "collection", "label": "Collection" },
+    { "type": "range", "id": "products_to_show", "label": "Products to show", "min": 2, "max": 12, "step": 1, "default": 4 },
+    { "type": "header", "content": "Layout" },
+    { "type": "select", "id": "layout", "label": "Layout", "options": [
+      { "value": "grid", "label": "Grid" },
+      { "value": "carousel", "label": "Carousel" }
+    ], "default": "grid" },
+    { "type": "select", "id": "columns", "label": "Columns (desktop)", "options": [
+      { "value": "2", "label": "2" },
+      { "value": "3", "label": "3" },
+      { "value": "4", "label": "4" }
+    ], "default": "4" },
+    { "type": "select", "id": "image_ratio", "label": "Image ratio", "options": [
+      { "value": "4/3", "label": "Landscape (4:3)" },
+      { "value": "1/1", "label": "Square (1:1)" },
+      { "value": "3/4", "label": "Portrait (3:4)" }
+    ], "default": "4/3" },
+    { "type": "header", "content": "Style" },
+    { "type": "select", "id": "color_scheme", "label": "Color scheme", "options": [
+      { "value": "light", "label": "Light" },
+      { "value": "dark", "label": "Dark" }
+    ], "default": "light" },
+    { "type": "select", "id": "card_style", "label": "Card style", "options": [
+      { "value": "bordered", "label": "Bordered" },
+      { "value": "flat", "label": "Flat (no border)" }
+    ], "default": "bordered" },
+    { "type": "checkbox", "id": "show_badge", "label": "Show sale badge", "default": true },
+    { "type": "checkbox", "id": "show_add_to_cart", "label": "Show add to cart button", "default": false },
+    { "type": "text", "id": "button_label", "label": "View all button", "default": "VIEW ALL" },
+    { "type": "header", "content": "Spacing" },
+    { "type": "range", "id": "padding_top", "label": "Top padding", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 64 },
+    { "type": "range", "id": "padding_bottom", "label": "Bottom padding", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 64 }
   ],
-  "presets": [{ "name": "t:sections.product_list.presets.best_sellers.name" }]
+  "presets": [{ "name": "Product list" }]
 }
 {% endschema %}

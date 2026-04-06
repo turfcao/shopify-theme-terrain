@@ -40,7 +40,29 @@
       "settings": {
         "heading": "BEST SELLERS",
         "products_to_show": 4,
-        "button_label": "VIEW ALL"
+        "button_label": "VIEW ALL",
+        "layout": "grid",
+        "columns": "4",
+        "color_scheme": "light",
+        "card_style": "bordered",
+        "show_badge": true,
+        "show_add_to_cart": false
+      }
+    },
+    "popular-products": {
+      "type": "product-list",
+      "settings": {
+        "heading": "POPULAR PRODUCTS",
+        "subheading": "Best-selling accessories for your ride",
+        "products_to_show": 8,
+        "button_label": "VIEW ALL",
+        "layout": "carousel",
+        "columns": "4",
+        "color_scheme": "dark",
+        "card_style": "flat",
+        "show_badge": true,
+        "show_add_to_cart": true,
+        "image_ratio": "1/1"
       }
     },
     "bundle-banner": {
@@ -101,6 +123,7 @@
     "hero",
     "promo-cards",
     "product-list",
+    "popular-products",
     "bundle-banner",
     "collection-list",
     "value-props",
