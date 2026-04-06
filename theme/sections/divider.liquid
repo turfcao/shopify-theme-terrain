@@ -1,0 +1,69 @@
+<div class="divider color-scheme-{{ section.settings.color_scheme }}"
+     style="padding-top:{{ section.settings.padding_top }}px;padding-bottom:{{ section.settings.padding_bottom }}px;">
+  <div class="page-width">
+    <hr class="divider__rule"
+        style="border-color:var(--scheme-border, #e5e7eb);border-width:{{ section.settings.thickness }}px 0 0 0;max-width:{{ section.settings.width }}%;">
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "t:sections.divider.name",
+  "tag": "section",
+  "class": "section-divider",
+  "settings": [
+    {
+      "type": "range",
+      "id": "thickness",
+      "label": "t:sections.divider.settings.thickness.label",
+      "min": 1,
+      "max": 6,
+      "step": 1,
+      "unit": "px",
+      "default": 1
+    },
+    {
+      "type": "range",
+      "id": "width",
+      "label": "t:sections.divider.settings.width.label",
+      "min": 20,
+      "max": 100,
+      "step": 10,
+      "unit": "%",
+      "default": 100
+    },
+    {
+      "type": "select",
+      "id": "color_scheme",
+      "label": "t:sections.divider.settings.color_scheme.label",
+      "options": [
+        { "value": "1", "label": "Scheme 1" },
+        { "value": "2", "label": "Scheme 2" },
+        { "value": "3", "label": "Scheme 3" }
+      ],
+      "default": "1"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "t:sections.divider.settings.padding_top.label",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 32
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "t:sections.divider.settings.padding_bottom.label",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 32
+    }
+  ],
+  "presets": [{ "name": "t:sections.divider.presets.divider.name" }]
+}
+{% endschema %}

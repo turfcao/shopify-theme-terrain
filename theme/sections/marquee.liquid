@@ -1,0 +1,108 @@
+<div class="marquee color-scheme-{{ section.settings.color_scheme }}"
+     style="padding-top:{{ section.settings.padding_top }}px;padding-bottom:{{ section.settings.padding_bottom }}px;--marquee-speed:{{ section.settings.speed }}s;">
+  <div class="marquee__track" {% if section.settings.pause_on_hover %}data-pause-hover{% endif %}>
+    <div class="marquee__content" aria-hidden="false">
+      {% for block in section.blocks %}
+        <span class="marquee__item" {{ block.shopify_attributes }}>
+          {{ block.settings.text }}
+          {% unless forloop.last %}<span class="marquee__sep">{{ section.settings.separator }}</span>{% endunless %}
+        </span>
+      {% endfor %}
+    </div>
+    <div class="marquee__content" aria-hidden="true">
+      {% for block in section.blocks %}
+        <span class="marquee__item">
+          {{ block.settings.text }}
+          {% unless forloop.last %}<span class="marquee__sep">{{ section.settings.separator }}</span>{% endunless %}
+        </span>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "t:sections.marquee.name",
+  "tag": "section",
+  "class": "section-marquee",
+  "settings": [
+    {
+      "type": "range",
+      "id": "speed",
+      "label": "t:sections.marquee.settings.speed.label",
+      "min": 5,
+      "max": 60,
+      "step": 5,
+      "unit": "s",
+      "default": 20
+    },
+    {
+      "type": "text",
+      "id": "separator",
+      "label": "t:sections.marquee.settings.separator.label",
+      "default": "—"
+    },
+    {
+      "type": "checkbox",
+      "id": "pause_on_hover",
+      "label": "t:sections.marquee.settings.pause_on_hover.label",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "color_scheme",
+      "label": "t:sections.marquee.settings.color_scheme.label",
+      "options": [
+        { "value": "1", "label": "Scheme 1" },
+        { "value": "2", "label": "Scheme 2" },
+        { "value": "3", "label": "Scheme 3" }
+      ],
+      "default": "2"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "t:sections.marquee.settings.padding_top.label",
+      "min": 0,
+      "max": 60,
+      "step": 4,
+      "unit": "px",
+      "default": 12
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "t:sections.marquee.settings.padding_bottom.label",
+      "min": 0,
+      "max": 60,
+      "step": 4,
+      "unit": "px",
+      "default": 12
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "name": "t:sections.marquee.blocks.text.name",
+      "settings": [
+        {
+          "type": "text",
+          "id": "text",
+          "label": "t:sections.marquee.blocks.text.settings.text.label",
+          "default": "Free shipping on orders over $50"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.marquee.presets.marquee.name",
+      "blocks": [
+        { "type": "text", "settings": { "text": "Free shipping on orders over $50" } },
+        { "type": "text", "settings": { "text": "30-day hassle-free returns" } },
+        { "type": "text", "settings": { "text": "2-year manufacturer warranty" } }
+      ]
+    }
+  ]
+}
+{% endschema %}
