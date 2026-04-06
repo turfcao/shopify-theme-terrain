@@ -1,38 +1,83 @@
 {%- comment -%}
   Renders a single product media item (image, video, external_video, model).
-  @param media — the media object
-  @param zoom — enable image zoom (boolean)
-  @param vloop — enable video loop (boolean)
-  @param fit — object-fit value (contain/cover)
+  @param media     — the media object
+  @param zoom      — enable image zoom (boolean)
+  @param vloop     — enable video loop (boolean)
+  @param fit       — object-fit value (contain/cover)
+  @param lazy      — lazy-load images (boolean, default true)
+  @param hi_res    — max resolution width for zoom (default 2400)
 {%- endcomment -%}
+
+{%- liquid
+  unless hi_res
+    assign hi_res = 2400
+  endunless
+  unless lazy == false
+    assign lazy = true
+  endunless
+  assign loading_attr = 'lazy'
+  if lazy == false
+    assign loading_attr = 'eager'
+  endif
+-%}
 
 {% case media.media_type %}
   {% when 'image' %}
-    <div class="pdp__media-wrap{% if zoom %} pdp__media-wrap--zoom{% endif %}" {% if zoom %}data-zoom{% endif %}>
-      {{ media | image_url: width: 1200 | image_tag:
-        loading: 'lazy',
-        class: 'pdp__media-img',
-        style: 'object-fit:' | append: fit,
-        data-zoom-src: media | image_url: width: 2400
-      }}
+    {%- liquid
+      assign focal = media.preview_image.presentation.focal_point
+      if focal
+        assign obj_pos = focal | replace: ',', ' '
+      else
+        assign obj_pos = '50% 50%'
+      endif
+      assign max_src = media | image_url: width: hi_res
+      assign img_style = 'object-fit:' | append: fit | append: ';object-position:' | append: obj_pos
+    -%}
+    <div class="pdp__media-item pdp__media-item--image{% if zoom %} pdp__media-item--zoomable{% endif %}"
+         {% if zoom %}data-zoom{% endif %}
+         data-media-type="image"
+         data-media-id="{{ media.id }}">
+      <img src="{{ media | image_url: width: 1200 }}"
+           alt="{{ media.alt | escape }}"
+           loading="{{ loading_attr }}"
+           width="{{ media.width }}"
+           height="{{ media.height }}"
+           class="pdp__media-img"
+           style="{{ img_style }}"
+           data-max-resolution="{{ max_src }}">
     </div>
 
   {% when 'video' %}
-    <div class="pdp__media-wrap pdp__media-wrap--video">
+    <div class="pdp__media-item pdp__media-item--video"
+         data-media-type="video"
+         data-media-id="{{ media.id }}">
       {{ media | video_tag: autoplay: false, loop: vloop, controls: true, muted: false, class: 'pdp__media-video' }}
+      <span class="pdp__media-badge" aria-hidden="true">
+        <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+      </span>
     </div>
 
   {% when 'external_video' %}
-    <div class="pdp__media-wrap pdp__media-wrap--video">
+    <div class="pdp__media-item pdp__media-item--video"
+         data-media-type="external_video"
+         data-media-id="{{ media.id }}">
       {{ media | external_video_tag: loading: 'lazy', class: 'pdp__media-video' }}
+      <span class="pdp__media-badge" aria-hidden="true">
+        <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+      </span>
     </div>
 
   {% when 'model' %}
-    <div class="pdp__media-wrap pdp__media-wrap--model">
+    <div class="pdp__media-item pdp__media-item--model"
+         data-media-type="model"
+         data-media-id="{{ media.id }}">
       {{ media | model_viewer_tag: reveal: 'interaction', toggleable: true, class: 'pdp__media-model' }}
       <button class="pdp__media-model-btn" aria-label="{{ 'accessibility.play_model' | t }}">
         <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 22C6.5 22 2 17.5 2 12S6.5 2 12 2s10 4.5 10 10-4.5 10-10 10z"/><path d="M10 8l6 4-6 4V8z"/></svg>
         {{ 'accessibility.view_in_space' | t | default: 'View in your space' }}
       </button>
+      <span class="pdp__media-badge" aria-hidden="true">
+        <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+      </span>
     </div>
 {% endcase %}

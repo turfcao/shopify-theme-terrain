@@ -30,71 +30,27 @@
     {% endif %}
 
     <div class="pdp__layout">
-      {%- comment -%} ===== Product Media ===== {%- endcomment -%}
-      <div class="pdp__gallery" data-product-gallery data-layout="{{ gl }}"
-           {% if constrain %}data-constrain{% endif %}
-           style="--media-radius:{{ radius }}px;--media-fit:{{ fit }};--grid-gap:{{ gap }}px;--grid-cols:{{ cols }};">
-
-        {%- comment -%} Grid layout (desktop) {%- endcomment -%}
-        {% if gl == 'grid' %}
-          <div class="pdp__grid">
-            {% for media in product.media %}
-              {%- assign is_first = false -%}
-              {%- if forloop.first and first_full -%}{%- assign is_first = true -%}{%- endif -%}
-              <div class="pdp__grid-item{% if is_first %} pdp__grid-item--full{% endif %}"
-                   data-media-id="{{ media.id }}"
-                   {% if ratio != 'auto' %}style="aspect-ratio:{{ ratio }};"{% endif %}>
-                {% render 'product-media', media: media, zoom: zoom, vloop: vloop, fit: fit %}
-              </div>
-            {% endfor %}
-          </div>
-        {% endif %}
-
-        {%- comment -%} Carousel layout (desktop + always on mobile) {%- endcomment -%}
-        {% if gl == 'carousel' or product.media.size > 0 %}
-          <div class="pdp__carousel{% if gl == 'grid' %} pdp__carousel--mobile-only{% endif %}" data-carousel>
-            <div class="pdp__carousel-track" data-carousel-track>
-              {% for media in product.media %}
-                <div class="pdp__carousel-slide{% if forloop.first %} is-active{% endif %}"
-                     data-media-id="{{ media.id }}" data-index="{{ forloop.index0 }}"
-                     {% if ratio != 'auto' %}style="aspect-ratio:{{ ratio }};"{% endif %}>
-                  {% render 'product-media', media: media, zoom: zoom, vloop: vloop, fit: fit %}
-                </div>
-              {% endfor %}
-            </div>
-
-            {%- comment -%} Carousel nav {%- endcomment -%}
-            {% if product.media.size > 1 %}
-              <button class="pdp__carousel-prev" data-carousel-prev aria-label="{{ 'accessibility.slideshow_previous' | t }}">
-                <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>
-              </button>
-              <button class="pdp__carousel-next" data-carousel-next aria-label="{{ 'accessibility.slideshow_next' | t }}">
-                <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg>
-              </button>
-
-              {%- comment -%} Pagination {%- endcomment -%}
-              {% if pagination == 'dots' %}
-                <div class="pdp__carousel-dots" data-carousel-dots>
-                  {% for media in product.media %}
-                    <button class="pdp__carousel-dot{% if forloop.first %} is-active{% endif %}" data-index="{{ forloop.index0 }}"></button>
-                  {% endfor %}
-                </div>
-              {% elsif pagination == 'counter' %}
-                <div class="pdp__carousel-counter" data-carousel-counter>
-                  <span data-current>1</span> / {{ product.media.size }}
-                </div>
-              {% endif %}
-            {% endif %}
-          </div>
-        {% endif %}
-
-        {%- comment -%} No media placeholder {%- endcomment -%}
-        {% if product.media.size == 0 %}
-          <div class="pdp__no-media" {% if ratio != 'auto' %}style="aspect-ratio:{{ ratio }};"{% endif %}>
-            <svg style="width:6rem;height:6rem;color:#d1d5db;" fill="none" stroke="currentColor" stroke-width="1" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="2"/></svg>
-          </div>
-        {% endif %}
-      </div>
+      {%- comment -%} ===== Product Media Gallery ===== {%- endcomment -%}
+      {% render 'product-media-gallery',
+        product: product,
+        variant: product.selected_or_first_available_variant,
+        layout: gl,
+        columns: cols,
+        gap: gap,
+        first_full: first_full,
+        ratio: ratio,
+        fit: fit,
+        radius: radius,
+        constrain: constrain,
+        zoom: zoom,
+        vloop: vloop,
+        hide_variants: hide_variant_media,
+        pagination: pagination,
+        desktop_pagination: section.settings.desktop_pagination,
+        thumb_width: section.settings.thumbnail_width,
+        thumb_radius: section.settings.thumbnail_radius,
+        section_id: section.id
+      %}
 
       {%- comment -%} ===== Info — rendered via blocks ===== {%- endcomment -%}
       <div class="pdp__info">
@@ -146,7 +102,9 @@
                       <label class="pdp__variant-label">{{ option.name }}</label>
                       <select name="id" class="pdp__variant-select">
                         {% for variant in product.variants %}
-                          <option value="{{ variant.id }}" {% if variant == product.selected_or_first_available_variant %}selected{% endif %}>
+                          <option value="{{ variant.id }}"
+                                  {% if variant == product.selected_or_first_available_variant %}selected{% endif %}
+                                  {% if variant.featured_media %}data-media-id="{{ variant.featured_media.id }}"{% endif %}>
                             {{ variant.title }} — {{ variant.price | money }}
                           </option>
                         {% endfor %}
@@ -304,14 +262,51 @@
     },
     {
       "type": "select",
+      "id": "desktop_pagination",
+      "label": "Desktop pagination",
+      "options": [
+        { "value": "dots", "label": "Dots" },
+        { "value": "counter", "label": "Counter" },
+        { "value": "thumbnails", "label": "Thumbnails" },
+        { "value": "none", "label": "None" }
+      ],
+      "default": "thumbnails"
+    },
+    {
+      "type": "select",
       "id": "mobile_pagination",
       "label": "t:sections.main_product.settings.mobile_pagination.label",
       "options": [
         { "value": "dots", "label": "t:sections.main_product.settings.mobile_pagination.options.dots" },
         { "value": "counter", "label": "t:sections.main_product.settings.mobile_pagination.options.counter" },
+        { "value": "hint", "label": "Hint" },
         { "value": "none", "label": "t:sections.main_product.settings.mobile_pagination.options.none" }
       ],
       "default": "dots"
+    },
+    {
+      "type": "header",
+      "content": "Thumbnails"
+    },
+    {
+      "type": "range",
+      "id": "thumbnail_width",
+      "label": "Thumbnail size",
+      "min": 44,
+      "max": 80,
+      "step": 4,
+      "unit": "px",
+      "default": 64
+    },
+    {
+      "type": "range",
+      "id": "thumbnail_radius",
+      "label": "Thumbnail radius",
+      "min": 0,
+      "max": 24,
+      "step": 2,
+      "unit": "px",
+      "default": 0
     },
     {
       "type": "header",

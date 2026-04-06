@@ -5,22 +5,72 @@
       "settings": {
         "show_breadcrumb": true,
         "show_vendor": false,
-        "show_sku": true
+        "show_sku": true,
+        "gallery_layout": "grid",
+        "mobile_pagination": "dots",
+        "desktop_pagination": "thumbnails",
+        "grid_columns": "2",
+        "first_image_full": false,
+        "enable_zoom": true
       },
       "blocks": {
-        "title_1": { "type": "title", "settings": {} },
-        "price_1": { "type": "price", "settings": { "sale_label": "Price Drop" } },
-        "desc_1": { "type": "description", "settings": { "truncate_length": 200 } },
-        "variant_1": { "type": "variant_picker", "settings": { "show_quantity": true } },
-        "trust_1": { "type": "trust_badges", "settings": {
-          "badges": "Hassle Free Returns, Fast Shipping, DIY Install, Ship From USA",
-          "icons": "refresh, truck, wrench, flag"
-        }},
-        "tab_1": { "type": "collapsible_tab", "settings": { "heading": "Description", "content_source": "description" } },
-        "tab_2": { "type": "collapsible_tab", "settings": { "heading": "Warranty", "content_source": "custom", "content": "<p>All products come with a 2-year manufacturer warranty.</p>" } }
+        "title_1": {
+          "type": "title",
+          "settings": {}
+        },
+        "price_1": {
+          "type": "price",
+          "settings": {
+            "sale_label": "Price Drop"
+          }
+        },
+        "desc_1": {
+          "type": "description",
+          "settings": {
+            "truncate_length": 200
+          }
+        },
+        "variant_1": {
+          "type": "variant_picker",
+          "settings": {
+            "show_quantity": true
+          }
+        },
+        "trust_1": {
+          "type": "trust_badges",
+          "settings": {
+            "badges": "Hassle Free Returns, Fast Shipping, DIY Install, Ship From USA",
+            "icons": "refresh, truck, wrench, flag"
+          }
+        },
+        "tab_1": {
+          "type": "collapsible_tab",
+          "settings": {
+            "heading": "Description",
+            "content_source": "description"
+          }
+        },
+        "tab_2": {
+          "type": "collapsible_tab",
+          "settings": {
+            "heading": "Warranty",
+            "content_source": "custom",
+            "content": "<p>All products come with a 2-year manufacturer warranty.</p>"
+          }
+        }
       },
-      "block_order": ["title_1", "price_1", "desc_1", "variant_1", "trust_1", "tab_1", "tab_2"]
+      "block_order": [
+        "title_1",
+        "price_1",
+        "desc_1",
+        "variant_1",
+        "trust_1",
+        "tab_1",
+        "tab_2"
+      ]
     }
   },
-  "order": ["main"]
+  "order": [
+    "main"
+  ]
 }

@@ -1,0 +1,381 @@
+{%- comment -%}
+  Product Media Gallery
+  Renders both grid (desktop) and carousel (mobile) layouts simultaneously.
+  CSS toggles visibility based on breakpoint.
+
+  @param product            — the product object
+  @param variant            — selected or first available variant
+  @param layout             — 'grid' or 'carousel'
+  @param columns            — grid columns: '1' or '2'
+  @param gap                — grid gap in px
+  @param first_full         — first image spans full width (boolean)
+  @param ratio              — image aspect ratio ('auto', '3/4', '1/1', '4/3')
+  @param fit                — object-fit value
+  @param radius             — border radius in px
+  @param constrain          — constrain media to viewport height (boolean)
+  @param zoom               — enable zoom dialog (boolean)
+  @param vloop              — video loop (boolean)
+  @param hide_variants      — hide unselected variant media (boolean)
+  @param desktop_pagination — 'dots', 'counter', 'thumbnails', or 'none'
+  @param pagination         — mobile: 'dots', 'counter', 'hint', or 'none'
+  @param thumb_width        — thumbnail size in px (default 64)
+  @param thumb_radius       — thumbnail border radius in px (default 0)
+  @param section_id         — the section id for unique selectors
+{%- endcomment -%}
+
+{%- liquid
+  comment
+    Build sorted media array: featured variant image first,
+    optionally filter out other variant-assigned images.
+  endcomment
+
+  assign featured_media = variant.featured_media
+  assign sorted_media = ''
+  assign media_ids_used = ''
+
+  if featured_media
+    assign sorted_media = featured_media | concat: sorted_media
+  endif
+
+  for media in product.media
+    if media.id == featured_media.id
+      continue
+    endif
+
+    if hide_variants
+      assign is_variant_media = false
+      for v in product.variants
+        if v.featured_media and v.featured_media.id == media.id and v.id != variant.id
+          assign is_variant_media = true
+          break
+        endif
+      endfor
+      if is_variant_media
+        continue
+      endif
+    endif
+
+    assign sorted_media = sorted_media | concat: media
+  endfor
+
+  comment
+    Determine pagination type.
+    If dots requested but media count > 15, switch to counter.
+  endcomment
+
+  assign effective_pagination = pagination
+  if pagination == 'dots' and product.media.size > 15
+    assign effective_pagination = 'counter'
+  endif
+
+  assign media_count = 0
+  for media in product.media
+    assign skip = false
+    if hide_variants and media.id != featured_media.id
+      for v in product.variants
+        if v.featured_media and v.featured_media.id == media.id and v.id != variant.id
+          assign skip = true
+          break
+        endif
+      endfor
+    endif
+    unless skip
+      assign media_count = media_count | plus: 1
+    endunless
+  endfor
+
+  assign gallery_classes = 'pdp__gallery'
+  if constrain
+    assign gallery_classes = gallery_classes | append: ' pdp__gallery--constrain'
+  endif
+  if layout == 'carousel'
+    assign gallery_classes = gallery_classes | append: ' pdp__gallery--carousel-only'
+  endif
+  if pagination == 'hint'
+    assign gallery_classes = gallery_classes | append: ' pdp__gallery--hint'
+  endif
+-%}
+
+<div class="{{ gallery_classes }}"
+     data-product-gallery
+     data-section-id="{{ section_id }}"
+     data-layout="{{ layout }}"
+     style="--media-radius:{{ radius }}px;--media-fit:{{ fit }};--grid-gap:{{ gap }}px;--grid-cols:{{ columns }};--thumb-width:{{ thumb_width | default: 64 }}px;--thumb-radius:{{ thumb_radius | default: 0 }}px;">
+
+  {%- comment -%} ======== GRID LAYOUT (desktop) ======== {%- endcomment -%}
+  <ul class="pdp__media-grid pdp__media-grid--{{ columns }}col{% if first_full %} pdp__media-grid--first-full{% endif %}"
+      role="list">
+    {%- assign grid_index = 0 -%}
+    {%- if featured_media -%}
+      <li class="pdp__media-grid-item"
+          data-media-id="{{ featured_media.id }}"
+          data-index="{{ grid_index }}"
+          {% if ratio != 'auto' %}style="aspect-ratio:{{ ratio }};"{% endif %}>
+        {% render 'product-media', media: featured_media, zoom: zoom, vloop: vloop, fit: fit, lazy: false %}
+      </li>
+      {%- assign grid_index = grid_index | plus: 1 -%}
+    {%- endif -%}
+
+    {%- for media in product.media -%}
+      {%- if media.id == featured_media.id -%}{%- continue -%}{%- endif -%}
+
+      {%- if hide_variants -%}
+        {%- assign is_variant_media = false -%}
+        {%- for v in product.variants -%}
+          {%- if v.featured_media and v.featured_media.id == media.id and v.id != variant.id -%}
+            {%- assign is_variant_media = true -%}
+            {%- break -%}
+          {%- endif -%}
+        {%- endfor -%}
+        {%- if is_variant_media -%}{%- continue -%}{%- endif -%}
+      {%- endif -%}
+
+      <li class="pdp__media-grid-item"
+          data-media-id="{{ media.id }}"
+          data-index="{{ grid_index }}"
+          {% if ratio != 'auto' %}style="aspect-ratio:{{ ratio }};"{% endif %}>
+        {% render 'product-media', media: media, zoom: zoom, vloop: vloop, fit: fit, lazy: true %}
+      </li>
+      {%- assign grid_index = grid_index | plus: 1 -%}
+    {%- endfor -%}
+  </ul>
+
+  {%- comment -%} ======== CAROUSEL LAYOUT (mobile, or forced) ======== {%- endcomment -%}
+  <div class="pdp__media-carousel" data-carousel aria-roledescription="carousel" aria-label="{{ 'accessibility.product_gallery' | t | default: 'Product gallery' }}">
+    <div class="pdp__media-carousel-track" data-carousel-track>
+      {%- assign slide_index = 0 -%}
+
+      {%- if featured_media -%}
+        <div class="pdp__media-carousel-slide{% if slide_index == 0 %} is-active{% endif %}"
+             data-media-id="{{ featured_media.id }}"
+             data-index="{{ slide_index }}"
+             role="group"
+             aria-roledescription="slide"
+             aria-label="{{ slide_index | plus: 1 }} {{ 'accessibility.of' | t | default: 'of' }} {{ media_count }}"
+             {% if ratio != 'auto' %}style="aspect-ratio:{{ ratio }};"{% endif %}>
+          {% render 'product-media', media: featured_media, zoom: zoom, vloop: vloop, fit: fit, lazy: false %}
+        </div>
+        {%- assign slide_index = slide_index | plus: 1 -%}
+      {%- endif -%}
+
+      {%- for media in product.media -%}
+        {%- if media.id == featured_media.id -%}{%- continue -%}{%- endif -%}
+
+        {%- if hide_variants -%}
+          {%- assign is_variant_media = false -%}
+          {%- for v in product.variants -%}
+            {%- if v.featured_media and v.featured_media.id == media.id and v.id != variant.id -%}
+              {%- assign is_variant_media = true -%}
+              {%- break -%}
+            {%- endif -%}
+          {%- endfor -%}
+          {%- if is_variant_media -%}{%- continue -%}{%- endif -%}
+        {%- endif -%}
+
+        <div class="pdp__media-carousel-slide{% if slide_index == 0 %} is-active{% endif %}"
+             data-media-id="{{ media.id }}"
+             data-index="{{ slide_index }}"
+             role="group"
+             aria-roledescription="slide"
+             aria-label="{{ slide_index | plus: 1 }} {{ 'accessibility.of' | t | default: 'of' }} {{ media_count }}"
+             {% if ratio != 'auto' %}style="aspect-ratio:{{ ratio }};"{% endif %}>
+          {% render 'product-media', media: media, zoom: zoom, vloop: vloop, fit: fit, lazy: true %}
+        </div>
+        {%- assign slide_index = slide_index | plus: 1 -%}
+      {%- endfor -%}
+    </div>
+
+    {%- comment -%} Carousel navigation arrows {%- endcomment -%}
+    {%- if media_count > 1 -%}
+      <button class="pdp__media-arrow pdp__media-arrow--prev" data-carousel-prev
+              aria-label="{{ 'accessibility.slideshow_previous' | t | default: 'Previous slide' }}">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>
+      </button>
+      <button class="pdp__media-arrow pdp__media-arrow--next" data-carousel-next
+              aria-label="{{ 'accessibility.slideshow_next' | t | default: 'Next slide' }}">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg>
+      </button>
+
+      {%- comment -%} Pagination: dots {%- endcomment -%}
+      {%- if effective_pagination == 'dots' -%}
+        <div class="pdp__media-dots" data-carousel-dots role="tablist" aria-label="{{ 'accessibility.slide_pagination' | t | default: 'Slide pagination' }}">
+          {%- for i in (1..media_count) -%}
+            {%- assign dot_idx = forloop.index0 -%}
+            <button class="pdp__media-dot{% if dot_idx == 0 %} is-active{% endif %}"
+                    data-index="{{ dot_idx }}"
+                    role="tab"
+                    aria-selected="{% if dot_idx == 0 %}true{% else %}false{% endif %}"
+                    aria-label="{{ 'accessibility.go_to_slide' | t | default: 'Go to slide' }} {{ forloop.index }}"></button>
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+
+      {%- comment -%} Pagination: counter {%- endcomment -%}
+      {%- if effective_pagination == 'counter' -%}
+        <div class="pdp__media-counter" data-carousel-counter aria-live="polite">
+          <span data-current>1</span> / {{ media_count }}
+        </div>
+      {%- endif -%}
+
+      {%- comment -%} Desktop pagination: thumbnails {%- endcomment -%}
+      {%- if desktop_pagination == 'thumbnails' and media_count > 1 -%}
+        <div class="pdp__media-thumbs pdp__media-thumbs--desktop" data-thumb-position="{{ thumb_position | default: 'bottom' }}">
+          {%- assign dt_idx = 0 -%}
+          {%- if featured_media -%}
+            <button class="pdp__media-thumb" data-thumb-index="{{ dt_idx }}" aria-selected="{% if dt_idx == 0 %}true{% else %}false{% endif %}">
+              <img src="{{ featured_media.preview_image | image_url: width: 144 }}" alt="{{ featured_media.alt }}" loading="lazy" width="72" height="72">
+              {%- if featured_media.media_type == 'video' or featured_media.media_type == 'external_video' -%}
+                <span class="pdp__media-badge">&#9654;</span>
+              {%- endif -%}
+            </button>
+            {%- assign dt_idx = dt_idx | plus: 1 -%}
+          {%- endif -%}
+          {%- for media in product.media -%}
+            {%- if media.id == featured_media.id -%}{%- continue -%}{%- endif -%}
+            {%- if hide_variants -%}
+              {%- assign is_variant_media = false -%}
+              {%- for v in product.variants -%}
+                {%- if v.featured_media and v.featured_media.id == media.id and v.id != variant.id -%}
+                  {%- assign is_variant_media = true -%}
+                  {%- break -%}
+                {%- endif -%}
+              {%- endfor -%}
+              {%- if is_variant_media -%}{%- continue -%}{%- endif -%}
+            {%- endif -%}
+            <button class="pdp__media-thumb" data-thumb-index="{{ dt_idx }}" aria-selected="{% if dt_idx == 0 %}true{% else %}false{% endif %}">
+              <img src="{{ media.preview_image | image_url: width: 144 }}" alt="{{ media.alt }}" loading="lazy" width="72" height="72">
+              {%- if media.media_type == 'video' or media.media_type == 'external_video' -%}
+                <span class="pdp__media-badge">&#9654;</span>
+              {%- endif -%}
+            </button>
+            {%- assign dt_idx = dt_idx | plus: 1 -%}
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+
+      {%- comment -%} Desktop pagination: dots {%- endcomment -%}
+      {%- if desktop_pagination == 'dots' and media_count > 1 -%}
+        <div class="pdp__media-dots pdp__media-dots--desktop" data-carousel-dots role="tablist" aria-label="{{ 'accessibility.slide_pagination' | t | default: 'Slide pagination' }}">
+          {%- for i in (1..media_count) -%}
+            {%- assign dot_idx = forloop.index0 -%}
+            <button class="pdp__media-dot{% if dot_idx == 0 %} is-active{% endif %}"
+                    data-index="{{ dot_idx }}"
+                    role="tab"
+                    aria-selected="{% if dot_idx == 0 %}true{% else %}false{% endif %}"
+                    aria-label="{{ 'accessibility.go_to_slide' | t | default: 'Go to slide' }} {{ forloop.index }}"></button>
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+
+      {%- comment -%} Desktop pagination: counter {%- endcomment -%}
+      {%- if desktop_pagination == 'counter' and media_count > 1 -%}
+        <div class="pdp__media-counter pdp__media-counter--desktop" data-carousel-counter aria-live="polite">
+          <span data-current>1</span> / {{ media_count }}
+        </div>
+      {%- endif -%}
+    {%- endif -%}
+  </div>
+
+  {%- comment -%} ======== ZOOM DIALOG ======== {%- endcomment -%}
+  {%- if zoom -%}
+    <dialog class="pdp__zoom-dialog" data-zoom-dialog aria-label="{{ 'accessibility.product_zoom' | t | default: 'Product image zoom' }}">
+      <div class="pdp__zoom-dialog-inner">
+        <button class="pdp__zoom-close" data-zoom-close aria-label="{{ 'accessibility.close' | t | default: 'Close' }}">
+          <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 6L6 18"/><path d="M6 6l12 12"/></svg>
+        </button>
+
+        <div class="pdp__zoom-gallery" data-zoom-gallery>
+          {%- assign zoom_idx = 0 -%}
+          {%- if featured_media and featured_media.media_type == 'image' -%}
+            <div class="pdp__zoom-slide" data-zoom-index="{{ zoom_idx }}">
+              <img src="{{ featured_media | image_url: width: 2400 }}"
+                   alt="{{ featured_media.alt | escape }}"
+                   loading="lazy"
+                   width="{{ featured_media.preview_image.width }}"
+                   height="{{ featured_media.preview_image.height }}">
+            </div>
+            {%- assign zoom_idx = zoom_idx | plus: 1 -%}
+          {%- endif -%}
+
+          {%- for media in product.media -%}
+            {%- if media.media_type != 'image' -%}{%- continue -%}{%- endif -%}
+            {%- if media.id == featured_media.id -%}{%- continue -%}{%- endif -%}
+
+            {%- if hide_variants -%}
+              {%- assign is_variant_media = false -%}
+              {%- for v in product.variants -%}
+                {%- if v.featured_media and v.featured_media.id == media.id and v.id != variant.id -%}
+                  {%- assign is_variant_media = true -%}
+                  {%- break -%}
+                {%- endif -%}
+              {%- endfor -%}
+              {%- if is_variant_media -%}{%- continue -%}{%- endif -%}
+            {%- endif -%}
+
+            <div class="pdp__zoom-slide" data-zoom-index="{{ zoom_idx }}">
+              <img src="{{ media | image_url: width: 2400 }}"
+                   alt="{{ media.alt | escape }}"
+                   loading="lazy"
+                   width="{{ media.preview_image.width }}"
+                   height="{{ media.preview_image.height }}">
+            </div>
+            {%- assign zoom_idx = zoom_idx | plus: 1 -%}
+          {%- endfor -%}
+        </div>
+
+        {%- comment -%} Zoom thumbnail strip {%- endcomment -%}
+        <div class="pdp__zoom-thumbs" data-zoom-thumbs>
+          {%- assign zt_idx = 0 -%}
+          {%- if featured_media and featured_media.media_type == 'image' -%}
+            <button class="pdp__zoom-thumb{% if zt_idx == 0 %} is-active{% endif %}"
+                    data-zoom-thumb-index="{{ zt_idx }}"
+                    aria-label="{{ 'accessibility.go_to_slide' | t | default: 'Go to image' }} {{ zt_idx | plus: 1 }}">
+              <img src="{{ featured_media | image_url: width: 100 }}"
+                   alt="{{ featured_media.alt | escape }}"
+                   width="60" height="60"
+                   loading="lazy">
+            </button>
+            {%- assign zt_idx = zt_idx | plus: 1 -%}
+          {%- endif -%}
+
+          {%- for media in product.media -%}
+            {%- if media.media_type != 'image' -%}{%- continue -%}{%- endif -%}
+            {%- if media.id == featured_media.id -%}{%- continue -%}{%- endif -%}
+
+            {%- if hide_variants -%}
+              {%- assign is_variant_media = false -%}
+              {%- for v in product.variants -%}
+                {%- if v.featured_media and v.featured_media.id == media.id and v.id != variant.id -%}
+                  {%- assign is_variant_media = true -%}
+                  {%- break -%}
+                {%- endif -%}
+              {%- endfor -%}
+              {%- if is_variant_media -%}{%- continue -%}{%- endif -%}
+            {%- endif -%}
+
+            <button class="pdp__zoom-thumb{% if zt_idx == 0 %} is-active{% endif %}"
+                    data-zoom-thumb-index="{{ zt_idx }}"
+                    aria-label="{{ 'accessibility.go_to_slide' | t | default: 'Go to image' }} {{ zt_idx | plus: 1 }}">
+              <img src="{{ media | image_url: width: 100 }}"
+                   alt="{{ media.alt | escape }}"
+                   width="60" height="60"
+                   loading="lazy">
+            </button>
+            {%- assign zt_idx = zt_idx | plus: 1 -%}
+          {%- endfor -%}
+        </div>
+      </div>
+    </dialog>
+  {%- endif -%}
+
+  {%- comment -%} No media fallback {%- endcomment -%}
+  {%- if product.media.size == 0 -%}
+    <div class="pdp__no-media" {% if ratio != 'auto' %}style="aspect-ratio:{{ ratio }};"{% endif %}>
+      <svg style="width:6rem;height:6rem;color:#d1d5db;" fill="none" stroke="currentColor" stroke-width="1" viewBox="0 0 24 24">
+        <rect x="2" y="2" width="20" height="20" rx="2"/>
+        <circle cx="8.5" cy="8.5" r="1.5"/>
+        <path d="M21 15l-5-5L5 21"/>
+      </svg>
+    </div>
+  {%- endif -%}
+</div>
