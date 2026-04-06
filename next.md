@@ -2,51 +2,16 @@
 
 ## Medium Priority
 
-### 1. Recently Viewed Products (IN PROGRESS)
-- **Status**: JS module `assets/recently-viewed.js` and section `sections/recently-viewed.liquid` created
-- **TODO**: 
-  - Register in import map (`snippets/scripts.liquid`) and `assets/theme.js`
-  - Add `data-product-handle="{{ product.handle }}"` to PDP (`sections/main-product.liquid` line 21)
-  - Add section to `templates/product.json` order
-  - Test localStorage tracking + rendering
-
-### 2. Sticky Add-to-Cart Bar on PDP
-- Fixed bottom bar appears when user scrolls past the main ATC button
-- Shows: product title, price, variant select (if multiple), ATC button
-- JS: IntersectionObserver on main ATC button, toggle bar visibility
-- Files needed: `assets/sticky-atc.js`, CSS in `base.css`, HTML in `main-product.liquid`
-- Reference: Horizon has `sticky-add-to-cart.js` (12KB)
-
-### 3. Quick Add Modal on Product Cards
-- Clicking ATC button on `product-card.liquid` opens a small modal
-- Modal fetches product form via Section Rendering API (no page navigation)
-- Shows variant picker + quantity + ATC button
-- Files needed: `snippets/quick-add.liquid`, `assets/quick-add.js`, CSS
-- Update `snippets/product-card.liquid` to include quick-add trigger
-
-### 4. Color Scheme System
-- Define multiple named color schemes in `settings_schema.json` (e.g. scheme-1, scheme-2, scheme-3)
-- Each section gets a `color_scheme` select setting
-- CSS: `.color-scheme-1 { --color-bg: ...; --color-text: ...; }` etc.
-- Horizon approach: each scheme has foreground, background, accent, border colors
-- Affects: all sections that currently have `light/dark` toggle → replace with scheme picker
+### ~~1. Recently Viewed Products~~ ✓
+### ~~2. Sticky Add-to-Cart Bar on PDP~~ ✓
+### ~~3. Quick Add Modal on Product Cards~~ ✓
+### ~~4. Color Scheme System~~ ✓
 
 ## Low Priority
 
-### 5. Page Transition Animations
-- View Transitions API for smooth page-to-page navigation
-- Already partially supported (zoom dialog uses `startViewTransition`)
-- Needs: `assets/view-transitions.js` + CSS `::view-transition-*` rules
-
-### 6. Missing Generic Sections
-- `divider.liquid` — simple horizontal rule with configurable spacing
-- `custom-liquid.liquid` — freeform Liquid/HTML block for merchant code injection
-- `image-with-text.liquid` — side-by-side image + text layout (common in Dawn/Horizon)
-- `marquee.liquid` — scrolling text banner
-
-### 7. Password Page Enhancement
-- Current `password.liquid` is minimal
-- Add: newsletter signup, social links, custom branding, countdown timer
+### ~~5. Page Transition Animations~~ ✓
+### ~~6. Missing Generic Sections~~ ✓
+### ~~7. Password Page Enhancement~~ ✓
 
 ## Tech Debt
 
@@ -54,26 +19,10 @@
 - `script/product-gallery.test.py` should be `test/product-gallery.test.py`
 - Fix: `mv script/ test/`
 
-### 9. Theme Check Lint
-- Run `shopify theme check --path theme` and fix all violations
-- Common issues: missing `loading` attributes, deprecated Liquid filters, schema validation
-
-### 10. Performance Audit
-- Run Lighthouse on key pages (home, PDP, collection)
-- Known areas to check:
-  - 11 `@font-face` declarations — are all weights used?
-  - Image `sizes` attribute missing on most `<img>` tags
-  - CSS file ~850 lines — consider splitting critical/non-critical
-  - No `<link rel="preload">` for hero images
-
-### 11. Old CSS Cleanup
-- `.product-grid` and `.product-grid--3/4` classes may have orphaned CSS
-- Audit: `grep -rn "product-grid" theme/sections/ theme/snippets/` vs `base.css`
-
-### 12. Inline SVG Consolidation (Optional)
-- 40+ inline SVGs across sections — could centralize into an icon snippet
-- Previous `icon.liquid` was deleted (never used)
-- Decision: keep inline (simpler, no render overhead) or rebuild icon system
+### ~~9. Theme Check Lint~~ ✓
+### ~~10. Performance Audit~~ ✓
+### ~~11. Old CSS Cleanup~~ ✓
+### ~~12. Inline SVG Consolidation~~ ✓
 
 ---
 
@@ -98,3 +47,17 @@
 - [x] Country flag emoji
 - [x] All schemas internationalized (EN + JA)
 - [x] CDP test script for gallery modes
+- [x] Recently Viewed Products (wired up: import map, theme.js, data-product-handle, product.json)
+- [x] Sticky Add-to-Cart bar (IntersectionObserver, variant sync, toggle setting)
+- [x] Quick Add Modal (Section Rendering API fetch, dialog, product-card trigger)
+- [x] Color Scheme system (3 named schemes in settings, `--scheme-*` CSS vars, migrated all sections from light/dark)
+- [x] View Transitions API (SPA-like page navigation, `#MainContent` swap, popstate, reduced-motion)
+- [x] Divider section (configurable thickness, width, color scheme)
+- [x] Custom Liquid section (freeform Liquid/HTML injection)
+- [x] Image with Text section (side-by-side layout, reversible, CTA button)
+- [x] Marquee section (scrolling text banner, pause on hover, configurable speed)
+- [x] Password page (logo, countdown timer, newsletter, social links, password toggle)
+- [x] Theme Check Lint: all section schemas localized with `t:` keys (EN + JA)
+- [x] Performance: font-face 11→7, hero preload + fetchpriority, img sizes on product cards + gallery
+- [x] Old CSS: removed orphaned `.product-grid` rules
+- [x] SVG consolidation: `icon.liquid` snippet for 8 duplicated icons, replaced across 7 sections
