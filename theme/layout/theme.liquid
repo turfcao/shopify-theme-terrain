@@ -19,41 +19,122 @@
 
     {%- comment -%} Shopify Font Library — zero external CDN {%- endcomment -%}
     {%- liquid
-      assign heading_font = settings.type_heading_font
       assign body_font = settings.type_body_font
-      assign heading_font_bold = heading_font | font_modify: 'weight', 'bold'
-      assign heading_font_extrabold = heading_font | font_modify: 'weight', '800'
+      assign subheading_font = settings.type_subheading_font
+      assign heading_font = settings.type_heading_font
+      assign accent_font = settings.type_accent_font
+
       assign body_font_medium = body_font | font_modify: 'weight', '500'
       assign body_font_semibold = body_font | font_modify: 'weight', '600'
       assign body_font_bold = body_font | font_modify: 'weight', 'bold'
+      assign subheading_font_bold = subheading_font | font_modify: 'weight', 'bold'
+      assign heading_font_bold = heading_font | font_modify: 'weight', 'bold'
+      assign heading_font_extrabold = heading_font | font_modify: 'weight', '800'
+      assign accent_font_bold = accent_font | font_modify: 'weight', 'bold'
     -%}
 
+    {%- unless body_font.system? -%}
+      <link rel="preload" as="font" href="{{ body_font | font_url }}" type="font/woff2" crossorigin>
+    {%- endunless -%}
+    {%- unless subheading_font.system? -%}
+      <link rel="preload" as="font" href="{{ subheading_font | font_url }}" type="font/woff2" crossorigin>
+    {%- endunless -%}
     {%- unless heading_font.system? -%}
       <link rel="preload" as="font" href="{{ heading_font | font_url }}" type="font/woff2" crossorigin>
     {%- endunless -%}
-    {%- unless body_font.system? -%}
-      <link rel="preload" as="font" href="{{ body_font | font_url }}" type="font/woff2" crossorigin>
+    {%- unless accent_font.system? -%}
+      <link rel="preload" as="font" href="{{ accent_font | font_url }}" type="font/woff2" crossorigin>
     {%- endunless -%}
 
     {% render 'scripts' %}
 
     <style>
-      {{ heading_font | font_face: font_display: 'swap' }}
-      {{ heading_font_bold | font_face: font_display: 'swap' }}
-      {{ heading_font_extrabold | font_face: font_display: 'swap' }}
       {{ body_font | font_face: font_display: 'swap' }}
       {{ body_font_medium | font_face: font_display: 'swap' }}
       {{ body_font_semibold | font_face: font_display: 'swap' }}
       {{ body_font_bold | font_face: font_display: 'swap' }}
+      {{ subheading_font | font_face: font_display: 'swap' }}
+      {{ subheading_font_bold | font_face: font_display: 'swap' }}
+      {{ heading_font | font_face: font_display: 'swap' }}
+      {{ heading_font_bold | font_face: font_display: 'swap' }}
+      {{ heading_font_extrabold | font_face: font_display: 'swap' }}
+      {{ accent_font | font_face: font_display: 'swap' }}
+      {{ accent_font_bold | font_face: font_display: 'swap' }}
 
       :root {
-        --font-heading-family: {{ heading_font.family }}, {{ heading_font.fallback_families }};
-        --font-heading-style: {{ heading_font.style }};
-        --font-heading-weight: {{ heading_font.weight }};
+        /* Font families */
         --font-body-family: {{ body_font.family }}, {{ body_font.fallback_families }};
         --font-body-style: {{ body_font.style }};
         --font-body-weight: {{ body_font.weight }};
+        --font-subheading-family: {{ subheading_font.family }}, {{ subheading_font.fallback_families }};
+        --font-subheading-style: {{ subheading_font.style }};
+        --font-subheading-weight: {{ subheading_font.weight }};
+        --font-heading-family: {{ heading_font.family }}, {{ heading_font.fallback_families }};
+        --font-heading-style: {{ heading_font.style }};
+        --font-heading-weight: {{ heading_font.weight }};
+        --font-accent-family: {{ accent_font.family }}, {{ accent_font.fallback_families }};
+        --font-accent-style: {{ accent_font.style }};
+        --font-accent-weight: {{ accent_font.weight }};
 
+        /* Paragraph */
+        --type-paragraph-size: {{ settings.type_size_paragraph }}px;
+        --type-paragraph-line-height: {{ settings.type_line_height_paragraph }};
+
+        /* H1 */
+        --type-h1-size: {{ settings.type_size_h1 }}px;
+        --type-h1-line-height: {{ settings.type_line_height_h1 }};
+        --type-h1-letter-spacing: {{ settings.type_letter_spacing_h1 }};
+        --type-h1-case: {{ settings.type_case_h1 }};
+        {%- if settings.type_font_h1 == 'accent' -%}
+        --type-h1-family: var(--font-accent-family);
+        --type-h1-style: var(--font-accent-style);
+        --type-h1-weight: var(--font-accent-weight);
+        {%- else -%}
+        --type-h1-family: var(--font-heading-family);
+        --type-h1-style: var(--font-heading-style);
+        --type-h1-weight: var(--font-heading-weight);
+        {%- endif -%}
+
+        /* H2 */
+        --type-h2-size: {{ settings.type_size_h2 }}px;
+        --type-h2-line-height: {{ settings.type_line_height_h2 }};
+        --type-h2-letter-spacing: {{ settings.type_letter_spacing_h2 }};
+        --type-h2-case: {{ settings.type_case_h2 }};
+        {%- if settings.type_font_h2 == 'accent' -%}
+        --type-h2-family: var(--font-accent-family);
+        --type-h2-style: var(--font-accent-style);
+        --type-h2-weight: var(--font-accent-weight);
+        {%- else -%}
+        --type-h2-family: var(--font-heading-family);
+        --type-h2-style: var(--font-heading-style);
+        --type-h2-weight: var(--font-heading-weight);
+        {%- endif -%}
+
+        /* H3 */
+        --type-h3-size: {{ settings.type_size_h3 }}px;
+        --type-h3-line-height: {{ settings.type_line_height_h3 }};
+        --type-h3-letter-spacing: {{ settings.type_letter_spacing_h3 }};
+        --type-h3-case: {{ settings.type_case_h3 }};
+        {%- case settings.type_font_h3 -%}
+          {%- when 'accent' -%}
+        --type-h3-family: var(--font-accent-family);
+        --type-h3-style: var(--font-accent-style);
+        --type-h3-weight: var(--font-accent-weight);
+          {%- when 'subheading' -%}
+        --type-h3-family: var(--font-subheading-family);
+        --type-h3-style: var(--font-subheading-style);
+        --type-h3-weight: var(--font-subheading-weight);
+          {%- when 'body' -%}
+        --type-h3-family: var(--font-body-family);
+        --type-h3-style: var(--font-body-style);
+        --type-h3-weight: var(--font-body-weight);
+          {%- else -%}
+        --type-h3-family: var(--font-heading-family);
+        --type-h3-style: var(--font-heading-style);
+        --type-h3-weight: var(--font-heading-weight);
+        {%- endcase -%}
+
+        /* Colors */
         --color-background: {{ settings.color_background }};
         --color-background-secondary: {{ settings.color_background_secondary }};
         --color-text: {{ settings.color_text }};

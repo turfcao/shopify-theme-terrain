@@ -44,15 +44,101 @@
     },
     "typography": {
       "name": "タイポグラフィ",
-      "settings": {
-        "type_heading_font": {
-          "label": "見出しフォント"
+      "headers": {
+        "fonts": "フォント",
+        "paragraph": "段落",
+        "h1": "H1",
+        "h2": "H2",
+        "h3": "H3"
+      },
+      "options": {
+        "line_height": {
+          "tight": "狭い",
+          "normal": "標準",
+          "loose": "広い"
         },
+        "letter_spacing": {
+          "tight": "狭い",
+          "normal": "標準",
+          "loose": "広い"
+        },
+        "font_family": {
+          "heading": "見出し",
+          "accent": "アクセント",
+          "subheading": "小見出し",
+          "body": "本文"
+        },
+        "text_case": {
+          "none": "デフォルト",
+          "uppercase": "大文字"
+        }
+      },
+      "settings": {
         "type_body_font": {
           "label": "本文フォント"
         },
-        "body_font_size": {
-          "label": "基本フォントサイズ"
+        "type_subheading_font": {
+          "label": "小見出しフォント"
+        },
+        "type_heading_font": {
+          "label": "見出しフォント"
+        },
+        "type_accent_font": {
+          "label": "アクセントフォント"
+        },
+        "sizes_auto_scale": {
+          "content": "サイズは小さい画面では自動的に縮小されます。"
+        },
+        "type_size_paragraph": {
+          "label": "サイズ"
+        },
+        "type_line_height_paragraph": {
+          "label": "行の高さ"
+        },
+        "type_font_h1": {
+          "label": "フォントファミリー"
+        },
+        "type_size_h1": {
+          "label": "サイズ"
+        },
+        "type_line_height_h1": {
+          "label": "行の高さ"
+        },
+        "type_letter_spacing_h1": {
+          "label": "字間"
+        },
+        "type_case_h1": {
+          "label": "テキストケース"
+        },
+        "type_font_h2": {
+          "label": "フォントファミリー"
+        },
+        "type_size_h2": {
+          "label": "サイズ"
+        },
+        "type_line_height_h2": {
+          "label": "行の高さ"
+        },
+        "type_letter_spacing_h2": {
+          "label": "字間"
+        },
+        "type_case_h2": {
+          "label": "テキストケース"
+        },
+        "type_font_h3": {
+          "label": "フォントファミリー"
+        },
+        "type_size_h3": {
+          "label": "サイズ"
+        },
+        "type_line_height_h3": {
+          "label": "行の高さ"
+        },
+        "type_letter_spacing_h3": {
+          "label": "字間"
+        },
+        "type_case_h3": {
+          "label": "テキストケース"
         }
       }
     },

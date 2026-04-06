@@ -44,15 +44,101 @@
     },
     "typography": {
       "name": "Typography",
-      "settings": {
-        "type_heading_font": {
-          "label": "Heading font"
+      "headers": {
+        "fonts": "Fonts",
+        "paragraph": "Paragraph",
+        "h1": "H1",
+        "h2": "H2",
+        "h3": "H3"
+      },
+      "options": {
+        "line_height": {
+          "tight": "Tight",
+          "normal": "Normal",
+          "loose": "Loose"
         },
+        "letter_spacing": {
+          "tight": "Tight",
+          "normal": "Normal",
+          "loose": "Loose"
+        },
+        "font_family": {
+          "heading": "Heading",
+          "accent": "Accent",
+          "subheading": "Subheading",
+          "body": "Body"
+        },
+        "text_case": {
+          "none": "Default",
+          "uppercase": "Uppercase"
+        }
+      },
+      "settings": {
         "type_body_font": {
           "label": "Body font"
         },
-        "body_font_size": {
-          "label": "Base font size"
+        "type_subheading_font": {
+          "label": "Subheading font"
+        },
+        "type_heading_font": {
+          "label": "Heading font"
+        },
+        "type_accent_font": {
+          "label": "Accent font"
+        },
+        "sizes_auto_scale": {
+          "content": "Sizes auto-scale down on smaller screens."
+        },
+        "type_size_paragraph": {
+          "label": "Size"
+        },
+        "type_line_height_paragraph": {
+          "label": "Line height"
+        },
+        "type_font_h1": {
+          "label": "Font family"
+        },
+        "type_size_h1": {
+          "label": "Size"
+        },
+        "type_line_height_h1": {
+          "label": "Line height"
+        },
+        "type_letter_spacing_h1": {
+          "label": "Letter spacing"
+        },
+        "type_case_h1": {
+          "label": "Text case"
+        },
+        "type_font_h2": {
+          "label": "Font family"
+        },
+        "type_size_h2": {
+          "label": "Size"
+        },
+        "type_line_height_h2": {
+          "label": "Line height"
+        },
+        "type_letter_spacing_h2": {
+          "label": "Letter spacing"
+        },
+        "type_case_h2": {
+          "label": "Text case"
+        },
+        "type_font_h3": {
+          "label": "Font family"
+        },
+        "type_size_h3": {
+          "label": "Size"
+        },
+        "type_line_height_h3": {
+          "label": "Line height"
+        },
+        "type_letter_spacing_h3": {
+          "label": "Letter spacing"
+        },
+        "type_case_h3": {
+          "label": "Text case"
         }
       }
     },
