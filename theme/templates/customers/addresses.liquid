@@ -1,0 +1,33 @@
+<div class="customer-page section-light">
+  <div class="page-width" style="padding:3rem 0;">
+    <div class="customer-account">
+      <a href="{{ routes.account_url }}" class="customer-account__back">&larr; {{ 'actions.back' | t }}</a>
+      <h1 class="customer-form__title">{{ 'content.addresses' | t | default: 'Your addresses' }}</h1>
+
+      {% for address in customer.addresses %}
+        <div class="customer-address">
+          <div class="customer-address__content">
+            {{ address | format_address }}
+            {% if address == customer.default_address %}
+              <span class="customer-address__badge">{{ 'content.default' | t | default: 'Default' }}</span>
+            {% endif %}
+          </div>
+          <div class="customer-address__actions">
+            <a href="{{ routes.account_addresses_url }}/{{ address.id }}/edit">{{ 'content.edit' | t | default: 'Edit' }}</a>
+            <button data-confirm="{{ 'content.confirm_delete' | t | default: 'Are you sure?' }}" data-target="{{ routes.account_addresses_url }}/{{ address.id }}" onclick="if(confirm(this.dataset.confirm)){Shopify.postLink(this.dataset.target,{parameters:{_method:'delete'}})}">
+              {{ 'actions.remove' | t }}
+            </button>
+          </div>
+        </div>
+      {% endfor %}
+
+      <details class="customer-address-form">
+        <summary class="btn btn-outline">{{ 'content.add_address' | t | default: 'Add a new address' }}</summary>
+        {% form 'customer_address', customer.new_address %}
+          {% render 'address-form', form: form %}
+          <button type="submit" class="btn btn-dark" style="margin-top:1rem;">{{ 'actions.submit' | t }}</button>
+        {% endform %}
+      </details>
+    </div>
+  </div>
+</div>

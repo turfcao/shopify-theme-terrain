@@ -1,0 +1,61 @@
+<div class="customer-page section-light">
+  <div class="page-width" style="padding:3rem 0;">
+    <div class="customer-account">
+      <a href="{{ routes.account_url }}" class="customer-account__back">&larr; {{ 'actions.back' | t }}</a>
+      <h1 class="customer-form__title">{{ order.name }}</h1>
+      <p class="customer-account__meta">{{ order.created_at | date: '%B %d, %Y' }} — {{ order.financial_status_label }}</p>
+
+      <table class="customer-table">
+        <thead>
+          <tr>
+            <th>{{ 'content.product_information' | t | default: 'Product' }}</th>
+            <th>{{ 'content.quantity' | t }}</th>
+            <th>{{ 'content.price' | t }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for line_item in order.line_items %}
+            <tr>
+              <td>
+                <a href="{{ line_item.product.url }}">{{ line_item.title }}</a>
+                {% if line_item.sku != blank %}<br><small>SKU: {{ line_item.sku }}</small>{% endif %}
+              </td>
+              <td>{{ line_item.quantity }}</td>
+              <td>{{ line_item.final_line_price | money }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+
+      <div class="customer-order__summary">
+        <div class="customer-order__row">
+          <span>{{ 'content.cart_subtotal' | t }}</span>
+          <span>{{ order.subtotal_price | money }}</span>
+        </div>
+        {% for shipping_method in order.shipping_methods %}
+          <div class="customer-order__row">
+            <span>{{ shipping_method.title }}</span>
+            <span>{{ shipping_method.price | money }}</span>
+          </div>
+        {% endfor %}
+        {% for tax_line in order.tax_lines %}
+          <div class="customer-order__row">
+            <span>{{ tax_line.title }} ({{ tax_line.rate_percentage }}%)</span>
+            <span>{{ tax_line.price | money }}</span>
+          </div>
+        {% endfor %}
+        <div class="customer-order__row customer-order__row--total">
+          <span>{{ 'content.total' | t | default: 'Total' }}</span>
+          <span>{{ order.total_price | money }}</span>
+        </div>
+      </div>
+
+      {% if order.shipping_address %}
+        <div class="customer-order__address">
+          <h3>{{ 'content.shipping_address' | t | default: 'Shipping address' }}</h3>
+          {{ order.shipping_address | format_address }}
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</div>

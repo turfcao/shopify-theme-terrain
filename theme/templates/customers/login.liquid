@@ -1,0 +1,51 @@
+<div class="customer-page section-light">
+  <div class="page-width" style="padding:3rem 0;">
+    <div class="customer-form">
+      <h1 class="customer-form__title">{{ 'actions.log_in' | t }}</h1>
+
+      {% form 'customer_login' %}
+        {% if form.errors %}
+          <div class="customer-form__error">{{ form.errors | default_errors }}</div>
+        {% endif %}
+
+        <div class="customer-form__field">
+          <label for="CustomerEmail">{{ 'blocks.contact_form.email' | t }}</label>
+          <input type="email" id="CustomerEmail" name="customer[email]" autocomplete="email" required>
+        </div>
+
+        <div class="customer-form__field">
+          <label for="CustomerPassword">{{ 'placeholders.password' | t }}</label>
+          <input type="password" id="CustomerPassword" name="customer[password]" required>
+        </div>
+
+        <button type="submit" class="btn btn-dark btn-full">{{ 'actions.log_in' | t }}</button>
+
+        <div class="customer-form__links">
+          <a href="{{ routes.account_register_url }}">{{ 'actions.sign_up' | t }}</a>
+          <a href="#recover" onclick="document.getElementById('RecoverForm').style.display='block';document.getElementById('LoginForm').style.display='none';return false;">
+            {{ 'actions.reset' | t }}
+          </a>
+        </div>
+      {% endform %}
+
+      <div id="RecoverForm" style="display:none;">
+        <h2 class="customer-form__title">{{ 'actions.reset' | t }}</h2>
+        {% form 'recover_customer_password' %}
+          {% if form.posted_successfully? %}
+            <p class="customer-form__success">{{ 'content.check_email' | t | default: 'We have sent you an email with a link to update your password.' }}</p>
+          {% endif %}
+          <div class="customer-form__field">
+            <label for="RecoverEmail">{{ 'blocks.contact_form.email' | t }}</label>
+            <input type="email" id="RecoverEmail" name="email" autocomplete="email" required>
+          </div>
+          <button type="submit" class="btn btn-dark btn-full">{{ 'actions.submit' | t }}</button>
+          <div class="customer-form__links">
+            <a href="#" onclick="document.getElementById('RecoverForm').style.display='none';document.getElementById('LoginForm').style.display='block';return false;">
+              {{ 'actions.back' | t }}
+            </a>
+          </div>
+        {% endform %}
+      </div>
+    </div>
+  </div>
+</div>

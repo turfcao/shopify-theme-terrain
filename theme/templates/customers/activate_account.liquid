@@ -1,0 +1,20 @@
+<div class="customer-page section-light">
+  <div class="page-width" style="padding:3rem 0;">
+    <div class="customer-form">
+      <h1 class="customer-form__title">{{ 'content.activate_account' | t | default: 'Activate account' }}</h1>
+      <p class="customer-form__text">{{ 'content.activate_description' | t | default: 'Create your password to activate your account.' }}</p>
+
+      {% form 'activate_customer_password' %}
+        <div class="customer-form__field">
+          <label for="Password">{{ 'placeholders.password' | t }}</label>
+          <input type="password" id="Password" name="customer[password]" required>
+        </div>
+        <div class="customer-form__field">
+          <label for="PasswordConfirm">{{ 'content.confirm_password' | t | default: 'Confirm password' }}</label>
+          <input type="password" id="PasswordConfirm" name="customer[password_confirmation]" required>
+        </div>
+        <button type="submit" class="btn btn-dark btn-full">{{ 'actions.submit' | t }}</button>
+      {% endform %}
+    </div>
+  </div>
+</div>
