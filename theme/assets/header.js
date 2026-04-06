@@ -1,70 +1,86 @@
 /**
  * UTV Theme — Header
+ *
+ * Desktop: mega menu on hover with chevron flip
+ * Mobile: drill-down navigation (main → sub with ← back + accordion categories)
  */
 
 import { trapFocus, removeTrapFocus } from '@theme/focus';
 
 export function init() {
+  initDesktopMega();
   initMobileMenu();
-  initSubmenus();
 }
 
+/* ========================================
+   Desktop: Mega menu hover + chevron flip
+   ======================================== */
+
+function initDesktopMega() {
+  document.querySelectorAll('[data-mega-trigger]').forEach((trigger) => {
+    trigger.addEventListener('mouseenter', () => trigger.classList.add('is-active'));
+    trigger.addEventListener('mouseleave', () => trigger.classList.remove('is-active'));
+  });
+}
+
+/* ========================================
+   Mobile: Drill-down menu
+   ======================================== */
+
 function initMobileMenu() {
-  const openBtn = document.querySelector('[data-mobile-menu-toggle]');
-  const closeBtn = document.querySelector('[data-mobile-menu-close]');
   const menu = document.querySelector('[data-mobile-menu]');
-  if (!openBtn || !menu) return;
+  if (!menu) return;
+
+  const levels = menu.querySelectorAll('[data-mobile-level]');
+
+  function showLevel(name) {
+    levels.forEach((l) => l.classList.remove('is-active'));
+    const target = menu.querySelector(`[data-mobile-level="${name}"]`);
+    if (target) target.classList.add('is-active');
+  }
 
   function openMenu() {
-    menu.classList.remove('hidden');
-    menu.classList.add('flex');
-    menu.setAttribute('aria-expanded', 'true');
-    openBtn.setAttribute('aria-expanded', 'true');
+    menu.classList.add('is-open');
     document.body.style.overflow = 'hidden';
+    showLevel('main');
     trapFocus(menu);
   }
 
   function closeMenu() {
-    menu.classList.add('hidden');
-    menu.classList.remove('flex');
-    menu.setAttribute('aria-expanded', 'false');
-    openBtn.setAttribute('aria-expanded', 'false');
+    menu.classList.remove('is-open');
     document.body.style.overflow = '';
+    showLevel('main');
     removeTrapFocus();
   }
 
-  openBtn.addEventListener('click', openMenu);
-  if (closeBtn) closeBtn.addEventListener('click', closeMenu);
-
-  document.addEventListener('keyup', (e) => {
-    if (e.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') {
-      closeMenu();
-      openBtn.focus();
-    }
+  // Open
+  document.querySelectorAll('[data-mobile-menu-open]').forEach((btn) => {
+    btn.addEventListener('click', openMenu);
   });
-}
 
-function initSubmenus() {
-  document.querySelectorAll('[data-mobile-submenu-toggle]').forEach((btn) => {
+  // Close
+  document.querySelectorAll('[data-mobile-menu-close]').forEach((btn) => {
+    btn.addEventListener('click', closeMenu);
+  });
+
+  // Drill into sub-level
+  menu.querySelectorAll('[data-mobile-drill]').forEach((btn) => {
     btn.addEventListener('click', () => {
-      const item = btn.closest('.header__mobile-item');
-      const submenu = item.querySelector('.header__mobile-submenu');
-      const isOpen = !submenu.classList.contains('hidden');
-
-      // Close siblings
-      item.parentElement.querySelectorAll('.header__mobile-submenu').forEach((s) => {
-        s.classList.add('hidden');
-      });
-      item.parentElement.querySelectorAll('[data-mobile-submenu-toggle]').forEach((b) => {
-        b.setAttribute('aria-expanded', 'false');
-        b.querySelector('.icon-chevron')?.style.removeProperty('transform');
-      });
-
-      if (!isOpen) {
-        submenu.classList.remove('hidden');
-        btn.setAttribute('aria-expanded', 'true');
-        btn.querySelector('.icon-chevron').style.transform = 'rotate(180deg)';
-      }
+      showLevel(btn.dataset.mobileDrill);
     });
+  });
+
+  // Back to main
+  menu.querySelectorAll('[data-mobile-back]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      showLevel('main');
+    });
+  });
+
+  // Escape
+  document.addEventListener('keyup', (e) => {
+    if (e.key === 'Escape' && menu.classList.contains('is-open')) {
+      closeMenu();
+    }
   });
 }
