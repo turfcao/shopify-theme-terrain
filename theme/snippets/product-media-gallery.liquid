@@ -291,6 +291,7 @@
               <img src="{{ featured_media | image_url: width: 2400 }}"
                    alt="{{ featured_media.alt | escape }}"
                    loading="lazy"
+                   sizes="(min-width: 1024px) 55vw, 100vw"
                    width="{{ featured_media.preview_image.width }}"
                    height="{{ featured_media.preview_image.height }}">
             </div>
@@ -316,6 +317,7 @@
               <img src="{{ media | image_url: width: 2400 }}"
                    alt="{{ media.alt | escape }}"
                    loading="lazy"
+                   sizes="(min-width: 1024px) 55vw, 100vw"
                    width="{{ media.preview_image.width }}"
                    height="{{ media.preview_image.height }}">
             </div>

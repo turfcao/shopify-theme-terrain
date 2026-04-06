@@ -15,7 +15,7 @@
         <input type="hidden" name="type" value="{{ section.settings.search_type }}">
         <input type="search" name="q" value="{{ terms }}" placeholder="{{ 'content.search_input_placeholder' | t }}" class="search-page__input" autofocus>
         <button type="submit" class="search-page__submit" aria-label="{{ 'content.search' | t }}">
-          <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+          {%- render 'icon', name: 'search', size: 24 -%}
         </button>
       </form>
     </div>
@@ -38,7 +38,7 @@
                     <details class="collection-filter" open>
                       <summary class="collection-filter__header">
                         <span>{{ filter.label }}</span>
-                        <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"/></svg>
+                        {%- render 'icon', name: 'chevron-down', size: 14 -%}
                       </summary>
                       <div class="collection-filter__body">
                         {% if filter.type == 'list' %}

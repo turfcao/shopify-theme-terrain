@@ -23,7 +23,7 @@
               <a href="{{ link.url }}" class="header__nav-link">
                 {{ link.title }}
                 {% if link.links.size > 0 %}
-                  <svg class="header__nav-chevron" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"/></svg>
+                  {%- render 'icon', name: 'chevron-down', size: 16, class: 'header__nav-chevron' -%}
                 {% endif %}
               </a>
 
@@ -65,7 +65,7 @@
               <span>{{ localization.language.iso_code | upcase }}</span>
               <span class="header__locale-divider">|</span>
               <span>{{ localization.country.currency.iso_code }}</span>
-              <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"/></svg>
+              {%- render 'icon', name: 'chevron-down', size: 14 -%}
             </button>
             <div class="header__locale-dropdown">
               {% if localization.available_languages.size > 1 %}
@@ -95,7 +95,7 @@
           <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
         </a>
         <button class="header__icon header__icon--desktop" aria-label="{{ 'content.search' | t }}" data-search-toggle>
-          <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+          {%- render 'icon', name: 'search', size: 24 -%}
         </button>
         <a href="/cart" class="header__icon header__cart" aria-label="{{ 'accessibility.cart' | t }}">
           <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
@@ -161,7 +161,7 @@
                   <details class="header__mobile-accordion">
                     <summary class="header__mobile-accordion-header">
                       {{ child.title }}
-                      <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"/></svg>
+                      {%- render 'icon', name: 'chevron-down', size: 16 -%}
                     </summary>
                     <div class="header__mobile-accordion-body">
                       {% for grandchild in child.links %}

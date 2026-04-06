@@ -1,7 +1,8 @@
 <section class="hero" style="min-height: {{ section.settings.height }}px;">
   {% if section.settings.image != blank %}
     <div class="hero__bg">
-      {{ section.settings.image | image_url: width: 2400 | image_tag: loading: 'eager' }}
+      {{ section.settings.image | image_url: width: 2400 | image_tag: loading: 'eager', fetchpriority: 'high', sizes: '100vw' }}
+      <link rel="preload" as="image" href="{{ section.settings.image | image_url: width: 1920 }}" media="(min-width: 768px)">
     </div>
   {% else %}
     <div class="hero__bg" style="background: linear-gradient(135deg, var(--color-background), var(--color-background-secondary));"></div>
