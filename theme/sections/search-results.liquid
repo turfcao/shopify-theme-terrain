@@ -2,12 +2,9 @@
 
 <div class="search-page section-light">
   <div class="page-width" style="padding-top:3rem;padding-bottom:5rem;">
-    {%- comment -%} Header + breadcrumb {%- endcomment -%}
     <div class="search-page__header">
       {% if search.performed %}
-        <p class="search-page__breadcrumb">
-          <a href="/">{{ 'general.breadcrumbs.home' | t | default: 'Home' }}</a> / {{ 'content.search' | t }}: {{ search.results_count }} {{ 'content.search_results' | t | downcase }} "{{ terms }}"
-        </p>
+        {% render 'breadcrumbs', current_text: terms %}
       {% endif %}
       <h1 class="search-page__title">{{ 'content.search' | t }}</h1>
     </div>
@@ -78,54 +75,30 @@
                 </div>
               </div>
 
-              <div class="product-grid product-grid--3">
+              <div class="product-list__grid" style="--pl-cols:3;">
                 {% for item in search.results %}
                   {% if item.object_type == 'product' %}
-                    {%- assign product = item -%}
-                    <div class="product-card">
-                      <a href="{{ product.url }}">
-                        <div class="product-card__image">
-                          {% if product.compare_at_price > product.price %}
-                            {% assign disc = product.compare_at_price | minus: product.price | times: 100.0 | divided_by: product.compare_at_price | round %}
-                            <span class="product-card__badge product-card__badge--right">{{ disc }}% OFF</span>
-                          {% endif %}
-                          {% if product.featured_image %}
-                            {{ product.featured_image | image_url: width: 600 | image_tag: loading: 'lazy' }}
-                          {% else %}
-                            <svg class="product-card__placeholder" fill="none" stroke="currentColor" stroke-width="1" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="2"/></svg>
-                          {% endif %}
-                        </div>
-                      </a>
-                      <div class="product-card__info">
-                        <a href="{{ product.url }}"><h3 class="product-card__title">{{ product.title }}</h3></a>
-                        <div class="product-card__prices">
-                          <span class="product-card__price">{{ product.price | money }}</span>
-                          {% if product.compare_at_price > product.price %}
-                            <span class="product-card__price-old">{{ product.compare_at_price | money }}</span>
-                          {% endif %}
-                        </div>
-                      </div>
-                    </div>
+                    {% render 'product-card', product: item, card_style: 'bordered', scheme: 'light', show_badge: true, ratio: '4/3' %}
 
                   {% elsif item.object_type == 'article' %}
-                    <div class="product-card">
-                      <a href="{{ item.url }}">
-                        <div class="product-card__image">
-                          {% if item.image %}
-                            {{ item.image | image_url: width: 600 | image_tag: loading: 'lazy' }}
-                          {% endif %}
-                        </div>
-                      </a>
-                      <div class="product-card__info">
-                        <a href="{{ item.url }}"><h3 class="product-card__title" style="text-transform:none;">{{ item.title }}</h3></a>
+                    <div class="pcard pcard--bordered pcard--light">
+                      {% if item.image %}
+                        <a href="{{ item.url }}" class="pcard__image-link">
+                          <div class="pcard__image" style="aspect-ratio:4/3;">
+                            {{ item.image | image_url: width: 600 | image_tag: loading: 'lazy', class: 'pcard__img' }}
+                          </div>
+                        </a>
+                      {% endif %}
+                      <div class="pcard__info">
+                        <a href="{{ item.url }}"><h3 class="pcard__title" style="text-transform:none;">{{ item.title }}</h3></a>
                         <p style="font-size:.8125rem;color:#6b7280;">{{ item.content | strip_html | truncate: 100 }}</p>
                       </div>
                     </div>
 
                   {% elsif item.object_type == 'page' %}
-                    <div class="product-card">
-                      <div class="product-card__info">
-                        <a href="{{ item.url }}"><h3 class="product-card__title" style="text-transform:none;">{{ item.title }}</h3></a>
+                    <div class="pcard pcard--bordered pcard--light">
+                      <div class="pcard__info">
+                        <a href="{{ item.url }}"><h3 class="pcard__title" style="text-transform:none;">{{ item.title }}</h3></a>
                         <p style="font-size:.8125rem;color:#6b7280;">{{ item.content | strip_html | truncate: 100 }}</p>
                       </div>
                     </div>

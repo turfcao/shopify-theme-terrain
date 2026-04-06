@@ -129,32 +129,9 @@
         {% endif %}
 
         {%- comment -%} Product grid {%- endcomment -%}
-        <div class="product-grid" style="--grid-cols:{{ section.settings.grid_columns }};--image-ratio:{{ section.settings.image_ratio }};">
+        <div class="product-list__grid" style="--pl-cols:{{ section.settings.grid_columns }};--pl-ratio:{{ section.settings.image_ratio }};">
           {% for product in collection.products %}
-            <div class="product-card">
-              <a href="{{ product.url }}">
-                <div class="product-card__image">
-                  {% if section.settings.show_sale_badge and product.compare_at_price > product.price %}
-                    {% assign disc = product.compare_at_price | minus: product.price | times: 100.0 | divided_by: product.compare_at_price | round %}
-                    <span class="product-card__badge product-card__badge--right">{{ disc }}% OFF</span>
-                  {% endif %}
-                  {% if product.featured_image %}
-                    {{ product.featured_image | image_url: width: 600 | image_tag: loading: 'lazy' }}
-                  {% else %}
-                    <svg class="product-card__placeholder" fill="none" stroke="currentColor" stroke-width="1" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="2"/></svg>
-                  {% endif %}
-                </div>
-              </a>
-              <div class="product-card__info">
-                <a href="{{ product.url }}"><h3 class="product-card__title">{{ product.title }}</h3></a>
-                <div class="product-card__prices">
-                  <span class="product-card__price">{{ product.price | money }}</span>
-                  {% if product.compare_at_price > product.price %}
-                    <span class="product-card__price-old">{{ product.compare_at_price | money }}</span>
-                  {% endif %}
-                </div>
-              </div>
-            </div>
+            {% render 'product-card', product: product, card_style: 'bordered', scheme: 'light', show_badge: section.settings.show_sale_badge, ratio: section.settings.image_ratio %}
           {% endfor %}
         </div>
 
