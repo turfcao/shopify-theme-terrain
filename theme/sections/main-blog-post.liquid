@@ -1,13 +1,6 @@
 <div class="article-page section-light">
   <div class="page-width" style="padding-top:3rem;padding-bottom:5rem;">
-    {%- comment -%} Breadcrumb {%- endcomment -%}
-    <nav class="pdp__breadcrumb">
-      <a href="/">{{ 'general.breadcrumbs.home' | t | default: 'Home' }}</a>
-      <span>/</span>
-      <a href="{{ blog.url }}">{{ blog.title }}</a>
-      <span>/</span>
-      <strong style="color:#111;">{{ article.title }}</strong>
-    </nav>
+    {% render 'breadcrumbs' %}
 
     <article class="article" itemscope itemtype="https://schema.org/BlogPosting">
       {%- comment -%} Header {%- endcomment -%}

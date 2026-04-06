@@ -21,12 +21,7 @@
 <div class="pdp" style="padding:{{ pt }}px {{ pr }}px {{ pb }}px {{ pl }}px;">
   <div class="{% unless full_width %}page-width{% endunless %}" style="padding-top:1.5rem;padding-bottom:1.5rem;">
     {% if section.settings.show_breadcrumb %}
-      <nav class="pdp__breadcrumb">
-        <a href="/">{{ 'general.breadcrumbs.home' | t | default: 'Home' }}</a>
-        <span>/</span>
-        {% if collection %}<a href="{{ collection.url }}">{{ collection.title }}</a><span>/</span>{% endif %}
-        <strong style="color:#111;">{{ product.title }}</strong>
-      </nav>
+      {% render 'breadcrumbs' %}
     {% endif %}
 
     <div class="pdp__layout">

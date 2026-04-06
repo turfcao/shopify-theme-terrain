@@ -1,0 +1,49 @@
+{%- comment -%}
+  Breadcrumbs — auto-detects page type and renders navigation trail.
+
+  Usage: {% render 'breadcrumbs' %}
+  Optional: {% render 'breadcrumbs', current_text: 'Custom text' %}
+{%- endcomment -%}
+
+<nav class="breadcrumbs" aria-label="Breadcrumb">
+  <a href="/">{{ 'general.breadcrumbs.home' | t | default: 'Home' }}</a>
+
+  {%- if template.name == 'product' -%}
+    <span class="breadcrumbs__sep">/</span>
+    {% if collection %}
+      <a href="{{ collection.url }}">{{ collection.title }}</a>
+      <span class="breadcrumbs__sep">/</span>
+    {% endif %}
+    <span class="breadcrumbs__current">{{ current_text | default: product.title }}</span>
+
+  {%- elsif template.name == 'collection' -%}
+    <span class="breadcrumbs__sep">/</span>
+    <span class="breadcrumbs__current">{{ current_text | default: collection.title }}</span>
+
+  {%- elsif template.name == 'article' -%}
+    <span class="breadcrumbs__sep">/</span>
+    <a href="{{ blog.url }}">{{ blog.title }}</a>
+    <span class="breadcrumbs__sep">/</span>
+    <span class="breadcrumbs__current">{{ current_text | default: article.title }}</span>
+
+  {%- elsif template.name == 'blog' -%}
+    <span class="breadcrumbs__sep">/</span>
+    <span class="breadcrumbs__current">{{ current_text | default: blog.title }}</span>
+
+  {%- elsif template.name == 'search' -%}
+    <span class="breadcrumbs__sep">/</span>
+    <span class="breadcrumbs__current">{{ current_text | default: 'Search' | t: key: 'content.search' }}</span>
+
+  {%- elsif template.name == 'page' -%}
+    <span class="breadcrumbs__sep">/</span>
+    <span class="breadcrumbs__current">{{ current_text | default: page.title }}</span>
+
+  {%- elsif template.name == 'list-collections' -%}
+    <span class="breadcrumbs__sep">/</span>
+    <span class="breadcrumbs__current">{{ 'content.search_results_resource_collections' | t | default: 'Collections' }}</span>
+
+  {%- elsif current_text != blank -%}
+    <span class="breadcrumbs__sep">/</span>
+    <span class="breadcrumbs__current">{{ current_text }}</span>
+  {%- endif -%}
+</nav>
