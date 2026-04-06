@@ -1,0 +1,38 @@
+{%- comment -%}
+  Renders a single product media item (image, video, external_video, model).
+  @param media — the media object
+  @param zoom — enable image zoom (boolean)
+  @param vloop — enable video loop (boolean)
+  @param fit — object-fit value (contain/cover)
+{%- endcomment -%}
+
+{% case media.media_type %}
+  {% when 'image' %}
+    <div class="pdp__media-wrap{% if zoom %} pdp__media-wrap--zoom{% endif %}" {% if zoom %}data-zoom{% endif %}>
+      {{ media | image_url: width: 1200 | image_tag:
+        loading: 'lazy',
+        class: 'pdp__media-img',
+        style: 'object-fit:' | append: fit,
+        data-zoom-src: media | image_url: width: 2400
+      }}
+    </div>
+
+  {% when 'video' %}
+    <div class="pdp__media-wrap pdp__media-wrap--video">
+      {{ media | video_tag: autoplay: false, loop: vloop, controls: true, muted: false, class: 'pdp__media-video' }}
+    </div>
+
+  {% when 'external_video' %}
+    <div class="pdp__media-wrap pdp__media-wrap--video">
+      {{ media | external_video_tag: loading: 'lazy', class: 'pdp__media-video' }}
+    </div>
+
+  {% when 'model' %}
+    <div class="pdp__media-wrap pdp__media-wrap--model">
+      {{ media | model_viewer_tag: reveal: 'interaction', toggleable: true, class: 'pdp__media-model' }}
+      <button class="pdp__media-model-btn" aria-label="{{ 'accessibility.play_model' | t }}">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 22C6.5 22 2 17.5 2 12S6.5 2 12 2s10 4.5 10 10-4.5 10-10 10z"/><path d="M10 8l6 4-6 4V8z"/></svg>
+        {{ 'accessibility.view_in_space' | t | default: 'View in your space' }}
+      </button>
+    </div>
+{% endcase %}

@@ -1,0 +1,47 @@
+<div class="customer-form__field">
+  <label for="AddressFirstName">{{ 'blocks.contact_form.name' | t }}</label>
+  <input type="text" id="AddressFirstName" name="address[first_name]" value="{{ form.first_name }}" autocomplete="given-name">
+</div>
+<div class="customer-form__field">
+  <label for="AddressLastName">{{ 'content.last_name' | t | default: 'Last name' }}</label>
+  <input type="text" id="AddressLastName" name="address[last_name]" value="{{ form.last_name }}" autocomplete="family-name">
+</div>
+<div class="customer-form__field">
+  <label for="AddressCompany">{{ 'content.company' | t | default: 'Company' }}</label>
+  <input type="text" id="AddressCompany" name="address[company]" value="{{ form.company }}" autocomplete="organization">
+</div>
+<div class="customer-form__field">
+  <label for="AddressAddress1">{{ 'content.address1' | t | default: 'Address' }}</label>
+  <input type="text" id="AddressAddress1" name="address[address1]" value="{{ form.address1 }}" autocomplete="address-line1">
+</div>
+<div class="customer-form__field">
+  <label for="AddressAddress2">{{ 'content.address2' | t | default: 'Apartment, suite, etc.' }}</label>
+  <input type="text" id="AddressAddress2" name="address[address2]" value="{{ form.address2 }}" autocomplete="address-line2">
+</div>
+<div class="customer-form__field">
+  <label for="AddressCity">{{ 'content.city' | t | default: 'City' }}</label>
+  <input type="text" id="AddressCity" name="address[city]" value="{{ form.city }}" autocomplete="address-level2">
+</div>
+<div class="customer-form__field">
+  <label for="AddressCountry">{{ 'accessibility.country_region' | t }}</label>
+  <select id="AddressCountry" name="address[country]" autocomplete="country" data-default="{{ form.country }}">
+    {{ all_country_option_tags }}
+  </select>
+</div>
+<div class="customer-form__field" id="AddressProvinceContainer">
+  <label for="AddressProvince">{{ 'content.province' | t | default: 'Province' }}</label>
+  <select id="AddressProvince" name="address[province]" autocomplete="address-level1" data-default="{{ form.province }}"></select>
+</div>
+<div class="customer-form__field">
+  <label for="AddressZip">{{ 'content.zip' | t | default: 'Postal/ZIP code' }}</label>
+  <input type="text" id="AddressZip" name="address[zip]" value="{{ form.zip }}" autocomplete="postal-code">
+</div>
+<div class="customer-form__field">
+  <label for="AddressPhone">{{ 'blocks.contact_form.phone' | t }}</label>
+  <input type="tel" id="AddressPhone" name="address[phone]" value="{{ form.phone }}" autocomplete="tel">
+</div>
+{% if form.id %}
+  <div class="customer-form__field">
+    <label><input type="checkbox" name="address[default]" value="1"{% if customer.default_address.id == form.id %} checked{% endif %}> {{ 'content.set_default' | t | default: 'Set as default address' }}</label>
+  </div>
+{% endif %}

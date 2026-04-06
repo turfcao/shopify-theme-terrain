@@ -1,0 +1,40 @@
+{%- comment -%}
+  Renders social media icon links.
+
+  Block mode:  {% render 'social-icons', blocks: section.blocks %}
+  Global mode: {% render 'social-icons' %}
+{%- endcomment -%}
+
+{%- if blocks != blank -%}
+  <div class="social-icons">
+    {%- for block in blocks -%}
+      {%- if block.type == 'social_link' and block.settings.link != blank -%}
+        {%- assign platform = block.settings.link | split: '//' | last | remove: 'www.' | split: '.' | first -%}
+        <a href="{{ block.settings.link }}" class="social-icons__link" aria-label="{{ platform | capitalize }}" target="_blank" rel="noopener" {{ block.shopify_attributes }}>
+          {%- render 'social-svg', platform: platform -%}
+        </a>
+      {%- endif -%}
+    {%- endfor -%}
+  </div>
+
+{%- else -%}
+  {%- assign all_platforms = 'facebook,instagram,youtube,x,tiktok,whatsapp,telegram,discord,threads,pinterest,linkedin,reddit,tumblr,twitch,vimeo,spotify,mastodon,signal,snapchat,wechat,line,weibo' | split: ',' -%}
+  {%- assign has_any = false -%}
+
+  {%- capture social_html -%}
+    {%- for p in all_platforms -%}
+      {%- assign key = 'social_' | append: p -%}
+      {%- assign url = settings[key] -%}
+      {%- if url != blank -%}
+        {%- assign has_any = true -%}
+        <a href="{{ url }}" class="social-icons__link" aria-label="{{ p | capitalize }}" target="_blank" rel="noopener">
+          {%- render 'social-svg', platform: p -%}
+        </a>
+      {%- endif -%}
+    {%- endfor -%}
+  {%- endcapture -%}
+
+  {%- if has_any -%}
+    <div class="social-icons">{{ social_html }}</div>
+  {%- endif -%}
+{%- endif -%}

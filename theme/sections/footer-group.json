@@ -1,0 +1,36 @@
+{
+  "type": "footer",
+  "name": "Footer group",
+  "sections": {
+    "footer": {
+      "type": "footer",
+      "settings": {
+        "description": "Premium UTV & ATV accessories. Quality parts for every trail."
+      },
+      "blocks": {
+        "col1": {
+          "type": "link_column",
+          "settings": {
+            "heading": "Shop",
+            "menu": "main-menu"
+          }
+        },
+        "col2": {
+          "type": "link_column",
+          "settings": {
+            "heading": "Support",
+            "menu": "footer"
+          }
+        },
+        "social": {
+          "type": "social_links",
+          "settings": {
+            "heading": "Follow us"
+          }
+        }
+      },
+      "block_order": ["col1", "col2", "social"]
+    }
+  },
+  "order": ["footer"]
+}

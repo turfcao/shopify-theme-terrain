@@ -1,0 +1,72 @@
+{%- comment -%}
+  Converts a 2-letter ISO country code to a Unicode emoji flag.
+  Each letter is offset by 127397 to map A-Z → Regional Indicator Symbols.
+
+  Usage: {% render 'country-flag', code: 'US' %}
+  Output: 🇺🇸
+{%- endcomment -%}
+
+{%- assign code_up = code | upcase -%}
+{%- assign c1 = code_up | slice: 0 -%}
+{%- assign c2 = code_up | slice: 1 -%}
+
+{%- comment -%} Map each letter to its Unicode regional indicator codepoint {%- endcomment -%}
+{%- case c1 -%}
+  {%- when 'A' -%}{%- assign f1 = '🇦' -%}
+  {%- when 'B' -%}{%- assign f1 = '🇧' -%}
+  {%- when 'C' -%}{%- assign f1 = '🇨' -%}
+  {%- when 'D' -%}{%- assign f1 = '🇩' -%}
+  {%- when 'E' -%}{%- assign f1 = '🇪' -%}
+  {%- when 'F' -%}{%- assign f1 = '🇫' -%}
+  {%- when 'G' -%}{%- assign f1 = '🇬' -%}
+  {%- when 'H' -%}{%- assign f1 = '🇭' -%}
+  {%- when 'I' -%}{%- assign f1 = '🇮' -%}
+  {%- when 'J' -%}{%- assign f1 = '🇯' -%}
+  {%- when 'K' -%}{%- assign f1 = '🇰' -%}
+  {%- when 'L' -%}{%- assign f1 = '🇱' -%}
+  {%- when 'M' -%}{%- assign f1 = '🇲' -%}
+  {%- when 'N' -%}{%- assign f1 = '🇳' -%}
+  {%- when 'O' -%}{%- assign f1 = '🇴' -%}
+  {%- when 'P' -%}{%- assign f1 = '🇵' -%}
+  {%- when 'Q' -%}{%- assign f1 = '🇶' -%}
+  {%- when 'R' -%}{%- assign f1 = '🇷' -%}
+  {%- when 'S' -%}{%- assign f1 = '🇸' -%}
+  {%- when 'T' -%}{%- assign f1 = '🇹' -%}
+  {%- when 'U' -%}{%- assign f1 = '🇺' -%}
+  {%- when 'V' -%}{%- assign f1 = '🇻' -%}
+  {%- when 'W' -%}{%- assign f1 = '🇼' -%}
+  {%- when 'X' -%}{%- assign f1 = '🇽' -%}
+  {%- when 'Y' -%}{%- assign f1 = '🇾' -%}
+  {%- when 'Z' -%}{%- assign f1 = '🇿' -%}
+{%- endcase -%}
+
+{%- case c2 -%}
+  {%- when 'A' -%}{%- assign f2 = '🇦' -%}
+  {%- when 'B' -%}{%- assign f2 = '🇧' -%}
+  {%- when 'C' -%}{%- assign f2 = '🇨' -%}
+  {%- when 'D' -%}{%- assign f2 = '🇩' -%}
+  {%- when 'E' -%}{%- assign f2 = '🇪' -%}
+  {%- when 'F' -%}{%- assign f2 = '🇫' -%}
+  {%- when 'G' -%}{%- assign f2 = '🇬' -%}
+  {%- when 'H' -%}{%- assign f2 = '🇭' -%}
+  {%- when 'I' -%}{%- assign f2 = '🇮' -%}
+  {%- when 'J' -%}{%- assign f2 = '🇯' -%}
+  {%- when 'K' -%}{%- assign f2 = '🇰' -%}
+  {%- when 'L' -%}{%- assign f2 = '🇱' -%}
+  {%- when 'M' -%}{%- assign f2 = '🇲' -%}
+  {%- when 'N' -%}{%- assign f2 = '🇳' -%}
+  {%- when 'O' -%}{%- assign f2 = '🇴' -%}
+  {%- when 'P' -%}{%- assign f2 = '🇵' -%}
+  {%- when 'Q' -%}{%- assign f2 = '🇶' -%}
+  {%- when 'R' -%}{%- assign f2 = '🇷' -%}
+  {%- when 'S' -%}{%- assign f2 = '🇸' -%}
+  {%- when 'T' -%}{%- assign f2 = '🇹' -%}
+  {%- when 'U' -%}{%- assign f2 = '🇺' -%}
+  {%- when 'V' -%}{%- assign f2 = '🇻' -%}
+  {%- when 'W' -%}{%- assign f2 = '🇼' -%}
+  {%- when 'X' -%}{%- assign f2 = '🇽' -%}
+  {%- when 'Y' -%}{%- assign f2 = '🇾' -%}
+  {%- when 'Z' -%}{%- assign f2 = '🇿' -%}
+{%- endcase -%}
+
+{{- f1 }}{{ f2 -}}

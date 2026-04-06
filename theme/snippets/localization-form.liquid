@@ -1,0 +1,46 @@
+{%- comment -%}
+  Language & Currency selector.
+  Usage: {% render 'localization-form' %}
+{%- endcomment -%}
+
+{% if localization.available_countries.size > 1 or localization.available_languages.size > 1 %}
+  <div class="localization" data-localization>
+    {%- comment -%} Language {%- endcomment -%}
+    {% if localization.available_languages.size > 1 %}
+      {% form 'localization', id: 'LangForm', class: 'localization__form' %}
+        <div class="localization__group">
+          <label for="LangSelector" class="localization__label">{{ 'content.language' | t }}</label>
+          <div class="localization__select-wrap">
+            <select id="LangSelector" name="locale_code" class="localization__select" onchange="this.form.submit();">
+              {% for language in localization.available_languages %}
+                <option value="{{ language.iso_code }}" {% if language.iso_code == localization.language.iso_code %}selected{% endif %}>
+                  {{ language.endonym_name | capitalize }}
+                </option>
+              {% endfor %}
+            </select>
+            <svg class="localization__chevron" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"/></svg>
+          </div>
+        </div>
+      {% endform %}
+    {% endif %}
+
+    {%- comment -%} Currency / Country {%- endcomment -%}
+    {% if localization.available_countries.size > 1 %}
+      {% form 'localization', id: 'CountryForm', class: 'localization__form' %}
+        <div class="localization__group">
+          <label for="CountrySelector" class="localization__label">{{ 'accessibility.country_region' | t }}</label>
+          <div class="localization__select-wrap">
+            <select id="CountrySelector" name="country_code" class="localization__select" onchange="this.form.submit();">
+              {% for country in localization.available_countries %}
+                <option value="{{ country.iso_code }}" {% if country.iso_code == localization.country.iso_code %}selected{% endif %}>
+                  {%- render 'country-flag', code: country.iso_code -%} {{ country.name }} ({{ country.currency.iso_code }})
+                </option>
+              {% endfor %}
+            </select>
+            <svg class="localization__chevron" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"/></svg>
+          </div>
+        </div>
+      {% endform %}
+    {% endif %}
+  </div>
+{% endif %}

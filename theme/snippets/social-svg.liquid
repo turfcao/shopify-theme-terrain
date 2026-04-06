@@ -1,0 +1,17 @@
+{%- comment -%}
+  Renders social media brand icon from assets/ SVG files.
+  Icons sourced from Simple Icons (simpleicons.org).
+  Usage: {% render 'social-svg', platform: 'instagram' %}
+{%- endcomment -%}
+
+{%- liquid
+  case platform
+    when 'twitter'
+      assign icon_file = 'icon-x.svg'
+    else
+      assign icon_file = 'icon-' | append: platform | append: '.svg'
+  endcase
+  assign icon_url = icon_file | asset_url
+-%}
+
+<img src="{{ icon_url }}" alt="{{ platform | capitalize }}" width="20" height="20" loading="lazy" class="social-svg">

@@ -1,0 +1,14 @@
+{%- comment -%}
+  Outputs CSS custom property for per-section spacing override.
+
+  Accepts:
+  - top:    {Number} Override top spacing in px (optional)
+  - bottom: {Number} Override bottom spacing in px (optional)
+{%- endcomment -%}
+
+{%- liquid
+  assign spacing_top = top | default: settings.section_spacing
+  assign spacing_bottom = bottom | default: settings.section_spacing
+-%}
+
+style="--section-spacing-top: {{ spacing_top }}px; --section-spacing-bottom: {{ spacing_bottom }}px;"

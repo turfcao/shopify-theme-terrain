@@ -1,0 +1,24 @@
+{%- comment -%}
+  Renders a button element or anchor tag.
+
+  Accepts:
+  - label: {String} Button text
+  - link:  {String} URL (renders <a> if provided, <button> otherwise)
+  - style: {String} "solid" | "outline" | "text" (defaults to global setting)
+  - class: {String} Additional CSS classes
+{%- endcomment -%}
+
+{%- liquid
+  assign btn_style = style | default: settings.button_style
+  assign tag = 'button'
+  if link != blank
+    assign tag = 'a'
+  endif
+-%}
+
+<{{ tag }}
+  {% if tag == 'a' %}href="{{ link }}"{% endif %}
+  class="button button--{{ btn_style }}{% if class %} {{ class }}{% endif %}"
+>
+  {{ label }}
+</{{ tag }}>

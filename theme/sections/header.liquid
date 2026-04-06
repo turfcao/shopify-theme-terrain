@@ -1,0 +1,192 @@
+<nav class="header{% if section.settings.enable_sticky %} header--sticky{% endif %}" data-header role="navigation" aria-label="{{ 'accessibility.menu' | t }}" >
+  <div class="page-width">
+    <div class="header__inner">
+      {%- comment -%} Mobile hamburger {%- endcomment -%}
+      <button class="header__hamburger" data-mobile-menu-toggle aria-expanded="false" aria-label="{{ 'accessibility.menu' | t }}">
+        <svg class="icon-menu" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+
+      {%- comment -%} Logo {%- endcomment -%}
+      <a href="/" class="header__logo header__logo--mobile">
+        {% if section.settings.logo_image != blank %}
+          {{ section.settings.logo_image | image_url: height: section.settings.logo_height | image_tag: loading: 'eager', class: 'header__logo-img' }}
+        {% else %}
+          {{ section.settings.logo_text | default: shop.name }}
+        {% endif %}
+      </a>
+
+      {%- comment -%} Desktop nav {%- endcomment -%}
+      {% if section.settings.menu != blank %}
+        <div class="header__desktop-nav">
+          {% for link in section.settings.menu.links %}
+            <div class="header__nav-item">
+              <a href="{{ link.url }}" class="header__nav-link"
+                 {% if link.links.size > 0 %}aria-haspopup="true"{% endif %}>
+                {{ link.title }}
+                {% if link.links.size > 0 %}
+                  <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"/></svg>
+                {% endif %}
+              </a>
+              {% if link.links.size > 0 %}
+                <div class="header__mega">
+                  <div class="page-width" style="padding-top: 3rem; padding-bottom: 3rem;">
+                    <div class="header__mega-grid" style="grid-template-columns: repeat({{ link.links.size | at_most: 5 }}, 1fr);">
+                      {% for child in link.links %}
+                        <div class="header__mega-col">
+                          <h3>
+                            {% if child.url != '#' %}<a href="{{ child.url }}">{{ child.title }}</a>
+                            {% else %}{{ child.title }}{% endif %}
+                          </h3>
+                          {% if child.links.size > 0 %}
+                            <ul>
+                              {% for grandchild in child.links %}
+                                <li><a href="{{ grandchild.url }}">{{ grandchild.title }}</a></li>
+                              {% endfor %}
+                            </ul>
+                          {% endif %}
+                        </div>
+                      {% endfor %}
+                    </div>
+                  </div>
+                </div>
+              {% endif %}
+            </div>
+          {% endfor %}
+        </div>
+      {% endif %}
+
+      {%- comment -%} Icons {%- endcomment -%}
+      <div class="header__icons">
+        {%- comment -%} Language & Currency selector (desktop) {%- endcomment -%}
+        {% if localization.available_countries.size > 1 or localization.available_languages.size > 1 %}
+          <div class="header__locale header__icon--desktop" data-header-locale>
+            <button class="header__locale-trigger" aria-expanded="false" data-locale-toggle>
+              <span class="header__locale-flag">{%- render 'country-flag', code: localization.country.iso_code -%}</span>
+              <span>{{ localization.language.iso_code | upcase }}</span>
+              <span class="header__locale-divider">|</span>
+              <span>{{ localization.country.currency.iso_code }}</span>
+              <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"/></svg>
+            </button>
+            <div class="header__locale-dropdown" data-locale-dropdown>
+              {%- comment -%} Language {%- endcomment -%}
+              {% if localization.available_languages.size > 1 %}
+                <p class="header__locale-heading">{{ 'content.language' | t }}</p>
+                {% form 'localization', id: 'HeaderLangForm', class: 'header__locale-form' %}
+                  {% for language in localization.available_languages %}
+                    <button type="submit" name="locale_code" value="{{ language.iso_code }}"
+                            class="header__locale-option{% if language.iso_code == localization.language.iso_code %} is-active{% endif %}">
+                      {{ language.endonym_name | capitalize }}
+                    </button>
+                  {% endfor %}
+                {% endform %}
+              {% endif %}
+
+              {%- comment -%} Currency / Country {%- endcomment -%}
+              {% if localization.available_countries.size > 1 %}
+                <div class="header__locale-divider-line"></div>
+                <p class="header__locale-heading">{{ 'accessibility.country_region' | t }}</p>
+                {% form 'localization', id: 'HeaderCountryForm', class: 'header__locale-form' %}
+                  {% for country in localization.available_countries %}
+                    <button type="submit" name="country_code" value="{{ country.iso_code }}"
+                            class="header__locale-option{% if country.iso_code == localization.country.iso_code %} is-active{% endif %}">
+                      <span class="header__locale-flag">{%- render 'country-flag', code: country.iso_code -%}</span>
+                      {{ country.name }} ({{ country.currency.iso_code }})
+                    </button>
+                  {% endfor %}
+                {% endform %}
+              {% endif %}
+            </div>
+          </div>
+        {% endif %}
+
+        <a href="{{ routes.account_url | default: routes.account_login_url }}" class="header__icon header__icon--desktop" aria-label="{{ 'content.account_title' | t }}">
+          <svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        </a>
+        <a href="{{ routes.search_url }}" class="header__icon header__icon--desktop" aria-label="{{ 'content.search' | t }}">
+          <svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+        </a>
+        <a href="/cart" class="header__icon header__cart" aria-label="{{ 'accessibility.cart' | t }}">
+          <svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+          {% if cart.item_count > 0 %}
+            <span class="header__cart-count">{{ cart.item_count }}</span>
+          {% else %}
+            <span class="header__cart-count" style="display:none;"></span>
+          {% endif %}
+        </a>
+      </div>
+    </div>
+  </div>
+
+  {%- comment -%} Mobile menu {%- endcomment -%}
+  <div class="header__mobile-menu" data-mobile-menu>
+    <div class="header__mobile-menu-header">
+      <a href="/" class="header__logo">{{ section.settings.logo_text | default: shop.name }}</a>
+      <button class="header__mobile-close" data-mobile-menu-close>
+        <svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="header__mobile-menu-body">
+      {% if section.settings.menu != blank %}
+        {% for link in section.settings.menu.links %}
+          <div class="header__mobile-item">
+            {% if link.links.size > 0 %}
+              <button class="header__mobile-link" data-mobile-submenu-toggle aria-expanded="false">
+                {{ link.title }}
+                <svg class="icon-chevron" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"/></svg>
+              </button>
+              <div class="header__mobile-submenu">
+                {% for child in link.links %}
+                  <a href="{{ child.url }}">{{ child.title }}</a>
+                {% endfor %}
+              </div>
+            {% else %}
+              <a href="{{ link.url }}" class="header__mobile-link">{{ link.title }}</a>
+            {% endif %}
+          </div>
+        {% endfor %}
+      {% endif %}
+    </div>
+  </div>
+</nav>
+
+{% schema %}
+{
+  "name": "t:sections.header.name",
+  "class": "section-header",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "logo_image",
+      "label": "t:sections.header.settings.logo_image.label"
+    },
+    {
+      "type": "range",
+      "id": "logo_height",
+      "label": "t:sections.header.settings.logo_height.label",
+      "min": 20,
+      "max": 80,
+      "step": 5,
+      "unit": "px",
+      "default": 40
+    },
+    {
+      "type": "text",
+      "id": "logo_text",
+      "label": "t:sections.header.settings.logo_text.label",
+      "info": "t:sections.header.settings.logo_text.info"
+    },
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "t:sections.header.settings.menu.label",
+      "default": "main-menu"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_sticky",
+      "label": "t:sections.header.settings.enable_sticky.label",
+      "default": true
+    }
+  ]
+}
+{% endschema %}

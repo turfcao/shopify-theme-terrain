@@ -1,0 +1,36 @@
+<script type="importmap">
+  {
+    "imports": {
+      "@theme/utilities": "{{ 'utilities.js' | asset_url }}",
+      "@theme/events": "{{ 'events.js' | asset_url }}",
+      "@theme/focus": "{{ 'focus.js' | asset_url }}",
+      "@theme/header": "{{ 'header.js' | asset_url }}",
+      "@theme/cart-drawer": "{{ 'cart-drawer.js' | asset_url }}",
+      "@theme/product-form": "{{ 'product-form.js' | asset_url }}",
+      "@theme/cart-page": "{{ 'cart-page.js' | asset_url }}",
+      "@theme/product-gallery": "{{ 'product-gallery.js' | asset_url }}"
+    }
+  }
+</script>
+
+<link rel="modulepreload" href="{{ 'utilities.js' | asset_url }}">
+<link rel="modulepreload" href="{{ 'events.js' | asset_url }}">
+<link rel="modulepreload" href="{{ 'focus.js' | asset_url }}">
+
+<script src="{{ 'theme.js' | asset_url }}" type="module"></script>
+
+<script>
+  const Theme = {
+    translations: {
+      added: `{{ 'actions.added' | t }}`,
+      your_cart_is_empty: `{{ 'content.your_cart_is_empty' | t }}`,
+      continue_shopping: `{{ 'actions.continue_shopping' | t }}`,
+    },
+    routes: {
+      cart_add_url: '{{ routes.cart_add_url | append: '.js' }}',
+      cart_change_url: '{{ routes.cart_change_url }}',
+      cart_update_url: '{{ routes.cart_update_url }}',
+      cart_url: '{{ routes.cart_url }}',
+    },
+  };
+</script>

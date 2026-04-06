@@ -1,0 +1,29 @@
+<dialog class="cart-drawer" id="CartDrawer" aria-label="{{ 'content.your_cart' | t }}">
+  <div class="cart-drawer__overlay" data-cart-drawer-close></div>
+  <div class="cart-drawer__panel">
+    <div class="cart-drawer__header">
+      <h2 class="cart-drawer__title">{{ 'content.your_cart' | t }}</h2>
+      <button class="cart-drawer__close" data-cart-drawer-close aria-label="{{ 'actions.close' | t }}">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+
+    <div class="cart-drawer__body" id="CartDrawerBody">
+      <div class="cart-drawer__empty">
+        <p>{{ 'content.your_cart_is_empty' | t }}</p>
+        <a href="/collections/all" class="button button--{{ settings.button_style }}" data-cart-drawer-close>
+          {{ 'actions.continue_shopping' | t }}
+        </a>
+      </div>
+    </div>
+
+    <div class="cart-drawer__footer" id="CartDrawerFooter" style="display:none;">
+      <div class="cart-drawer__subtotal">
+        <span>{{ 'content.cart_subtotal' | t }}</span>
+        <span id="CartDrawerSubtotal"></span>
+      </div>
+      <a href="/cart" class="cart-drawer__view-cart">{{ 'content.view_cart' | t }}</a>
+      <a href="/checkout" class="button button--{{ settings.button_style }} cart-drawer__checkout">{{ 'content.checkout' | t }}</a>
+    </div>
+  </div>
+</dialog>

@@ -1,0 +1,125 @@
+{%- comment -%}
+  SEO Meta Tags — canonical, Open Graph, Twitter Card, JSON-LD
+{%- endcomment -%}
+
+{%- comment -%} Canonical URL {%- endcomment -%}
+<link rel="canonical" href="{{ canonical_url }}">
+
+{%- comment -%} Open Graph {%- endcomment -%}
+<meta property="og:site_name" content="{{ shop.name }}">
+<meta property="og:url" content="{{ canonical_url }}">
+
+{%- if template.name == 'product' -%}
+  <meta property="og:type" content="product">
+  <meta property="og:title" content="{{ product.title }}">
+  <meta property="og:description" content="{{ product.description | strip_html | truncate: 200 }}">
+  {%- if product.featured_image -%}
+    <meta property="og:image" content="https:{{ product.featured_image | image_url: width: 1200 }}">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="{{ 1200 | divided_by: product.featured_image.aspect_ratio | round }}">
+  {%- endif -%}
+  <meta property="og:price:amount" content="{{ product.price | money_without_currency }}">
+  <meta property="og:price:currency" content="{{ cart.currency.iso_code }}">
+
+{%- elsif template.name == 'article' -%}
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="{{ article.title }}">
+  <meta property="og:description" content="{{ article.excerpt_or_content | strip_html | truncate: 200 }}">
+  {%- if article.image -%}
+    <meta property="og:image" content="https:{{ article.image | image_url: width: 1200 }}">
+  {%- endif -%}
+  <meta property="article:published_time" content="{{ article.published_at | date: '%Y-%m-%dT%H:%M:%S%z' }}">
+  <meta property="article:author" content="{{ article.author }}">
+
+{%- elsif template.name == 'collection' -%}
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="{{ collection.title }}">
+  <meta property="og:description" content="{{ collection.description | strip_html | truncate: 200 | default: shop.description }}">
+  {%- if collection.image -%}
+    <meta property="og:image" content="https:{{ collection.image | image_url: width: 1200 }}">
+  {%- endif -%}
+
+{%- else -%}
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="{{ page_title }}">
+  <meta property="og:description" content="{{ page_description | default: shop.description }}">
+  {%- if settings.og_image -%}
+    <meta property="og:image" content="https:{{ settings.og_image | image_url: width: 1200 }}">
+  {%- endif -%}
+{%- endif -%}
+
+{%- comment -%} Twitter Card {%- endcomment -%}
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ page_title }}">
+<meta name="twitter:description" content="{{ page_description | default: shop.description | truncate: 200 }}">
+
+{%- comment -%} JSON-LD Structured Data {%- endcomment -%}
+{%- if template.name == 'product' -%}
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Product",
+      "name": {{ product.title | json }},
+      "url": "{{ shop.url }}{{ product.url }}",
+      "description": {{ product.description | strip_html | truncate: 500 | json }},
+      {%- if product.featured_image -%}
+        "image": "https:{{ product.featured_image | image_url: width: 1200 }}",
+      {%- endif -%}
+      {%- if product.vendor != blank -%}
+        "brand": { "@type": "Brand", "name": {{ product.vendor | json }} },
+      {%- endif -%}
+      {%- if product.selected_or_first_available_variant.sku != blank -%}
+        "sku": {{ product.selected_or_first_available_variant.sku | json }},
+      {%- endif -%}
+      "offers": {
+        "@type": "Offer",
+        "url": "{{ shop.url }}{{ product.url }}",
+        "priceCurrency": "{{ cart.currency.iso_code }}",
+        "price": "{{ product.price | money_without_currency }}",
+        "availability": "https://schema.org/{% if product.available %}InStock{% else %}OutOfStock{% endif %}"
+      }
+    }
+  </script>
+
+{%- elsif template.name == 'article' -%}
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      "headline": {{ article.title | json }},
+      "url": "{{ shop.url }}{{ article.url }}",
+      "datePublished": "{{ article.published_at | date: '%Y-%m-%dT%H:%M:%S%z' }}",
+      {%- if article.image -%}
+        "image": "https:{{ article.image | image_url: width: 1200 }}",
+      {%- endif -%}
+      "author": { "@type": "Person", "name": {{ article.author | json }} },
+      "description": {{ article.excerpt_or_content | strip_html | truncate: 500 | json }}
+    }
+  </script>
+{%- endif -%}
+
+{%- comment -%} Breadcrumb JSON-LD {%- endcomment -%}
+{%- if template.name == 'product' or template.name == 'collection' or template.name == 'article' -%}
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": {{ shop.name | json }}, "item": "{{ shop.url }}" }
+        {%- if template.name == 'collection' -%}
+          ,{ "@type": "ListItem", "position": 2, "name": {{ collection.title | json }}, "item": "{{ shop.url }}{{ collection.url }}" }
+        {%- elsif template.name == 'product' -%}
+          {%- if collection -%}
+            ,{ "@type": "ListItem", "position": 2, "name": {{ collection.title | json }}, "item": "{{ shop.url }}{{ collection.url }}" }
+            ,{ "@type": "ListItem", "position": 3, "name": {{ product.title | json }} }
+          {%- else -%}
+            ,{ "@type": "ListItem", "position": 2, "name": {{ product.title | json }} }
+          {%- endif -%}
+        {%- elsif template.name == 'article' -%}
+          ,{ "@type": "ListItem", "position": 2, "name": {{ blog.title | json }}, "item": "{{ shop.url }}{{ blog.url }}" }
+          ,{ "@type": "ListItem", "position": 3, "name": {{ article.title | json }} }
+        {%- endif -%}
+      ]
+    }
+  </script>
+{%- endif -%}

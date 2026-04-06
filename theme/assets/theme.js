@@ -1,0 +1,24 @@
+/**
+ * UTV Theme — Entry Point
+ *
+ * Architecture: ES modules + import map (same pattern as Shopify official themes).
+ * All code is original.
+ */
+
+import { onDocumentReady } from '@theme/utilities';
+import { init as initHeader } from '@theme/header';
+import { init as initCartDrawer } from '@theme/cart-drawer';
+import { init as initProductForm } from '@theme/product-form';
+import { init as initCartPage } from '@theme/cart-page';
+import { init as initGallery } from '@theme/product-gallery';
+
+function init() {
+  initHeader();
+  initCartDrawer();
+  initProductForm();
+  initCartPage();
+  initGallery();
+}
+
+onDocumentReady(init);
+document.addEventListener('shopify:section:load', init);

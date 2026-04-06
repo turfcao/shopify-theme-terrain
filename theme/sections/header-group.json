@@ -1,0 +1,20 @@
+{
+  "type": "header",
+  "name": "Header group",
+  "sections": {
+    "header-announcements": {
+      "type": "header-announcements",
+      "settings": {
+        "text": "THE MIDNIGHT SPEAKER — MAJOR UPGRADE",
+        "bg_color": "#E31937",
+        "text_color": "#ffffff",
+        "show_icon": true
+      }
+    },
+    "header": {
+      "type": "header",
+      "settings": {}
+    }
+  },
+  "order": ["header-announcements", "header"]
+}

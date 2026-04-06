@@ -1,0 +1,122 @@
+<div class="footer-policies" style="padding-top:{{ section.settings.padding_top }}px;padding-bottom:{{ section.settings.padding_bottom }}px;">
+  <div class="page-width">
+    <div class="footer-policies__inner">
+      {% for block in section.blocks %}
+        {% case block.type %}
+
+          {% when 'copyright' %}
+            <div class="footer-policies__copyright" {{ block.shopify_attributes }}>
+              <p>&copy; {{ 'now' | date: '%Y' }} {{ shop.name }}.
+                {% if block.settings.text != blank %}{{ block.settings.text }}{% endif %}
+              </p>
+            </div>
+
+          {% when 'policy_links' %}
+            <nav class="footer-policies__links" {{ block.shopify_attributes }} aria-label="Policy links">
+              {% if block.settings.menu != blank %}
+                {% for link in block.settings.menu.links %}
+                  <a href="{{ link.url }}">{{ link.title }}</a>
+                {% endfor %}
+              {% else %}
+                {%- comment -%} Auto-render Shopify policies {%- endcomment -%}
+                {% if shop.privacy_policy.url != blank %}
+                  <a href="{{ shop.privacy_policy.url }}">{{ shop.privacy_policy.title }}</a>
+                {% endif %}
+                {% if shop.terms_of_service.url != blank %}
+                  <a href="{{ shop.terms_of_service.url }}">{{ shop.terms_of_service.title }}</a>
+                {% endif %}
+                {% if shop.refund_policy.url != blank %}
+                  <a href="{{ shop.refund_policy.url }}">{{ shop.refund_policy.title }}</a>
+                {% endif %}
+                {% if shop.shipping_policy.url != blank %}
+                  <a href="{{ shop.shipping_policy.url }}">{{ shop.shipping_policy.title }}</a>
+                {% endif %}
+              {% endif %}
+            </nav>
+
+          {% when 'payment_icons' %}
+            <div class="footer-policies__payments" {{ block.shopify_attributes }} role="list" aria-label="{{ 'blocks.payment_methods' | t }}">
+              {%- for type in shop.enabled_payment_types -%}
+                <span class="footer__payment-icon" role="listitem">{{ type | payment_type_svg_tag }}</span>
+              {%- endfor -%}
+            </div>
+
+          {% when 'social_icons' %}
+            <div class="footer-policies__social" {{ block.shopify_attributes }}>
+              {% render 'footer-social-icons', block: block %}
+            </div>
+
+          {% when 'locale_selector' %}
+            <div class="footer-policies__locale" {{ block.shopify_attributes }}>
+              {% render 'localization-form' %}
+            </div>
+
+        {% endcase %}
+      {% endfor %}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Policies & links",
+  "class": "section-footer-policies",
+  "settings": [
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Top padding",
+      "min": 0,
+      "max": 60,
+      "step": 4,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Bottom padding",
+      "min": 0,
+      "max": 60,
+      "step": 4,
+      "unit": "px",
+      "default": 16
+    }
+  ],
+  "blocks": [
+    {
+      "type": "copyright",
+      "name": "Copyright",
+      "limit": 1,
+      "settings": [
+        { "type": "text", "id": "text", "label": "Additional text", "default": "All rights reserved." }
+      ]
+    },
+    {
+      "type": "policy_links",
+      "name": "Policy links",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "link_list",
+          "id": "menu",
+          "label": "Menu",
+          "info": "Leave empty to auto-render shop policies"
+        }
+      ]
+    },
+    {
+      "type": "payment_icons",
+      "name": "Payment icons",
+      "limit": 1,
+      "settings": []
+    },
+    {
+      "type": "locale_selector",
+      "name": "Language & currency",
+      "limit": 1,
+      "settings": []
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,24 @@
+{%- comment -%}
+  Renders social icons from a block's URL settings.
+  Reusable across footer and footer-policies sections.
+  Usage: {% render 'footer-social-icons', block: block %}
+{%- endcomment -%}
+
+{%- assign social_keys = 'facebook_url,instagram_url,youtube_url,x_url,tiktok_url,whatsapp_url,telegram_url,discord_url,threads_url,pinterest_url,linkedin_url,reddit_url,tumblr_url,twitch_url,vimeo_url,spotify_url,mastodon_url,signal_url,snapchat_url,wechat_url,line_url,weibo_url,custom_url' | split: ',' -%}
+
+<div class="social-icons">
+  {%- for key in social_keys -%}
+    {%- assign url = block.settings[key] -%}
+    {%- if url != blank -%}
+      {%- liquid
+        assign platform = key | remove: '_url'
+        if platform == 'custom'
+          assign platform = url | split: '//' | last | remove: 'www.' | split: '.' | first
+        endif
+      -%}
+      <a href="{{ url }}" class="social-icons__link" aria-label="{{ platform | capitalize }}" target="_blank" rel="noopener">
+        {%- render 'social-svg', platform: platform -%}
+      </a>
+    {%- endif -%}
+  {%- endfor -%}
+</div>

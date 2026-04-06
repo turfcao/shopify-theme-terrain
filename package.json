@@ -1,0 +1,13 @@
+{
+  "name": "shopify-theme-utv",
+  "version": "1.0.0",
+  "private": true,
+  "packageManager": "pnpm@10.33.0",
+  "scripts": {
+    "dev": "shopify theme dev --path theme -e development",
+    "push": "shopify theme push --path theme -e development",
+    "pull": "shopify theme pull --path theme -e development",
+    "check": "shopify theme check --path theme",
+    "list": "shopify theme list -e development"
+  }
+}
