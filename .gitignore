@@ -28,3 +28,4 @@ shopify.theme.toml
 # Local agent / notes
 .claude/
 todos.md
+todos/
