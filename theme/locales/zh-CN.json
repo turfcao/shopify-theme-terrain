@@ -304,6 +304,14 @@
       "in_cart": "在购物车中",
       "default_title": "默认标题",
       "sticky_add_to_cart": "快速添加到购物车栏"
+    },
+    "inventory": {
+      "in_stock": "有库存",
+      "in_stock_count": "库存 {{ count }} 件",
+      "low_stock": "库存不多",
+      "low_stock_count": "仅剩 {{ count }} 件",
+      "out_of_stock": "缺货",
+      "backorder": "可预订"
     }
   },
   "fields": {
@@ -327,6 +335,11 @@
       "post": "发布评论",
       "success_moderated": "评论已发布，等待审核",
       "success": "评论已发布"
+    }
+  },
+  "sections": {
+    "collection_list_cards": {
+      "products_label": "个商品"
     }
   }
 }

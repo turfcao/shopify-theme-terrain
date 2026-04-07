@@ -241,6 +241,9 @@
       "products": "Products",
       "placeholder_title": "Collection"
     },
+    "collection_list_cards": {
+      "products_label": "products"
+    },
     "compare": {
       "fields": {
         "title": "Product",
@@ -280,6 +283,14 @@
       "view_full_details": "View full details",
       "variant": "Variant",
       "save": "Save"
+    },
+    "inventory": {
+      "in_stock": "In stock",
+      "in_stock_count": "{{ count }} in stock",
+      "low_stock": "Low stock",
+      "low_stock_count": "Only {{ count }} left",
+      "out_of_stock": "Out of stock",
+      "backorder": "Available on backorder"
     }
   }
 }
