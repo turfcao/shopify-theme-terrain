@@ -1051,6 +1051,42 @@
       },
       "presets": { "compare_products": { "name": "類似商品と比較" } }
     },
+    "featured_product_group": {
+      "name": "精選商品グループ",
+      "settings": {
+        "heading": { "label": "見出し" },
+        "subheading": { "label": "サブ見出し" },
+        "columns": { "label": "列数" },
+        "cta_label": { "label": "ボタンラベル" },
+        "cta_link": { "label": "ボタンリンク" },
+        "color_scheme": { "label": "カラースキーム", "options": { "1": "スキーム1", "2": "スキーム2", "3": "スキーム3" } },
+        "padding_top": { "label": "上余白" },
+        "padding_bottom": { "label": "下余白" }
+      },
+      "headers": {
+        "cta": "アクション",
+        "style": "スタイル"
+      },
+      "blocks": {
+        "product_card": {
+          "name": "商品カード",
+          "settings": {
+            "image": { "label": "画像" },
+            "vendor": { "label": "販売元" },
+            "title": { "label": "タイトル" },
+            "price": { "label": "価格" },
+            "compare_price": { "label": "比較価格" },
+            "badge": { "label": "バッジテキスト" },
+            "description": { "label": "説明" },
+            "specs": { "label": "仕様", "info": "形式: ラベル:値|ラベル:値（パイプ区切り）" },
+            "link": { "label": "リンク" },
+            "button_label": { "label": "ボタンラベル" },
+            "button_style": { "label": "ボタンスタイル", "options": { "primary": "プライマリ", "outline": "アウトライン" } }
+          }
+        }
+      },
+      "presets": { "featured_product_group": { "name": "精選商品グループ" } }
+    },
     "featured_collection": {
       "name": "精選商品系列",
       "settings": {

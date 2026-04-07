@@ -1,0 +1,269 @@
+{%- comment -%}
+  Featured Product Group — manually curated product showcase.
+  Each product is a block with its own image, text, and specs.
+  Not data-driven from collections; fully hand-crafted per card.
+{%- endcomment -%}
+
+{%- liquid
+  assign scheme = section.settings.color_scheme | default: '1'
+  assign cols = section.settings.columns | default: '3'
+-%}
+
+<section class="fpg color-scheme-{{ scheme }}"
+         style="padding-top:{{ section.settings.padding_top }}px;padding-bottom:{{ section.settings.padding_bottom }}px;">
+  <div class="page-width">
+
+    {%- if section.settings.heading != blank -%}
+      <h2 class="fpg__heading">{{ section.settings.heading }}</h2>
+    {%- endif -%}
+    {%- if section.settings.subheading != blank -%}
+      <p class="fpg__subheading">{{ section.settings.subheading }}</p>
+    {%- endif -%}
+
+    <div class="fpg__grid" style="--fpg-cols:{{ cols }};">
+      {%- for block in section.blocks -%}
+        {%- case block.type -%}
+
+          {%- when 'product_card' -%}
+            <div class="fpg__card" {{ block.shopify_attributes }}>
+              {%- if block.settings.image != blank -%}
+                <a {% if block.settings.link != blank %}href="{{ block.settings.link }}"{% endif %} class="fpg__card-media">
+                  {{ block.settings.image | image_url: width: 600 | image_tag: loading: 'lazy', class: 'fpg__card-img', sizes: '(min-width: 1024px) 30vw, (min-width: 640px) 50vw, 90vw' }}
+                  {%- if block.settings.badge != blank -%}
+                    <span class="fpg__card-badge">{{ block.settings.badge }}</span>
+                  {%- endif -%}
+                </a>
+              {%- else -%}
+                <div class="fpg__card-media">
+                  <div class="fpg__card-placeholder">
+                    <svg width="48" height="48" fill="none" stroke="currentColor" stroke-width="1" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="2"/><circle cx="8" cy="8" r="2"/><path d="M21 15l-5-5L5 21"/></svg>
+                  </div>
+                </div>
+              {%- endif -%}
+
+              <div class="fpg__card-body">
+                {%- if block.settings.vendor != blank -%}
+                  <p class="fpg__card-vendor">{{ block.settings.vendor }}</p>
+                {%- endif -%}
+
+                {%- if block.settings.title != blank -%}
+                  <h3 class="fpg__card-title">
+                    {%- if block.settings.link != blank -%}
+                      <a href="{{ block.settings.link }}">{{ block.settings.title }}</a>
+                    {%- else -%}
+                      {{ block.settings.title }}
+                    {%- endif -%}
+                  </h3>
+                {%- endif -%}
+
+                {%- if block.settings.price != blank -%}
+                  <p class="fpg__card-price">
+                    {{ block.settings.price }}
+                    {%- if block.settings.compare_price != blank -%}
+                      <s class="fpg__card-compare">{{ block.settings.compare_price }}</s>
+                    {%- endif -%}
+                  </p>
+                {%- endif -%}
+
+                {%- if block.settings.description != blank -%}
+                  <div class="fpg__card-desc">{{ block.settings.description }}</div>
+                {%- endif -%}
+
+                {%- if block.settings.specs != blank -%}
+                  <div class="fpg__card-specs">
+                    {%- assign spec_lines = block.settings.specs | split: '|' -%}
+                    {%- for spec in spec_lines -%}
+                      {%- assign parts = spec | split: ':' -%}
+                      {%- if parts.size >= 2 -%}
+                        <div class="fpg__spec-row">
+                          <span class="fpg__spec-label">{{ parts[0] | strip }}</span>
+                          <span class="fpg__spec-value">{{ parts[1] | strip }}</span>
+                        </div>
+                      {%- endif -%}
+                    {%- endfor -%}
+                  </div>
+                {%- endif -%}
+
+                {%- if block.settings.button_label != blank -%}
+                  <a href="{{ block.settings.link | default: '#' }}" class="btn {{ block.settings.button_style | default: 'btn-outline' }} fpg__card-btn">
+                    {{ block.settings.button_label }}
+                  </a>
+                {%- endif -%}
+              </div>
+            </div>
+
+        {%- endcase -%}
+      {%- endfor -%}
+    </div>
+
+    {%- if section.settings.cta_label != blank -%}
+      <div class="fpg__cta">
+        <a href="{{ section.settings.cta_link | default: '#' }}" class="btn btn-primary">{{ section.settings.cta_label }}</a>
+      </div>
+    {%- endif -%}
+
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.featured_product_group.name",
+  "tag": "section",
+  "class": "section-featured-product-group",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:sections.featured_product_group.settings.heading.label",
+      "default": "Featured Products"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "t:sections.featured_product_group.settings.subheading.label"
+    },
+    {
+      "type": "select",
+      "id": "columns",
+      "label": "t:sections.featured_product_group.settings.columns.label",
+      "options": [
+        { "value": "2", "label": "2" },
+        { "value": "3", "label": "3" },
+        { "value": "4", "label": "4" }
+      ],
+      "default": "3"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.featured_product_group.headers.cta"
+    },
+    {
+      "type": "text",
+      "id": "cta_label",
+      "label": "t:sections.featured_product_group.settings.cta_label.label"
+    },
+    {
+      "type": "url",
+      "id": "cta_link",
+      "label": "t:sections.featured_product_group.settings.cta_link.label"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.featured_product_group.headers.style"
+    },
+    {
+      "type": "select",
+      "id": "color_scheme",
+      "label": "t:sections.featured_product_group.settings.color_scheme.label",
+      "options": [
+        { "value": "1", "label": "t:sections.featured_product_group.settings.color_scheme.options.1" },
+        { "value": "2", "label": "t:sections.featured_product_group.settings.color_scheme.options.2" },
+        { "value": "3", "label": "t:sections.featured_product_group.settings.color_scheme.options.3" }
+      ],
+      "default": "1"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "t:sections.featured_product_group.settings.padding_top.label",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 48
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "t:sections.featured_product_group.settings.padding_bottom.label",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 48
+    }
+  ],
+  "blocks": [
+    {
+      "type": "product_card",
+      "name": "t:sections.featured_product_group.blocks.product_card.name",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "t:sections.featured_product_group.blocks.product_card.settings.image.label"
+        },
+        {
+          "type": "text",
+          "id": "vendor",
+          "label": "t:sections.featured_product_group.blocks.product_card.settings.vendor.label"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "t:sections.featured_product_group.blocks.product_card.settings.title.label",
+          "default": "Product title"
+        },
+        {
+          "type": "text",
+          "id": "price",
+          "label": "t:sections.featured_product_group.blocks.product_card.settings.price.label",
+          "default": "$0.00"
+        },
+        {
+          "type": "text",
+          "id": "compare_price",
+          "label": "t:sections.featured_product_group.blocks.product_card.settings.compare_price.label"
+        },
+        {
+          "type": "text",
+          "id": "badge",
+          "label": "t:sections.featured_product_group.blocks.product_card.settings.badge.label"
+        },
+        {
+          "type": "richtext",
+          "id": "description",
+          "label": "t:sections.featured_product_group.blocks.product_card.settings.description.label"
+        },
+        {
+          "type": "text",
+          "id": "specs",
+          "label": "t:sections.featured_product_group.blocks.product_card.settings.specs.label",
+          "info": "t:sections.featured_product_group.blocks.product_card.settings.specs.info"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "t:sections.featured_product_group.blocks.product_card.settings.link.label"
+        },
+        {
+          "type": "text",
+          "id": "button_label",
+          "label": "t:sections.featured_product_group.blocks.product_card.settings.button_label.label",
+          "default": "View details"
+        },
+        {
+          "type": "select",
+          "id": "button_style",
+          "label": "t:sections.featured_product_group.blocks.product_card.settings.button_style.label",
+          "options": [
+            { "value": "btn-primary", "label": "t:sections.featured_product_group.blocks.product_card.settings.button_style.options.primary" },
+            { "value": "btn-outline", "label": "t:sections.featured_product_group.blocks.product_card.settings.button_style.options.outline" }
+          ],
+          "default": "btn-outline"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.featured_product_group.presets.featured_product_group.name",
+      "blocks": [
+        { "type": "product_card", "settings": { "title": "Product One", "price": "$99.00" } },
+        { "type": "product_card", "settings": { "title": "Product Two", "price": "$149.00" } },
+        { "type": "product_card", "settings": { "title": "Product Three", "price": "$199.00" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

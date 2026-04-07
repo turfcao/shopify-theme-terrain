@@ -1051,6 +1051,42 @@
       },
       "presets": { "compare_products": { "name": "Compare with similar items" } }
     },
+    "featured_product_group": {
+      "name": "Featured product group",
+      "settings": {
+        "heading": { "label": "Heading" },
+        "subheading": { "label": "Subheading" },
+        "columns": { "label": "Columns" },
+        "cta_label": { "label": "Button label" },
+        "cta_link": { "label": "Button link" },
+        "color_scheme": { "label": "Color scheme", "options": { "1": "Scheme 1", "2": "Scheme 2", "3": "Scheme 3" } },
+        "padding_top": { "label": "Top padding" },
+        "padding_bottom": { "label": "Bottom padding" }
+      },
+      "headers": {
+        "cta": "Call to action",
+        "style": "Style"
+      },
+      "blocks": {
+        "product_card": {
+          "name": "Product card",
+          "settings": {
+            "image": { "label": "Image" },
+            "vendor": { "label": "Vendor" },
+            "title": { "label": "Title" },
+            "price": { "label": "Price" },
+            "compare_price": { "label": "Compare-at price" },
+            "badge": { "label": "Badge text" },
+            "description": { "label": "Description" },
+            "specs": { "label": "Specifications", "info": "Format: Label:Value|Label:Value (pipe-separated)" },
+            "link": { "label": "Link" },
+            "button_label": { "label": "Button label" },
+            "button_style": { "label": "Button style", "options": { "primary": "Primary", "outline": "Outline" } }
+          }
+        }
+      },
+      "presets": { "featured_product_group": { "name": "Featured product group" } }
+    },
     "featured_collection": {
       "name": "Featured collection",
       "settings": {
