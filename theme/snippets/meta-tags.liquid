@@ -3,7 +3,17 @@
 {%- endcomment -%}
 
 {%- comment -%} Canonical URL {%- endcomment -%}
-<link rel="canonical" href="{{ canonical_url }}">
+{%- liquid
+  assign canon = canonical_url
+  if settings.seo_canonical_collection and template.name == 'collection' and current_page > 1
+    assign canon = collection.url
+    if canon contains '?'
+      assign canon = canon | split: '?' | first
+    endif
+    assign canon = shop.url | append: canon
+  endif
+-%}
+<link rel="canonical" href="{{ canon }}">
 
 {%- comment -%} Open Graph {%- endcomment -%}
 <meta property="og:site_name" content="{{ shop.name }}">
@@ -53,8 +63,8 @@
 <meta name="twitter:title" content="{{ page_title }}">
 <meta name="twitter:description" content="{{ page_description | default: shop.description | truncate: 200 }}">
 
-{%- comment -%} JSON-LD Structured Data {%- endcomment -%}
-{%- if template.name == 'product' -%}
+{%- comment -%} JSON-LD Structured Data (controlled by Theme settings > SEO) {%- endcomment -%}
+{%- if template.name == 'product' and settings.seo_enable_json_ld -%}
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -81,7 +91,7 @@
     }
   </script>
 
-{%- elsif template.name == 'article' -%}
+{%- elsif template.name == 'article' and settings.seo_enable_json_ld -%}
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -99,7 +109,7 @@
 {%- endif -%}
 
 {%- comment -%} Breadcrumb JSON-LD {%- endcomment -%}
-{%- if template.name == 'product' or template.name == 'collection' or template.name == 'article' -%}
+{%- if settings.seo_enable_breadcrumb_schema and template.name == 'product' or settings.seo_enable_breadcrumb_schema and template.name == 'collection' or settings.seo_enable_breadcrumb_schema and template.name == 'article' -%}
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -120,6 +130,63 @@
           ,{ "@type": "ListItem", "position": 3, "name": {{ article.title | json }} }
         {%- endif -%}
       ]
+    }
+  </script>
+{%- endif -%}
+
+{%- comment -%} Organization JSON-LD {%- endcomment -%}
+{%- if settings.seo_enable_org_schema -%}
+  {%- liquid
+    assign org_type = settings.seo_site_type | default: 'Organization'
+    if org_type == 'OnlineStore'
+      assign org_type = 'Organization'
+    endif
+    assign org_name = settings.seo_business_name | default: shop.name
+  -%}
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": {{ org_type | json }},
+      "name": {{ org_name | json }},
+      "url": "{{ shop.url }}"
+      {%- if settings.seo_business_description != blank -%}
+        ,"description": {{ settings.seo_business_description | json }}
+      {%- endif -%}
+      {%- if settings.seo_business_logo -%}
+        ,"logo": "https:{{ settings.seo_business_logo | image_url: width: 600 }}"
+      {%- endif -%}
+      {%- if settings.seo_founded_on != blank -%}
+        ,"foundingDate": {{ settings.seo_founded_on | json }}
+      {%- endif -%}
+      {%- if settings.seo_business_address != blank -%}
+        {%- assign addr = settings.seo_business_address | split: ',' -%}
+        ,"address": {
+          "@type": "PostalAddress"
+          {%- if addr[0] != blank -%},"streetAddress": {{ addr[0] | strip | json }}{%- endif -%}
+          {%- if addr[1] != blank -%},"addressLocality": {{ addr[1] | strip | json }}{%- endif -%}
+          {%- if addr[2] != blank -%},"addressRegion": {{ addr[2] | strip | json }}{%- endif -%}
+          {%- if addr[3] != blank -%},"postalCode": {{ addr[3] | strip | json }}{%- endif -%}
+          {%- if addr[4] != blank -%},"addressCountry": {{ addr[4] | strip | json }}{%- endif -%}
+        }
+      {%- endif -%}
+      {%- if settings.seo_business_phone != blank -%}
+        ,"telephone": {{ settings.seo_business_phone | json }}
+      {%- endif -%}
+      {%- if settings.seo_business_email != blank -%}
+        ,"email": {{ settings.seo_business_email | json }}
+      {%- endif -%}
+      {%- assign social_keys = 'instagram,facebook,youtube,x,tiktok,linkedin,pinterest' | split: ',' -%}
+      {%- assign social_urls = '' -%}
+      {%- for key in social_keys -%}
+        {%- assign sk = 'social_' | append: key | append: '_url' -%}
+        {%- if settings[sk] != blank -%}
+          {%- if social_urls != '' -%}{%- assign social_urls = social_urls | append: '|||' -%}{%- endif -%}
+          {%- assign social_urls = social_urls | append: settings[sk] -%}
+        {%- endif -%}
+      {%- endfor -%}
+      {%- if social_urls != '' -%}
+        ,"sameAs": [{%- assign urls = social_urls | split: '|||' -%}{%- for u in urls -%}{{ u | json }}{%- unless forloop.last -%},{%- endunless -%}{%- endfor -%}]
+      {%- endif -%}
     }
   </script>
 {%- endif -%}

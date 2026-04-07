@@ -11,10 +11,29 @@
 <div class="pcard pcard--{{ card_style }}">
   <a href="{{ product.url }}" class="pcard__image-link">
     <div class="pcard__image" style="aspect-ratio:{{ ratio | default: '4/3' }};">
-      {% if show_badge and product.compare_at_price > product.price %}
-        {% assign disc = product.compare_at_price | minus: product.price | times: 100.0 | divided_by: product.compare_at_price | round %}
-        <span class="pcard__badge">{{ disc }}% OFF</span>
-      {% endif %}
+      {%- comment -%} Badges: sale, sold out, new — driven by global settings {%- endcomment -%}
+      {%- if show_badge -%}
+        {%- if product.available == false and settings.badge_show_sold_out -%}
+          <span class="pcard__badge pcard__badge--sold-out">{{ settings.badge_sold_out_text | default: 'Sold out' }}</span>
+        {%- elsif product.compare_at_price > product.price and settings.badge_show_sale -%}
+          {%- if settings.badge_sale_format == 'percentage' -%}
+            {%- assign disc = product.compare_at_price | minus: product.price | times: 100.0 | divided_by: product.compare_at_price | round -%}
+            <span class="pcard__badge pcard__badge--sale">-{{ disc }}%</span>
+          {%- elsif settings.badge_sale_format == 'amount' -%}
+            {%- assign saved = product.compare_at_price | minus: product.price -%}
+            <span class="pcard__badge pcard__badge--sale">-{{ saved | money }}</span>
+          {%- else -%}
+            <span class="pcard__badge pcard__badge--sale">{{ settings.badge_sale_text | default: 'Sale' }}</span>
+          {%- endif -%}
+        {%- elsif settings.badge_show_new -%}
+          {%- assign now_s = 'now' | date: '%s' | plus: 0 -%}
+          {%- assign created_s = product.created_at | date: '%s' | plus: 0 -%}
+          {%- assign diff_days = now_s | minus: created_s | divided_by: 86400 -%}
+          {%- if diff_days <= settings.badge_new_days -%}
+            <span class="pcard__badge pcard__badge--new">{{ settings.badge_new_text | default: 'New' }}</span>
+          {%- endif -%}
+        {%- endif -%}
+      {%- endif -%}
       {% if product.featured_image %}
         {{ product.featured_image | image_url: width: 600 | image_tag: loading: 'lazy', class: 'pcard__img', sizes: '(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw' }}
       {% else %}

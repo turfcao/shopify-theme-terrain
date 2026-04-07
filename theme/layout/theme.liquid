@@ -146,6 +146,14 @@
     </style>
 
     {{ 'base.css' | asset_url | stylesheet_tag }}
+
+    {%- if settings.custom_css != blank -%}
+      <style>{{ settings.custom_css }}</style>
+    {%- endif -%}
+
+    {%- if settings.seo_head_code != blank -%}
+      {{ settings.seo_head_code }}
+    {%- endif -%}
   </head>
   <body>
     <a href="#MainContent" class="skip-to-content">{{ 'accessibility.skip_to_text' | t | default: 'Skip to content' }}</a>
@@ -160,5 +168,24 @@
 
     {% render 'cart-drawer' %}
     {% render 'predictive-search' %}
+
+    {%- if settings.scroll_to_top_enabled -%}
+      <button class="scroll-top scroll-top--{{ settings.scroll_to_top_position | default: 'right' }}"
+              id="ScrollToTop" aria-label="Scroll to top" style="display:none;">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><polyline points="18 15 12 9 6 15"/></svg>
+      </button>
+      <script>
+        (function() {
+          var btn = document.getElementById('ScrollToTop');
+          if (!btn) return;
+          window.addEventListener('scroll', function() {
+            btn.style.display = window.scrollY > 400 ? '' : 'none';
+          }, { passive: true });
+          btn.addEventListener('click', function() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          });
+        })();
+      </script>
+    {%- endif -%}
   </body>
 </html>

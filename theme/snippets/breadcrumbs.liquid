@@ -1,49 +1,87 @@
 {%- comment -%}
   Breadcrumbs — auto-detects page type and renders navigation trail.
+  All settings read from global theme settings (settings_schema.json).
 
   Usage: {% render 'breadcrumbs' %}
   Optional: {% render 'breadcrumbs', current_text: 'Custom text' %}
 {%- endcomment -%}
 
-<nav class="breadcrumbs" aria-label="Breadcrumb">
-  <a href="/">{{ 'general.breadcrumbs.home' | t | default: 'Home' }}</a>
+{%- liquid
+  assign sep = settings.breadcrumb_separator | default: '>'
+  assign d_align = settings.breadcrumb_desktop_align | default: 'left'
+  assign m_align = settings.breadcrumb_mobile_align | default: 'center'
+  assign borders = settings.breadcrumb_borders
+  assign microdata = settings.breadcrumb_microdata
+  assign pos = 1
+-%}
+
+<nav class="breadcrumbs{% if borders %} breadcrumbs--bordered{% endif %}"
+     aria-label="Breadcrumb"
+     style="justify-content:{{ d_align }};--bc-mobile-align:{{ m_align }};{% if settings.breadcrumb_bg_light != blank %}--bc-bg-light:{{ settings.breadcrumb_bg_light }};{% endif %}{% if settings.breadcrumb_text_light != blank %}--bc-text-light:{{ settings.breadcrumb_text_light }};{% endif %}{% if settings.breadcrumb_link_light != blank %}--bc-link-light:{{ settings.breadcrumb_link_light }};{% endif %}{% if settings.breadcrumb_bg_dark != blank %}--bc-bg-dark:{{ settings.breadcrumb_bg_dark }};{% endif %}{% if settings.breadcrumb_text_dark != blank %}--bc-text-dark:{{ settings.breadcrumb_text_dark }};{% endif %}{% if settings.breadcrumb_link_dark != blank %}--bc-link-dark:{{ settings.breadcrumb_link_dark }};{% endif %}"
+     {% if microdata %}itemscope itemtype="https://schema.org/BreadcrumbList"{% endif %}>
+
+  <a href="/"{% if microdata %} itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem"{% endif %}>
+    {%- if microdata -%}<meta itemprop="position" content="{{ pos }}">{%- assign pos = pos | plus: 1 -%}<span itemprop="name">{%- endif -%}
+    {{ 'general.breadcrumbs.home' | t | default: 'Home' }}
+    {%- if microdata -%}</span><meta itemprop="item" content="{{ shop.url }}/">{%- endif -%}
+  </a>
 
   {%- if template.name == 'product' -%}
-    <span class="breadcrumbs__sep">/</span>
+    <span class="breadcrumbs__sep">{{ sep }}</span>
     {% if collection %}
-      <a href="{{ collection.url }}">{{ collection.title }}</a>
-      <span class="breadcrumbs__sep">/</span>
+      <a href="{{ collection.url }}"{% if microdata %} itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem"{% endif %}>
+        {%- if microdata -%}<meta itemprop="position" content="{{ pos }}">{%- assign pos = pos | plus: 1 -%}<span itemprop="name">{%- endif -%}
+        {{ collection.title }}
+        {%- if microdata -%}</span><meta itemprop="item" content="{{ shop.url }}{{ collection.url }}">{%- endif -%}
+      </a>
+      <span class="breadcrumbs__sep">{{ sep }}</span>
     {% endif %}
-    <span class="breadcrumbs__current">{{ current_text | default: product.title }}</span>
+    <span class="breadcrumbs__current"{% if microdata %} itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem"{% endif %}>
+      {%- if microdata -%}<meta itemprop="position" content="{{ pos }}"><span itemprop="name">{%- endif -%}
+      {{ current_text | default: product.title }}
+      {%- if microdata -%}</span>{%- endif -%}
+    </span>
 
   {%- elsif template.name == 'collection' -%}
-    <span class="breadcrumbs__sep">/</span>
-    <span class="breadcrumbs__current">{{ current_text | default: collection.title }}</span>
+    <span class="breadcrumbs__sep">{{ sep }}</span>
+    <span class="breadcrumbs__current"{% if microdata %} itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem"{% endif %}>
+      {%- if microdata -%}<meta itemprop="position" content="{{ pos }}"><span itemprop="name">{%- endif -%}
+      {{ current_text | default: collection.title }}
+      {%- if microdata -%}</span>{%- endif -%}
+    </span>
 
   {%- elsif template.name == 'article' -%}
-    <span class="breadcrumbs__sep">/</span>
-    <a href="{{ blog.url }}">{{ blog.title }}</a>
-    <span class="breadcrumbs__sep">/</span>
-    <span class="breadcrumbs__current">{{ current_text | default: article.title }}</span>
+    <span class="breadcrumbs__sep">{{ sep }}</span>
+    <a href="{{ blog.url }}"{% if microdata %} itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem"{% endif %}>
+      {%- if microdata -%}<meta itemprop="position" content="{{ pos }}">{%- assign pos = pos | plus: 1 -%}<span itemprop="name">{%- endif -%}
+      {{ blog.title }}
+      {%- if microdata -%}</span><meta itemprop="item" content="{{ shop.url }}{{ blog.url }}">{%- endif -%}
+    </a>
+    <span class="breadcrumbs__sep">{{ sep }}</span>
+    <span class="breadcrumbs__current"{% if microdata %} itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem"{% endif %}>
+      {%- if microdata -%}<meta itemprop="position" content="{{ pos }}"><span itemprop="name">{%- endif -%}
+      {{ current_text | default: article.title }}
+      {%- if microdata -%}</span>{%- endif -%}
+    </span>
 
   {%- elsif template.name == 'blog' -%}
-    <span class="breadcrumbs__sep">/</span>
+    <span class="breadcrumbs__sep">{{ sep }}</span>
     <span class="breadcrumbs__current">{{ current_text | default: blog.title }}</span>
 
   {%- elsif template.name == 'search' -%}
-    <span class="breadcrumbs__sep">/</span>
-    <span class="breadcrumbs__current">{{ current_text | default: 'Search' | t: key: 'content.search' }}</span>
+    <span class="breadcrumbs__sep">{{ sep }}</span>
+    <span class="breadcrumbs__current">{{ current_text | default: 'Search' }}</span>
 
   {%- elsif template.name == 'page' -%}
-    <span class="breadcrumbs__sep">/</span>
+    <span class="breadcrumbs__sep">{{ sep }}</span>
     <span class="breadcrumbs__current">{{ current_text | default: page.title }}</span>
 
   {%- elsif template.name == 'list-collections' -%}
-    <span class="breadcrumbs__sep">/</span>
+    <span class="breadcrumbs__sep">{{ sep }}</span>
     <span class="breadcrumbs__current">{{ 'content.search_results_resource_collections' | t | default: 'Collections' }}</span>
 
   {%- elsif current_text != blank -%}
-    <span class="breadcrumbs__sep">/</span>
+    <span class="breadcrumbs__sep">{{ sep }}</span>
     <span class="breadcrumbs__current">{{ current_text }}</span>
   {%- endif -%}
 </nav>
