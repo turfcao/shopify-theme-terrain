@@ -1,0 +1,41 @@
+{%- comment -%}
+  Single collection card for collection-list-cards section.
+  @param collection      — collection object
+  @param custom_image    — optional image override
+  @param custom_title    — optional title override
+  @param img_shape       — 'square' | 'rounded' | 'circle'
+  @param img_ratio       — '4_3' | '1_1' | '3_4'
+  @param content_align   — 'left' | 'center'
+  @param show_count      — boolean
+{%- endcomment -%}
+
+<a href="{{ collection.url | default: '#' }}" class="cl__card">
+  <div class="cl__card-media cl__card-media--{{ img_shape }}" style="--cl-ratio:{{ img_ratio | replace: '_', '/' }};">
+    {%- if custom_image != blank -%}
+      {{ custom_image | image_url: width: 600 | image_tag: loading: 'lazy', class: 'cl__card-img', sizes: '(min-width:1024px) 25vw, (min-width:640px) 33vw, 50vw' }}
+    {%- elsif collection.image -%}
+      {{ collection.image | image_url: width: 600 | image_tag: loading: 'lazy', class: 'cl__card-img', sizes: '(min-width:1024px) 25vw, (min-width:640px) 33vw, 50vw' }}
+    {%- elsif collection.products.first.featured_image -%}
+      {{ collection.products.first.featured_image | image_url: width: 600 | image_tag: loading: 'lazy', class: 'cl__card-img', sizes: '(min-width:1024px) 25vw, (min-width:640px) 33vw, 50vw' }}
+    {%- else -%}
+      <div class="cl__card-placeholder">
+        <svg width="40" height="40" fill="none" stroke="currentColor" stroke-width="1" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="2"/></svg>
+      </div>
+    {%- endif -%}
+  </div>
+
+  <div class="cl__card-body" style="text-align:{{ content_align }};">
+    <h3 class="cl__card-title">
+      {%- if custom_title != blank -%}
+        {{ custom_title }}
+      {%- elsif collection != blank -%}
+        {{ collection.title }}
+      {%- else -%}
+        Example collection
+      {%- endif -%}
+    </h3>
+    {%- if show_count and collection != blank -%}
+      <p class="cl__card-count">{{ collection.products_count }} {{ 'sections.collection_list_cards.products_label' | t | default: 'products' }}</p>
+    {%- endif -%}
+  </div>
+</a>

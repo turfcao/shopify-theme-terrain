@@ -1,0 +1,394 @@
+{%- comment -%}
+  Collection List Cards — rich collection showcase.
+  Each block binds to a real Shopify collection. Supports manual
+  blocks or auto-show-all mode. Cards display collection image,
+  title, and product count. Carousel optional.
+{%- endcomment -%}
+
+{%- liquid
+  assign scheme = section.settings.color_scheme | default: '1'
+  assign cols = section.settings.columns | default: '4'
+  assign heading_tag = section.settings.heading_tag | default: 'h2'
+  assign img_shape = section.settings.image_shape | default: 'square'
+  assign img_ratio = section.settings.image_ratio | default: '1_1'
+  assign content_align = section.settings.content_align | default: 'center'
+  assign show_count = section.settings.show_product_count
+  assign show_all = section.settings.show_all_collections
+  assign has_bg = false
+  if section.settings.bg_image != blank
+    assign has_bg = true
+  endif
+-%}
+
+<section class="cl color-scheme-{{ scheme }}{% if has_bg %} cl--has-bg{% endif %}"
+         style="padding-top:{{ section.settings.padding_top }}px;padding-bottom:{{ section.settings.padding_bottom }}px;">
+
+  {%- if has_bg -%}
+    <div class="cl__bg">
+      <picture>
+        {%- if section.settings.bg_image_mobile != blank -%}
+          <source media="(max-width:639px)" srcset="{{ section.settings.bg_image_mobile | image_url: width: 800 }}">
+        {%- endif -%}
+        {{ section.settings.bg_image | image_url: width: 1920 | image_tag: loading: 'lazy', class: 'cl__bg-img' }}
+      </picture>
+      {%- if section.settings.bg_overlay -%}
+        <div class="cl__bg-overlay"></div>
+      {%- endif -%}
+    </div>
+  {%- endif -%}
+
+  <div class="page-width cl__inner">
+
+    {%- comment -%} ===== Header ===== {%- endcomment -%}
+    {%- if section.settings.heading != blank or section.settings.view_all_label != blank -%}
+      <div class="cl__header" style="text-align:{{ section.settings.heading_align | default: 'left' }};">
+        <div class="cl__header-text">
+          {%- if section.settings.heading != blank -%}
+            <{{ heading_tag }} class="cl__heading">{{ section.settings.heading }}</{{ heading_tag }}>
+          {%- endif -%}
+          {%- if section.settings.subheading != blank -%}
+            <p class="cl__subheading">{{ section.settings.subheading }}</p>
+          {%- endif -%}
+        </div>
+        {%- if section.settings.view_all_label != blank and section.settings.view_all_position == 'top' -%}
+          <a href="{{ section.settings.view_all_link | default: '/collections' }}" class="btn {{ section.settings.view_all_style | default: 'btn-outline' }} cl__view-all">
+            {{ section.settings.view_all_label }}
+          </a>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+
+    {%- comment -%} ===== Card grid / carousel ===== {%- endcomment -%}
+    <div class="cl__cards{% if section.settings.desktop_carousel %} cl__cards--carousel{% endif %}"
+         {% if section.settings.desktop_carousel %}data-product-list-carousel{% endif %}>
+
+      <div class="cl__track{% if section.settings.desktop_carousel %} cl__track--scroll{% endif %}"
+           {% if section.settings.desktop_carousel %}data-product-list-track{% endif %}
+           style="--cl-cols:{{ cols }};">
+
+        {%- if show_all -%}
+          {%- comment -%} Auto mode: render all collections {%- endcomment -%}
+          {%- for collection in collections limit: section.settings.collections_limit -%}
+            {%- render 'collection-list-card',
+                collection: collection,
+                img_shape: img_shape,
+                img_ratio: img_ratio,
+                content_align: content_align,
+                show_count: show_count -%}
+          {%- endfor -%}
+        {%- else -%}
+          {%- comment -%} Manual mode: render blocks {%- endcomment -%}
+          {%- for block in section.blocks -%}
+            {%- assign coll = collections[block.settings.collection] -%}
+            <div class="cl__slide" {{ block.shopify_attributes }}>
+              {%- render 'collection-list-card',
+                  collection: coll,
+                  custom_image: block.settings.image,
+                  custom_title: block.settings.custom_title,
+                  img_shape: img_shape,
+                  img_ratio: img_ratio,
+                  content_align: content_align,
+                  show_count: show_count -%}
+            </div>
+          {%- endfor -%}
+
+          {%- if section.blocks.size == 0 -%}
+            {%- for i in (1..4) -%}
+              <div class="cl__slide">
+                <div class="cl__card">
+                  <div class="cl__card-media cl__card-media--{{ img_shape }}" style="--cl-ratio:{{ img_ratio | replace: '_', '/' }};">
+                    <div class="cl__card-placeholder">
+                      <svg width="40" height="40" fill="none" stroke="#d1d5db" stroke-width="1" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="2"/></svg>
+                    </div>
+                  </div>
+                  <div class="cl__card-body" style="text-align:{{ content_align }};">
+                    <div style="height:.75rem;background:rgba(128,128,128,.15);border-radius:.25rem;width:60%;margin:0 auto .375rem;"></div>
+                    <div style="height:.5rem;background:rgba(128,128,128,.1);border-radius:.25rem;width:35%;margin:0 auto;"></div>
+                  </div>
+                </div>
+              </div>
+            {%- endfor -%}
+          {%- endif -%}
+        {%- endif -%}
+      </div>
+
+      {%- if section.settings.show_arrows -%}
+        <button class="cl__arrow cl__arrow--prev" data-pl-prev aria-label="{{ 'accessibility.slideshow_previous' | t }}">
+          {%- render 'icon', name: 'chevron-left', size: 20 -%}
+        </button>
+        <button class="cl__arrow cl__arrow--next" data-pl-next aria-label="{{ 'accessibility.slideshow_next' | t }}">
+          {%- render 'icon', name: 'chevron-right', size: 20 -%}
+        </button>
+      {%- endif -%}
+    </div>
+
+    {%- comment -%} ===== View All (bottom) ===== {%- endcomment -%}
+    {%- if section.settings.view_all_label != blank and section.settings.view_all_position == 'bottom' -%}
+      <div class="cl__cta-bottom">
+        <a href="{{ section.settings.view_all_link | default: '/collections' }}" class="btn {{ section.settings.view_all_style | default: 'btn-outline' }}">
+          {{ section.settings.view_all_label }}
+        </a>
+      </div>
+    {%- endif -%}
+
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.collection_list_cards.name",
+  "tag": "section",
+  "class": "section-collection-list-cards",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:sections.collection_list_cards.settings.heading.label",
+      "default": "Our Collections"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "t:sections.collection_list_cards.settings.subheading.label"
+    },
+    {
+      "type": "select",
+      "id": "heading_tag",
+      "label": "t:sections.collection_list_cards.settings.heading_tag.label",
+      "options": [
+        { "value": "h2", "label": "H2" },
+        { "value": "h3", "label": "H3" },
+        { "value": "p", "label": "Paragraph" }
+      ],
+      "default": "h2"
+    },
+    {
+      "type": "select",
+      "id": "heading_align",
+      "label": "t:sections.collection_list_cards.settings.heading_align.label",
+      "options": [
+        { "value": "left", "label": "t:sections.collection_list_cards.settings.heading_align.options.left" },
+        { "value": "center", "label": "t:sections.collection_list_cards.settings.heading_align.options.center" }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "select",
+      "id": "columns",
+      "label": "t:sections.collection_list_cards.settings.columns.label",
+      "options": [
+        { "value": "3", "label": "3" },
+        { "value": "4", "label": "4" },
+        { "value": "5", "label": "5" },
+        { "value": "6", "label": "6" }
+      ],
+      "default": "4"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.collection_list_cards.headers.collections"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_all_collections",
+      "label": "t:sections.collection_list_cards.settings.show_all_collections.label",
+      "info": "t:sections.collection_list_cards.settings.show_all_collections.info",
+      "default": false
+    },
+    {
+      "type": "range",
+      "id": "collections_limit",
+      "label": "t:sections.collection_list_cards.settings.collections_limit.label",
+      "min": 4,
+      "max": 24,
+      "step": 1,
+      "default": 12
+    },
+    {
+      "type": "checkbox",
+      "id": "show_product_count",
+      "label": "t:sections.collection_list_cards.settings.show_product_count.label",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "t:sections.collection_list_cards.headers.card"
+    },
+    {
+      "type": "select",
+      "id": "image_shape",
+      "label": "t:sections.collection_list_cards.settings.image_shape.label",
+      "options": [
+        { "value": "square", "label": "t:sections.collection_list_cards.settings.image_shape.options.square" },
+        { "value": "rounded", "label": "t:sections.collection_list_cards.settings.image_shape.options.rounded" },
+        { "value": "circle", "label": "t:sections.collection_list_cards.settings.image_shape.options.circle" }
+      ],
+      "default": "square"
+    },
+    {
+      "type": "select",
+      "id": "image_ratio",
+      "label": "t:sections.collection_list_cards.settings.image_ratio.label",
+      "options": [
+        { "value": "4_3", "label": "t:sections.collection_list_cards.settings.image_ratio.options.4_3" },
+        { "value": "1_1", "label": "t:sections.collection_list_cards.settings.image_ratio.options.1_1" },
+        { "value": "3_4", "label": "t:sections.collection_list_cards.settings.image_ratio.options.3_4" }
+      ],
+      "default": "1_1"
+    },
+    {
+      "type": "select",
+      "id": "content_align",
+      "label": "t:sections.collection_list_cards.settings.content_align.label",
+      "options": [
+        { "value": "left", "label": "t:sections.collection_list_cards.settings.content_align.options.left" },
+        { "value": "center", "label": "t:sections.collection_list_cards.settings.content_align.options.center" }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.collection_list_cards.headers.view_all"
+    },
+    {
+      "type": "text",
+      "id": "view_all_label",
+      "label": "t:sections.collection_list_cards.settings.view_all_label.label",
+      "default": "View All"
+    },
+    {
+      "type": "url",
+      "id": "view_all_link",
+      "label": "t:sections.collection_list_cards.settings.view_all_link.label"
+    },
+    {
+      "type": "select",
+      "id": "view_all_position",
+      "label": "t:sections.collection_list_cards.settings.view_all_position.label",
+      "options": [
+        { "value": "top", "label": "t:sections.collection_list_cards.settings.view_all_position.options.top" },
+        { "value": "bottom", "label": "t:sections.collection_list_cards.settings.view_all_position.options.bottom" }
+      ],
+      "default": "top"
+    },
+    {
+      "type": "select",
+      "id": "view_all_style",
+      "label": "t:sections.collection_list_cards.settings.view_all_style.label",
+      "options": [
+        { "value": "btn-primary", "label": "t:sections.collection_list_cards.settings.view_all_style.options.primary" },
+        { "value": "btn-outline", "label": "t:sections.collection_list_cards.settings.view_all_style.options.outline" },
+        { "value": "btn-dark", "label": "t:sections.collection_list_cards.settings.view_all_style.options.dark" }
+      ],
+      "default": "btn-outline"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.collection_list_cards.headers.background"
+    },
+    {
+      "type": "image_picker",
+      "id": "bg_image",
+      "label": "t:sections.collection_list_cards.settings.bg_image.label"
+    },
+    {
+      "type": "image_picker",
+      "id": "bg_image_mobile",
+      "label": "t:sections.collection_list_cards.settings.bg_image_mobile.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "bg_overlay",
+      "label": "t:sections.collection_list_cards.settings.bg_overlay.label",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "t:sections.collection_list_cards.headers.carousel"
+    },
+    {
+      "type": "checkbox",
+      "id": "desktop_carousel",
+      "label": "t:sections.collection_list_cards.settings.desktop_carousel.label",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "show_arrows",
+      "label": "t:sections.collection_list_cards.settings.show_arrows.label",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "t:sections.collection_list_cards.headers.style"
+    },
+    {
+      "type": "select",
+      "id": "color_scheme",
+      "label": "t:sections.collection_list_cards.settings.color_scheme.label",
+      "options": [
+        { "value": "1", "label": "t:sections.collection_list_cards.settings.color_scheme.options.1" },
+        { "value": "2", "label": "t:sections.collection_list_cards.settings.color_scheme.options.2" },
+        { "value": "3", "label": "t:sections.collection_list_cards.settings.color_scheme.options.3" }
+      ],
+      "default": "1"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "t:sections.collection_list_cards.settings.padding_top.label",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 48
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "t:sections.collection_list_cards.settings.padding_bottom.label",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 48
+    }
+  ],
+  "blocks": [
+    {
+      "type": "collection_card",
+      "name": "t:sections.collection_list_cards.blocks.collection_card.name",
+      "settings": [
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "t:sections.collection_list_cards.blocks.collection_card.settings.collection.label"
+        },
+        {
+          "type": "text",
+          "id": "custom_title",
+          "label": "t:sections.collection_list_cards.blocks.collection_card.settings.custom_title.label",
+          "info": "t:sections.collection_list_cards.blocks.collection_card.settings.custom_title.info"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "t:sections.collection_list_cards.blocks.collection_card.settings.image.label",
+          "info": "t:sections.collection_list_cards.blocks.collection_card.settings.image.info"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.collection_list_cards.presets.collection_list_cards.name",
+      "blocks": [
+        { "type": "collection_card" },
+        { "type": "collection_card" },
+        { "type": "collection_card" },
+        { "type": "collection_card" }
+      ]
+    }
+  ]
+}
+{% endschema %}
