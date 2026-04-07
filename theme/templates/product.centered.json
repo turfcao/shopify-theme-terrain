@@ -8,13 +8,52 @@
         "mobile_pagination": "dots"
       },
       "blocks": {
-        "title_1": { "type": "title", "settings": {} },
-        "price_1": { "type": "price", "settings": {} },
-        "desc_1": { "type": "description", "settings": { "truncate_length": 200 } },
-        "variant_1": { "type": "variant_picker", "settings": { "show_quantity": false } }
+        "title_1": {
+          "type": "title",
+          "settings": {}
+        },
+        "price_1": {
+          "type": "price",
+          "settings": {}
+        },
+        "desc_1": {
+          "type": "description",
+          "settings": {
+            "truncate_length": 200
+          }
+        },
+        "variant_1": {
+          "type": "variant_picker",
+          "settings": {
+            "show_quantity": false
+          }
+        },
+        "share_1": {
+          "type": "social_share",
+          "settings": {
+            "heading": "Share:",
+            "platforms": "facebook, x, pinterest, line, whatsapp, telegram, email, copy_link"
+          }
+        },
+        "inventory_1": {
+          "type": "inventory",
+          "settings": {
+            "low_stock_threshold": 10,
+            "show_count": false
+          }
+        }
       },
-      "block_order": ["title_1", "price_1", "desc_1", "variant_1"]
+      "block_order": [
+        "title_1",
+        "price_1",
+        "inventory_1",
+        "desc_1",
+        "variant_1",
+        "share_1"
+      ]
     }
   },
-  "order": ["main"]
+  "order": [
+    "main"
+  ]
 }

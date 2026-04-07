@@ -57,16 +57,32 @@
             "content_source": "custom",
             "content": "<p>All products come with a 2-year manufacturer warranty.</p>"
           }
+        },
+        "share_1": {
+          "type": "social_share",
+          "settings": {
+            "heading": "Share:",
+            "platforms": "facebook, x, pinterest, line, whatsapp, telegram, email, copy_link"
+          }
+        },
+        "inventory_1": {
+          "type": "inventory",
+          "settings": {
+            "low_stock_threshold": 10,
+            "show_count": false
+          }
         }
       },
       "block_order": [
         "title_1",
         "price_1",
+        "inventory_1",
         "desc_1",
         "variant_1",
         "trust_1",
         "tab_1",
-        "tab_2"
+        "tab_2",
+        "share_1"
       ]
     },
     "recommendations": {

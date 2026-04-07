@@ -1,1 +1,84 @@
-{"sections":{"main":{"type":"main-collection-list","settings":{}}},"order":["main"]}
+{
+  "sections": {
+    "main": {
+      "type": "main-collection-list",
+      "settings": {}
+    },
+    "collection_list": {
+      "type": "collection-list",
+      "settings": {
+        "heading": "FEATURED CATEGORIES",
+        "padding_top": 64,
+        "padding_bottom": 64
+      },
+      "blocks": {
+        "cat_1": {
+          "type": "category",
+          "settings": { "title": "Doors", "icon": "door" }
+        },
+        "cat_2": {
+          "type": "category",
+          "settings": { "title": "Roof", "icon": "roof" }
+        },
+        "cat_3": {
+          "type": "category",
+          "settings": { "title": "Seat", "icon": "seat" }
+        },
+        "cat_4": {
+          "type": "category",
+          "settings": { "title": "Bumpers", "icon": "shield" }
+        },
+        "cat_5": {
+          "type": "category",
+          "settings": { "title": "Windshield", "icon": "wind" }
+        },
+        "cat_6": {
+          "type": "category",
+          "settings": { "title": "Mirror", "icon": "circle" }
+        }
+      },
+      "block_order": ["cat_1", "cat_2", "cat_3", "cat_4", "cat_5", "cat_6"]
+    },
+    "collection_group": {
+      "type": "collection-group",
+      "settings": {
+        "heading": "Collections that Might Interest You",
+        "columns": "4",
+        "default_more_label": "More",
+        "color_scheme": "1"
+      },
+      "blocks": {
+        "cg_1": { "type": "collection_card", "settings": {} },
+        "cg_2": { "type": "collection_card", "settings": {} },
+        "cg_3": { "type": "collection_card", "settings": {} },
+        "cg_4": { "type": "collection_card", "settings": {} }
+      },
+      "block_order": ["cg_1", "cg_2", "cg_3", "cg_4"]
+    },
+    "collection_list_cards": {
+      "type": "collection-list-cards",
+      "settings": {
+        "heading": "Our Collections",
+        "columns": "4",
+        "show_product_count": true,
+        "image_shape": "square",
+        "image_ratio": "1_1",
+        "content_align": "center",
+        "color_scheme": "1"
+      },
+      "blocks": {
+        "clc_1": { "type": "collection_card", "settings": {} },
+        "clc_2": { "type": "collection_card", "settings": {} },
+        "clc_3": { "type": "collection_card", "settings": {} },
+        "clc_4": { "type": "collection_card", "settings": {} }
+      },
+      "block_order": ["clc_1", "clc_2", "clc_3", "clc_4"]
+    }
+  },
+  "order": [
+    "main",
+    "collection_list",
+    "collection_group",
+    "collection_list_cards"
+  ]
+}

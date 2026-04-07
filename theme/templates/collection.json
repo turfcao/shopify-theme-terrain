@@ -29,7 +29,129 @@
     "main": {
       "type": "main-collection",
       "settings": {}
+    },
+    "featured_collection": {
+      "type": "featured-collection",
+      "settings": {
+        "heading": "Featured Collection",
+        "products_to_show": 8,
+        "columns": "4",
+        "desktop_carousel": true,
+        "show_arrows": true,
+        "card_background": true,
+        "color_scheme": "1"
+      }
+    },
+    "product_list": {
+      "type": "product-list",
+      "settings": {
+        "heading": "Best Sellers",
+        "products_to_show": 8,
+        "columns": "4",
+        "layout": "grid",
+        "color_scheme": "1"
+      }
+    },
+    "featured_product_group": {
+      "type": "featured-product-group",
+      "settings": {
+        "heading": "Featured Products",
+        "columns": "3",
+        "color_scheme": "1"
+      },
+      "blocks": {
+        "card_1": {
+          "type": "product_card",
+          "settings": { "title": "Product One", "price": "$99.00" }
+        },
+        "card_2": {
+          "type": "product_card",
+          "settings": { "title": "Product Two", "price": "$149.00" }
+        },
+        "card_3": {
+          "type": "product_card",
+          "settings": { "title": "Product Three", "price": "$199.00" }
+        }
+      },
+      "block_order": ["card_1", "card_2", "card_3"]
+    },
+    "deals_related": {
+      "type": "deals-related",
+      "settings": {
+        "heading": "Deals on Related Products",
+        "products_to_show": 6,
+        "source": "collection",
+        "color_scheme": "1"
+      }
+    },
+    "compare_products": {
+      "type": "compare-products",
+      "settings": {
+        "heading": "Compare with Similar Items",
+        "products_to_show": 4,
+        "source": "collection",
+        "color_scheme": "1"
+      }
+    },
+    "product_bundle": {
+      "type": "product-bundle",
+      "settings": {
+        "heading": "Build Your Bundle",
+        "subheading": "Mix & match products across categories and save",
+        "columns": "4",
+        "min_items": 4,
+        "discount_percent": 0,
+        "color_scheme": "1"
+      },
+      "blocks": {
+        "group_1": {
+          "type": "bundle_group",
+          "settings": { "title": "Select Tires" }
+        },
+        "group_2": {
+          "type": "bundle_group",
+          "settings": { "title": "Select Wheels" }
+        },
+        "group_3": {
+          "type": "bundle_group",
+          "settings": { "title": "Select Lighting" }
+        },
+        "group_4": {
+          "type": "bundle_group",
+          "settings": { "title": "Select Tools" }
+        }
+      },
+      "block_order": ["group_1", "group_2", "group_3", "group_4"]
+    },
+    "recently_viewed": {
+      "type": "recently-viewed",
+      "settings": {
+        "heading": "Recently Viewed",
+        "products_to_show": 6,
+        "columns": "4",
+        "color_scheme": "1"
+      }
+    },
+    "product_recommendations": {
+      "type": "product-recommendations",
+      "settings": {
+        "heading": "You May Also Like",
+        "products_to_show": 6,
+        "columns": "4",
+        "color_scheme": "1"
+      }
     }
   },
-  "order": ["overlay", "main"]
+  "order": [
+    "overlay",
+    "main",
+    "featured_collection",
+    "product_list",
+    "featured_product_group",
+    "deals_related",
+    "compare_products",
+    "product_bundle",
+    "recently_viewed",
+    "product_recommendations"
+  ]
 }
