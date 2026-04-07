@@ -1,0 +1,217 @@
+{%- comment -%}
+  Deals on Related Products — cross-sell / promotion module.
+  Data sources: manual product_list, collection, or product recommendations.
+{%- endcomment -%}
+
+{%- liquid
+  assign scheme = section.settings.color_scheme | default: '1'
+  assign source = section.settings.source
+  assign limit = section.settings.products_to_show
+-%}
+
+<section class="deals color-scheme-{{ scheme }}"
+         style="padding-top:{{ section.settings.padding_top }}px;padding-bottom:{{ section.settings.padding_bottom }}px;">
+  <div class="page-width">
+
+    {%- if section.settings.heading != blank or section.settings.subheading != blank -%}
+      <div class="deals__header">
+        {%- if section.settings.heading != blank -%}
+          <h2 class="deals__heading">
+            {%- if section.settings.show_deals_icon -%}
+              <svg class="deals__heading-icon" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M20.59 13.41l-7.17 7.17a2 2 0 01-2.83 0L2 12V2h10l8.59 8.59a2 2 0 010 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+            {%- endif -%}
+            {{ section.settings.heading }}
+          </h2>
+        {%- endif -%}
+        {%- if section.settings.subheading != blank -%}
+          <p class="deals__subheading">{{ section.settings.subheading }}</p>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+
+    <div class="deals__track" data-product-list-carousel>
+      <div class="deals__scroll" data-product-list-track>
+
+        {%- comment -%} Source: manual product list {%- endcomment -%}
+        {%- if source == 'product_list' and section.settings.product_list != blank -%}
+          {%- for product in section.settings.product_list -%}
+            <div class="deals__slide">
+              {%- render 'deal-card', product: product, show_savings: section.settings.show_savings -%}
+            </div>
+          {%- endfor -%}
+
+        {%- comment -%} Source: collection {%- endcomment -%}
+        {%- elsif source == 'collection' -%}
+          {%- assign deal_collection = collections[section.settings.collection] -%}
+          {%- for product in deal_collection.products limit: limit -%}
+            <div class="deals__slide">
+              {%- render 'deal-card', product: product, show_savings: section.settings.show_savings -%}
+            </div>
+          {%- endfor -%}
+
+        {%- comment -%} Source: auto-recommendations (on product pages) {%- endcomment -%}
+        {%- elsif source == 'recommendations' and recommendations.performed -%}
+          {%- for product in recommendations.products limit: limit -%}
+            <div class="deals__slide">
+              {%- render 'deal-card', product: product, show_savings: section.settings.show_savings -%}
+            </div>
+          {%- endfor -%}
+
+        {%- comment -%} Placeholders when no data {%- endcomment -%}
+        {%- else -%}
+          {%- for i in (1..4) -%}
+            <div class="deals__slide">
+              <div class="deal-card">
+                <div class="deal-card__media"><svg width="40" height="40" fill="none" stroke="#d1d5db" stroke-width="1" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="2"/></svg></div>
+                <div class="deal-card__info">
+                  <div style="height:.625rem;background:rgba(128,128,128,.12);border-radius:.25rem;width:40%;margin-bottom:.5rem;"></div>
+                  <div style="height:.75rem;background:rgba(128,128,128,.15);border-radius:.25rem;width:80%;margin-bottom:.5rem;"></div>
+                  <div style="height:.875rem;background:rgba(128,128,128,.15);border-radius:.25rem;width:35%;"></div>
+                </div>
+              </div>
+            </div>
+          {%- endfor -%}
+        {%- endif -%}
+
+      </div>
+
+      {%- comment -%} Navigation arrows {%- endcomment -%}
+      <button class="deals__arrow deals__arrow--prev" data-pl-prev aria-label="{{ 'accessibility.slideshow_previous' | t }}">
+        {%- render 'icon', name: 'chevron-left', size: 20 -%}
+      </button>
+      <button class="deals__arrow deals__arrow--next" data-pl-next aria-label="{{ 'accessibility.slideshow_next' | t }}">
+        {%- render 'icon', name: 'chevron-right', size: 20 -%}
+      </button>
+    </div>
+
+    {%- if section.settings.button_label != blank -%}
+      <div class="deals__cta">
+        <a href="{{ section.settings.button_link | default: '#' }}" class="btn btn-outline">{{ section.settings.button_label }}</a>
+      </div>
+    {%- endif -%}
+
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.deals_related.name",
+  "tag": "section",
+  "class": "section-deals-related",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:sections.deals_related.settings.heading.label",
+      "default": "Deals on Related Products"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "t:sections.deals_related.settings.subheading.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_deals_icon",
+      "label": "t:sections.deals_related.settings.show_deals_icon.label",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "t:sections.deals_related.headers.source"
+    },
+    {
+      "type": "select",
+      "id": "source",
+      "label": "t:sections.deals_related.settings.source.label",
+      "options": [
+        { "value": "product_list", "label": "t:sections.deals_related.settings.source.options.product_list" },
+        { "value": "collection", "label": "t:sections.deals_related.settings.source.options.collection" },
+        { "value": "recommendations", "label": "t:sections.deals_related.settings.source.options.recommendations" }
+      ],
+      "default": "collection",
+      "info": "t:sections.deals_related.settings.source.info"
+    },
+    {
+      "type": "product_list",
+      "id": "product_list",
+      "label": "t:sections.deals_related.settings.product_list.label",
+      "limit": 12
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "t:sections.deals_related.settings.collection.label"
+    },
+    {
+      "type": "range",
+      "id": "products_to_show",
+      "label": "t:sections.deals_related.settings.products_to_show.label",
+      "min": 2,
+      "max": 12,
+      "step": 1,
+      "default": 6
+    },
+    {
+      "type": "checkbox",
+      "id": "show_savings",
+      "label": "t:sections.deals_related.settings.show_savings.label",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "t:sections.deals_related.headers.cta"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "t:sections.deals_related.settings.button_label.label"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "t:sections.deals_related.settings.button_link.label"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.deals_related.headers.style"
+    },
+    {
+      "type": "select",
+      "id": "color_scheme",
+      "label": "t:sections.deals_related.settings.color_scheme.label",
+      "options": [
+        { "value": "1", "label": "t:sections.deals_related.settings.color_scheme.options.1" },
+        { "value": "2", "label": "t:sections.deals_related.settings.color_scheme.options.2" },
+        { "value": "3", "label": "t:sections.deals_related.settings.color_scheme.options.3" }
+      ],
+      "default": "1"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "t:sections.deals_related.settings.padding_top.label",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 48
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "t:sections.deals_related.settings.padding_bottom.label",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 48
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.deals_related.presets.deals_related.name"
+    }
+  ]
+}
+{% endschema %}

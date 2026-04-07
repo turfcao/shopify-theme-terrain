@@ -261,7 +261,8 @@
       "default_title": "Default Title",
       "quick_add": "Quick add",
       "view_full_details": "View full details",
-      "variant": "Variant"
+      "variant": "Variant",
+      "save": "Save"
     }
   }
 }

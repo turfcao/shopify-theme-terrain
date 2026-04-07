@@ -988,6 +988,38 @@
       },
       "presets": { "collection_overlay": { "name": "コレクションオーバーレイ" } }
     },
+    "deals_related": {
+      "name": "関連商品のお得情報",
+      "settings": {
+        "heading": { "label": "見出し" },
+        "subheading": { "label": "サブ見出し" },
+        "show_deals_icon": { "label": "セールアイコンを表示" },
+        "source": {
+          "label": "商品ソース",
+          "info": "「自動おすすめ」は商品ページでのみ動作します",
+          "options": {
+            "product_list": "手動選択",
+            "collection": "コレクション",
+            "recommendations": "自動おすすめ"
+          }
+        },
+        "product_list": { "label": "商品" },
+        "collection": { "label": "コレクション" },
+        "products_to_show": { "label": "表示する商品数" },
+        "show_savings": { "label": "節約額を表示" },
+        "button_label": { "label": "ボタンラベル" },
+        "button_link": { "label": "ボタンリンク" },
+        "color_scheme": { "label": "カラースキーム", "options": { "1": "スキーム1", "2": "スキーム2", "3": "スキーム3" } },
+        "padding_top": { "label": "上余白" },
+        "padding_bottom": { "label": "下余白" }
+      },
+      "headers": {
+        "source": "データソース",
+        "cta": "アクション",
+        "style": "スタイル"
+      },
+      "presets": { "deals_related": { "name": "関連商品のお得情報" } }
+    },
     "collection_list": {
       "name": "注目カテゴリー",
       "settings": {

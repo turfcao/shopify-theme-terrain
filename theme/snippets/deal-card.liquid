@@ -1,0 +1,41 @@
+{%- comment -%}
+  Deal-focused product card for cross-sell sections.
+  Emphasizes savings, compare-at price, and deal badges.
+  @param product      — product object
+  @param show_savings — show "Save $X" label (boolean)
+{%- endcomment -%}
+
+<div class="deal-card">
+  <a href="{{ product.url }}" class="deal-card__media">
+    {%- if product.compare_at_price > product.price -%}
+      {%- assign disc = product.compare_at_price | minus: product.price | times: 100.0 | divided_by: product.compare_at_price | round -%}
+      <span class="deal-card__badge">-{{ disc }}%</span>
+    {%- endif -%}
+
+    {%- if product.featured_image -%}
+      {{ product.featured_image | image_url: width: 400 | image_tag: loading: 'lazy', class: 'deal-card__img', sizes: '(min-width: 1024px) 20vw, 40vw' }}
+    {%- else -%}
+      <svg class="deal-card__placeholder" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="2"/><circle cx="8" cy="8" r="2"/><path d="M21 15l-5-5L5 21"/></svg>
+    {%- endif -%}
+  </a>
+
+  <div class="deal-card__info">
+    {%- if product.vendor != blank -%}
+      <p class="deal-card__vendor">{{ product.vendor }}</p>
+    {%- endif -%}
+
+    <a href="{{ product.url }}" class="deal-card__title">{{ product.title }}</a>
+
+    <div class="deal-card__pricing">
+      <span class="deal-card__price">{{ product.price | money }}</span>
+      {%- if product.compare_at_price > product.price -%}
+        <s class="deal-card__compare">{{ product.compare_at_price | money }}</s>
+      {%- endif -%}
+    </div>
+
+    {%- if show_savings and product.compare_at_price > product.price -%}
+      {%- assign savings = product.compare_at_price | minus: product.price -%}
+      <p class="deal-card__savings">{{ 'products.product.save' | t }} {{ savings | money }}</p>
+    {%- endif -%}
+  </div>
+</div>
