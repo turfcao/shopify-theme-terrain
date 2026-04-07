@@ -1051,6 +1051,45 @@
       },
       "presets": { "compare_products": { "name": "類似商品と比較" } }
     },
+    "featured_collection": {
+      "name": "精選商品系列",
+      "settings": {
+        "collection": { "label": "コレクション" },
+        "products_to_show": { "label": "表示する商品数" },
+        "columns": { "label": "列数" },
+        "heading": { "label": "見出し" },
+        "heading_tag": { "label": "見出しレベル" },
+        "desktop_align": { "label": "デスクトップ配置", "options": { "left": "左", "center": "中央" } },
+        "mobile_align": { "label": "モバイル配置", "options": { "left": "左", "center": "中央" } },
+        "heading_emphasis": { "label": "強調効果", "options": { "none": "なし", "italic": "イタリック", "underline": "下線" } },
+        "heading_transform": { "label": "テキスト変換", "options": { "none": "なし", "uppercase": "大文字" } },
+        "show_collection_image": { "label": "コレクション画像を表示" },
+        "view_all_label": { "label": "「すべて見る」ボタンラベル" },
+        "view_all_position": { "label": "ボタン位置", "options": { "top": "上部（見出しの横）", "bottom": "下部" } },
+        "view_all_style": { "label": "ボタンスタイル", "options": { "primary": "プライマリ", "outline": "アウトライン", "dark": "ダーク" } },
+        "bg_image": { "label": "背景画像" },
+        "bg_image_mobile": { "label": "モバイル背景画像" },
+        "bg_overlay": { "label": "背景オーバーレイを有効にする" },
+        "desktop_carousel": { "label": "デスクトップでカルーセルを有効にする" },
+        "mobile_swipe": { "label": "モバイルでスワイプを有効にする" },
+        "autoplay": { "label": "自動再生間隔", "info": "0で無効" },
+        "show_arrows": { "label": "ナビゲーション矢印を表示" },
+        "card_background": { "label": "カード背景を表示" },
+        "show_countdown": { "label": "カウントダウンタイマーを表示", "info": "custom.countdown_date メタフィールドを読み取ります" },
+        "color_scheme": { "label": "カラースキーム", "options": { "1": "スキーム1", "2": "スキーム2", "3": "スキーム3" } },
+        "padding_top": { "label": "上余白" },
+        "padding_bottom": { "label": "下余白" }
+      },
+      "headers": {
+        "heading": "見出し",
+        "view_all": "すべて見るボタン",
+        "background": "背景画像",
+        "carousel": "カルーセル",
+        "card": "カード",
+        "style": "スタイル"
+      },
+      "presets": { "featured_collection": { "name": "精選商品系列" } }
+    },
     "collection_list": {
       "name": "注目カテゴリー",
       "settings": {

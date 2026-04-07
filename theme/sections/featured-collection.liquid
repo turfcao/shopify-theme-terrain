@@ -1,0 +1,395 @@
+{%- comment -%}
+  Featured Collection — collection-based product showcase with
+  rich header, background image, carousel/autoplay, View All CTA.
+{%- endcomment -%}
+
+{%- liquid
+  assign fc = collections[section.settings.collection]
+  assign scheme = section.settings.color_scheme | default: '1'
+  assign cols = section.settings.columns | default: '4'
+  assign limit = section.settings.products_to_show
+  assign heading_tag = section.settings.heading_tag | default: 'h2'
+  assign desktop_align = section.settings.desktop_align | default: 'center'
+  assign mobile_align = section.settings.mobile_align | default: 'center'
+  assign emphasis = section.settings.heading_emphasis
+  assign text_transform = section.settings.heading_transform | default: 'uppercase'
+  assign btn_pos = section.settings.view_all_position | default: 'top'
+  assign btn_style = section.settings.view_all_style | default: 'btn-outline'
+  assign has_bg = false
+  if section.settings.bg_image != blank
+    assign has_bg = true
+  endif
+-%}
+
+<section class="fc color-scheme-{{ scheme }}{% if has_bg %} fc--has-bg{% endif %}"
+         style="padding-top:{{ section.settings.padding_top }}px;padding-bottom:{{ section.settings.padding_bottom }}px;">
+
+  {%- if has_bg -%}
+    <div class="fc__bg">
+      <picture>
+        {%- if section.settings.bg_image_mobile != blank -%}
+          <source media="(max-width:639px)" srcset="{{ section.settings.bg_image_mobile | image_url: width: 800 }}">
+        {%- endif -%}
+        {{ section.settings.bg_image | image_url: width: 1920 | image_tag: loading: 'lazy', class: 'fc__bg-img' }}
+      </picture>
+      {%- if section.settings.bg_overlay -%}
+        <div class="fc__bg-overlay"></div>
+      {%- endif -%}
+    </div>
+  {%- endif -%}
+
+  <div class="page-width fc__inner">
+
+    {%- comment -%} ===== Header row: heading + View All (top) ===== {%- endcomment -%}
+    <div class="fc__header" style="text-align:{{ desktop_align }};--fc-mobile-align:{{ mobile_align }};">
+      <div class="fc__header-text">
+        {%- if section.settings.heading != blank -%}
+          <{{ heading_tag }} class="fc__heading" style="text-transform:{{ text_transform }};{% if emphasis == 'italic' %}font-style:italic;{% elsif emphasis == 'underline' %}text-decoration:underline;text-underline-offset:.25em;{% endif %}">
+            {{ section.settings.heading }}
+          </{{ heading_tag }}>
+        {%- endif -%}
+
+        {%- if section.settings.show_collection_image and fc.image != blank -%}
+          <div class="fc__collection-image">
+            {{ fc.image | image_url: width: 120 | image_tag: loading: 'lazy' }}
+          </div>
+        {%- endif -%}
+      </div>
+
+      {%- if section.settings.view_all_label != blank and btn_pos == 'top' -%}
+        <a href="{{ fc.url | default: '/collections/all' }}" class="btn {{ btn_style }} fc__view-all">
+          {{ section.settings.view_all_label }}
+        </a>
+      {%- endif -%}
+    </div>
+
+    {%- comment -%} ===== Product carousel / grid ===== {%- endcomment -%}
+    <div class="fc__products{% if section.settings.desktop_carousel %} fc__products--carousel{% endif %}"
+         {% if section.settings.desktop_carousel %}data-product-list-carousel{% endif %}
+         {% if section.settings.autoplay > 0 %}data-autoplay="{{ section.settings.autoplay }}"{% endif %}>
+
+      <div class="fc__track{% if section.settings.desktop_carousel %} fc__track--scroll{% endif %}"
+           {% if section.settings.desktop_carousel %}data-product-list-track{% endif %}
+           style="--fc-cols:{{ cols }};">
+
+        {%- for product in fc.products limit: limit -%}
+          <div class="fc__slide">
+            <div class="fc__card{% if section.settings.card_background %} fc__card--bg{% endif %}">
+              <a href="{{ product.url }}" class="fc__card-media">
+                {%- if product.featured_image -%}
+                  {{ product.featured_image | image_url: width: 480 | image_tag: loading: 'lazy', class: 'fc__card-img', sizes: '(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 80vw' }}
+                {%- else -%}
+                  <div class="fc__card-placeholder">
+                    <svg width="40" height="40" fill="none" stroke="currentColor" stroke-width="1" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="2"/></svg>
+                  </div>
+                {%- endif -%}
+
+                {%- if product.compare_at_price > product.price -%}
+                  {%- assign disc = product.compare_at_price | minus: product.price | times: 100.0 | divided_by: product.compare_at_price | round -%}
+                  <span class="fc__card-badge">-{{ disc }}%</span>
+                {%- endif -%}
+              </a>
+
+              <div class="fc__card-info">
+                {%- if product.vendor != blank -%}
+                  <p class="fc__card-vendor">{{ product.vendor }}</p>
+                {%- endif -%}
+                <a href="{{ product.url }}" class="fc__card-title">{{ product.title }}</a>
+                <p class="fc__card-price">
+                  {{ product.price | money }}
+                  {%- if product.compare_at_price > product.price -%}
+                    <s class="fc__card-compare">{{ product.compare_at_price | money }}</s>
+                  {%- endif -%}
+                </p>
+
+                {%- if section.settings.show_countdown and product.metafields.custom.countdown_date.value -%}
+                  <div class="fc__card-countdown" data-countdown="{{ product.metafields.custom.countdown_date.value }}">
+                    <span data-days>00</span>d
+                    <span data-hours>00</span>h
+                    <span data-minutes>00</span>m
+                  </div>
+                {%- endif -%}
+              </div>
+            </div>
+          </div>
+        {%- else -%}
+          {%- for i in (1..4) -%}
+            <div class="fc__slide">
+              <div class="fc__card fc__card--bg">
+                <div class="fc__card-media"><div class="fc__card-placeholder"><svg width="40" height="40" fill="none" stroke="#d1d5db" stroke-width="1" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="2"/></svg></div></div>
+                <div class="fc__card-info">
+                  <div style="height:.5rem;background:rgba(128,128,128,.1);border-radius:.25rem;width:40%;margin-bottom:.5rem;"></div>
+                  <div style="height:.75rem;background:rgba(128,128,128,.15);border-radius:.25rem;width:75%;margin-bottom:.375rem;"></div>
+                  <div style="height:.75rem;background:rgba(128,128,128,.15);border-radius:.25rem;width:30%;"></div>
+                </div>
+              </div>
+            </div>
+          {%- endfor -%}
+        {%- endfor -%}
+      </div>
+
+      {%- if section.settings.show_arrows -%}
+        <button class="fc__arrow fc__arrow--prev" data-pl-prev aria-label="{{ 'accessibility.slideshow_previous' | t }}">
+          {%- render 'icon', name: 'chevron-left', size: 20 -%}
+        </button>
+        <button class="fc__arrow fc__arrow--next" data-pl-next aria-label="{{ 'accessibility.slideshow_next' | t }}">
+          {%- render 'icon', name: 'chevron-right', size: 20 -%}
+        </button>
+      {%- endif -%}
+    </div>
+
+    {%- comment -%} ===== View All (bottom position) ===== {%- endcomment -%}
+    {%- if section.settings.view_all_label != blank and btn_pos == 'bottom' -%}
+      <div class="fc__cta-bottom">
+        <a href="{{ fc.url | default: '/collections/all' }}" class="btn {{ btn_style }}">
+          {{ section.settings.view_all_label }}
+        </a>
+      </div>
+    {%- endif -%}
+
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.featured_collection.name",
+  "tag": "section",
+  "class": "section-featured-collection",
+  "settings": [
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "t:sections.featured_collection.settings.collection.label"
+    },
+    {
+      "type": "range",
+      "id": "products_to_show",
+      "label": "t:sections.featured_collection.settings.products_to_show.label",
+      "min": 2,
+      "max": 12,
+      "step": 1,
+      "default": 6
+    },
+    {
+      "type": "select",
+      "id": "columns",
+      "label": "t:sections.featured_collection.settings.columns.label",
+      "options": [
+        { "value": "3", "label": "3" },
+        { "value": "4", "label": "4" },
+        { "value": "5", "label": "5" }
+      ],
+      "default": "4"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.featured_collection.headers.heading"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:sections.featured_collection.settings.heading.label",
+      "default": "Explore related items"
+    },
+    {
+      "type": "select",
+      "id": "heading_tag",
+      "label": "t:sections.featured_collection.settings.heading_tag.label",
+      "options": [
+        { "value": "h2", "label": "H2" },
+        { "value": "h3", "label": "H3" },
+        { "value": "p", "label": "Paragraph" }
+      ],
+      "default": "h2"
+    },
+    {
+      "type": "select",
+      "id": "desktop_align",
+      "label": "t:sections.featured_collection.settings.desktop_align.label",
+      "options": [
+        { "value": "left", "label": "t:sections.featured_collection.settings.desktop_align.options.left" },
+        { "value": "center", "label": "t:sections.featured_collection.settings.desktop_align.options.center" }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "select",
+      "id": "mobile_align",
+      "label": "t:sections.featured_collection.settings.mobile_align.label",
+      "options": [
+        { "value": "left", "label": "t:sections.featured_collection.settings.mobile_align.options.left" },
+        { "value": "center", "label": "t:sections.featured_collection.settings.mobile_align.options.center" }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "select",
+      "id": "heading_emphasis",
+      "label": "t:sections.featured_collection.settings.heading_emphasis.label",
+      "options": [
+        { "value": "none", "label": "t:sections.featured_collection.settings.heading_emphasis.options.none" },
+        { "value": "italic", "label": "t:sections.featured_collection.settings.heading_emphasis.options.italic" },
+        { "value": "underline", "label": "t:sections.featured_collection.settings.heading_emphasis.options.underline" }
+      ],
+      "default": "none"
+    },
+    {
+      "type": "select",
+      "id": "heading_transform",
+      "label": "t:sections.featured_collection.settings.heading_transform.label",
+      "options": [
+        { "value": "none", "label": "t:sections.featured_collection.settings.heading_transform.options.none" },
+        { "value": "uppercase", "label": "t:sections.featured_collection.settings.heading_transform.options.uppercase" }
+      ],
+      "default": "uppercase"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_collection_image",
+      "label": "t:sections.featured_collection.settings.show_collection_image.label",
+      "default": false
+    },
+    {
+      "type": "header",
+      "content": "t:sections.featured_collection.headers.view_all"
+    },
+    {
+      "type": "text",
+      "id": "view_all_label",
+      "label": "t:sections.featured_collection.settings.view_all_label.label",
+      "default": "View All"
+    },
+    {
+      "type": "select",
+      "id": "view_all_position",
+      "label": "t:sections.featured_collection.settings.view_all_position.label",
+      "options": [
+        { "value": "top", "label": "t:sections.featured_collection.settings.view_all_position.options.top" },
+        { "value": "bottom", "label": "t:sections.featured_collection.settings.view_all_position.options.bottom" }
+      ],
+      "default": "top"
+    },
+    {
+      "type": "select",
+      "id": "view_all_style",
+      "label": "t:sections.featured_collection.settings.view_all_style.label",
+      "options": [
+        { "value": "btn-primary", "label": "t:sections.featured_collection.settings.view_all_style.options.primary" },
+        { "value": "btn-outline", "label": "t:sections.featured_collection.settings.view_all_style.options.outline" },
+        { "value": "btn-dark", "label": "t:sections.featured_collection.settings.view_all_style.options.dark" }
+      ],
+      "default": "btn-outline"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.featured_collection.headers.background"
+    },
+    {
+      "type": "image_picker",
+      "id": "bg_image",
+      "label": "t:sections.featured_collection.settings.bg_image.label"
+    },
+    {
+      "type": "image_picker",
+      "id": "bg_image_mobile",
+      "label": "t:sections.featured_collection.settings.bg_image_mobile.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "bg_overlay",
+      "label": "t:sections.featured_collection.settings.bg_overlay.label",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "t:sections.featured_collection.headers.carousel"
+    },
+    {
+      "type": "checkbox",
+      "id": "desktop_carousel",
+      "label": "t:sections.featured_collection.settings.desktop_carousel.label",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "mobile_swipe",
+      "label": "t:sections.featured_collection.settings.mobile_swipe.label",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "autoplay",
+      "label": "t:sections.featured_collection.settings.autoplay.label",
+      "min": 0,
+      "max": 10,
+      "step": 1,
+      "unit": "s",
+      "default": 0,
+      "info": "t:sections.featured_collection.settings.autoplay.info"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_arrows",
+      "label": "t:sections.featured_collection.settings.show_arrows.label",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "t:sections.featured_collection.headers.card"
+    },
+    {
+      "type": "checkbox",
+      "id": "card_background",
+      "label": "t:sections.featured_collection.settings.card_background.label",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_countdown",
+      "label": "t:sections.featured_collection.settings.show_countdown.label",
+      "default": false,
+      "info": "t:sections.featured_collection.settings.show_countdown.info"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.featured_collection.headers.style"
+    },
+    {
+      "type": "select",
+      "id": "color_scheme",
+      "label": "t:sections.featured_collection.settings.color_scheme.label",
+      "options": [
+        { "value": "1", "label": "t:sections.featured_collection.settings.color_scheme.options.1" },
+        { "value": "2", "label": "t:sections.featured_collection.settings.color_scheme.options.2" },
+        { "value": "3", "label": "t:sections.featured_collection.settings.color_scheme.options.3" }
+      ],
+      "default": "1"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "t:sections.featured_collection.settings.padding_top.label",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 48
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "t:sections.featured_collection.settings.padding_bottom.label",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 48
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.featured_collection.presets.featured_collection.name"
+    }
+  ]
+}
+{% endschema %}

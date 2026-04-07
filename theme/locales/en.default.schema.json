@@ -1051,6 +1051,45 @@
       },
       "presets": { "compare_products": { "name": "Compare with similar items" } }
     },
+    "featured_collection": {
+      "name": "Featured collection",
+      "settings": {
+        "collection": { "label": "Collection" },
+        "products_to_show": { "label": "Products to show" },
+        "columns": { "label": "Columns" },
+        "heading": { "label": "Heading" },
+        "heading_tag": { "label": "Heading level" },
+        "desktop_align": { "label": "Desktop alignment", "options": { "left": "Left", "center": "Center" } },
+        "mobile_align": { "label": "Mobile alignment", "options": { "left": "Left", "center": "Center" } },
+        "heading_emphasis": { "label": "Emphasis", "options": { "none": "None", "italic": "Italic", "underline": "Underline" } },
+        "heading_transform": { "label": "Text transform", "options": { "none": "None", "uppercase": "Uppercase" } },
+        "show_collection_image": { "label": "Show collection image" },
+        "view_all_label": { "label": "View all button label" },
+        "view_all_position": { "label": "Button position", "options": { "top": "Top (beside heading)", "bottom": "Bottom" } },
+        "view_all_style": { "label": "Button style", "options": { "primary": "Primary", "outline": "Outline", "dark": "Dark" } },
+        "bg_image": { "label": "Background image" },
+        "bg_image_mobile": { "label": "Mobile background image" },
+        "bg_overlay": { "label": "Enable background overlay" },
+        "desktop_carousel": { "label": "Enable carousel on desktop" },
+        "mobile_swipe": { "label": "Enable swipe on mobile" },
+        "autoplay": { "label": "Autoplay interval", "info": "Set to 0 to disable" },
+        "show_arrows": { "label": "Show navigation arrows" },
+        "card_background": { "label": "Show card background" },
+        "show_countdown": { "label": "Show countdown timer", "info": "Reads custom.countdown_date metafield" },
+        "color_scheme": { "label": "Color scheme", "options": { "1": "Scheme 1", "2": "Scheme 2", "3": "Scheme 3" } },
+        "padding_top": { "label": "Top padding" },
+        "padding_bottom": { "label": "Bottom padding" }
+      },
+      "headers": {
+        "heading": "Heading",
+        "view_all": "View all button",
+        "background": "Background image",
+        "carousel": "Carousel",
+        "card": "Card",
+        "style": "Style"
+      },
+      "presets": { "featured_collection": { "name": "Featured collection" } }
+    },
     "collection_list": {
       "name": "Featured categories",
       "settings": {
