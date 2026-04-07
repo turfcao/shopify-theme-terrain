@@ -1,0 +1,31 @@
+{%- comment -%}
+  Sticky add-to-cart bar. Shared across all PDP variants.
+  @param product — product object
+{%- endcomment -%}
+<div class="sticky-atc" data-sticky-atc>
+  <div class="page-width sticky-atc__inner">
+    <div class="sticky-atc__info">
+      <p class="sticky-atc__title">{{ product.title }}</p>
+      <p class="sticky-atc__price">
+        {{ product.selected_or_first_available_variant.price | money }}
+        {% if product.compare_at_price > product.price %}
+          <s class="sticky-atc__compare">{{ product.compare_at_price | money }}</s>
+        {% endif %}
+      </p>
+    </div>
+    {% if product.variants.size > 1 %}
+      <select class="sticky-atc__select" data-sticky-variant aria-label="{{ 'products.product.variant' | t }}">
+        {% for variant in product.variants %}
+          <option value="{{ variant.id }}"
+                  {% if variant == product.selected_or_first_available_variant %}selected{% endif %}>
+            {{ variant.title }}
+          </option>
+        {% endfor %}
+      </select>
+    {% endif %}
+    <button type="button" class="btn btn-outline sticky-atc__btn" data-sticky-submit
+            {% unless product.selected_or_first_available_variant.available %}disabled{% endunless %}>
+      {% if product.selected_or_first_available_variant.available %}{{ 'products.product.add_to_cart' | t }}{% else %}{{ 'products.product.sold_out' | t }}{% endif %}
+    </button>
+  </div>
+</div>

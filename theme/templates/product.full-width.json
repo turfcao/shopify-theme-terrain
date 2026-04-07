@@ -1,14 +1,11 @@
 {
   "sections": {
     "main": {
-      "type": "main-product",
+      "type": "main-product-fullwidth",
       "settings": {
-        "pdp_layout": "full-width",
-        "show_breadcrumb": true,
-        "gallery_layout": "carousel",
+        "enable_zoom": true,
         "mobile_pagination": "dots",
-        "desktop_pagination": "thumbnails",
-        "enable_zoom": true
+        "desktop_pagination": "thumbnails"
       },
       "blocks": {
         "title_1": { "type": "title", "settings": {} },
@@ -21,13 +18,7 @@
     },
     "recommendations": {
       "type": "product-recommendations",
-      "settings": {
-        "heading": "You may also like",
-        "products_to_show": 4,
-        "columns": "4",
-        "color_scheme": "1",
-        "card_style": "bordered"
-      }
+      "settings": { "heading": "You may also like", "products_to_show": 4, "columns": "4", "color_scheme": "1", "card_style": "bordered" }
     }
   },
   "order": ["main", "recommendations"]

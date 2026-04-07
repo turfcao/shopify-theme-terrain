@@ -1,0 +1,130 @@
+{%- comment -%}
+  Shared product info blocks renderer.
+  Used by all PDP section variants.
+  @param blocks      — section.blocks
+  @param product     — product object
+  @param show_vendor — boolean
+  @param show_sku    — boolean
+{%- endcomment -%}
+
+{% for block in blocks %}
+  {%- case block.type -%}
+
+    {%- when 'title' -%}
+      <div {{ block.shopify_attributes }}>
+        {% if show_vendor and product.vendor != blank %}
+          <p class="pdp__vendor">{{ product.vendor }}</p>
+        {% endif %}
+        <h1 class="pdp__title">{{ product.title }}</h1>
+        {% if show_sku and product.selected_or_first_available_variant.sku != blank %}
+          <p class="pdp__sku">SKU: {{ product.selected_or_first_available_variant.sku }}</p>
+        {% endif %}
+      </div>
+
+    {%- when 'price' -%}
+      <div {{ block.shopify_attributes }}>
+        {% if product.compare_at_price > product.price %}
+          {% assign discount_pct = product.compare_at_price | minus: product.price | times: 100.0 | divided_by: product.compare_at_price | round %}
+          <div class="pdp__price-box">
+            <div class="pdp__price-box-header">
+              <span>{{ block.settings.sale_label | default: 'Price Drop' }}</span>
+              <span class="pdp__price-box-badge">{{ discount_pct }}% OFF</span>
+            </div>
+            <div class="pdp__price-box-body">
+              <span class="pdp__price-current">{{ product.price | money }}</span>
+              <span class="pdp__price-compare">{{ product.compare_at_price | money }}</span>
+            </div>
+          </div>
+        {% else %}
+          <div class="pdp__price-simple">{{ product.price | money }}</div>
+        {% endif %}
+      </div>
+
+    {%- when 'description' -%}
+      {% if product.description != blank %}
+        <div class="pdp__excerpt" {{ block.shopify_attributes }}>
+          <p class="line-clamp-3">{{ product.description | strip_html | truncate: block.settings.truncate_length | default: 200 }}</p>
+        </div>
+      {% endif %}
+
+    {%- when 'variant_picker' -%}
+      <div {{ block.shopify_attributes }}>
+        {% form 'product', product %}
+          {% if product.variants.size > 1 %}
+            {% for option in product.options_with_values %}
+              <label class="pdp__variant-label">{{ option.name }}</label>
+              <select name="id" class="pdp__variant-select">
+                {% for variant in product.variants %}
+                  <option value="{{ variant.id }}"
+                          {% if variant == product.selected_or_first_available_variant %}selected{% endif %}
+                          {% if variant.featured_media %}data-media-id="{{ variant.featured_media.id }}"{% endif %}>
+                    {{ variant.title }} — {{ variant.price | money }}
+                  </option>
+                {% endfor %}
+              </select>
+            {% endfor %}
+          {% else %}
+            <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+          {% endif %}
+
+          {% if block.settings.show_quantity %}
+            <label class="pdp__variant-label">{{ 'products.product.quantity' | t }}</label>
+            <div class="cart-page__qty" style="margin-bottom:1rem;">
+              <button type="button" onclick="this.nextElementSibling.stepDown();this.nextElementSibling.dispatchEvent(new Event('change'))">
+                <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              </button>
+              <input type="number" name="quantity" value="1" min="1" style="width:3rem;text-align:center;border:none;font-weight:500;">
+              <button type="button" onclick="this.previousElementSibling.stepUp();this.previousElementSibling.dispatchEvent(new Event('change'))">
+                <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              </button>
+            </div>
+          {% endif %}
+
+          <button type="submit" class="btn btn-outline btn-full" data-atc-button style="height:3.5rem;margin-bottom:.75rem;letter-spacing:.2em;"
+                  data-adding="{{ 'products.product.adding_to_cart' | t }}"
+                  data-added="{{ 'products.product.added_to_cart' | t }}"
+                  {% unless product.selected_or_first_available_variant.available %}disabled{% endunless %}>
+            {% if product.selected_or_first_available_variant.available %}{{ 'products.product.add_to_cart' | t }}{% else %}{{ 'products.product.sold_out' | t }}{% endif %}
+          </button>
+        {% endform %}
+
+        {{ form | payment_button }}
+      </div>
+
+    {%- when 'trust_badges' -%}
+      <div class="pdp__trust" {{ block.shopify_attributes }}>
+        {% assign badges = block.settings.badges | split: ',' %}
+        {% assign icons = block.settings.icons | split: ',' %}
+        {% for badge in badges %}
+          <div class="pdp__trust-item">
+            <div class="pdp__trust-icon">
+              {% assign icon_name = icons[forloop.index0] | strip | default: 'shield' %}
+              {%- render 'icon', name: icon_name -%}
+            </div>
+            <span class="pdp__trust-label">{{ badge | strip }}</span>
+          </div>
+        {% endfor %}
+      </div>
+
+    {%- when 'collapsible_tab' -%}
+      <details class="pdp__collapsible" {{ block.shopify_attributes }}>
+        <summary class="pdp__collapsible-header">
+          <span>{{ block.settings.heading }}</span>
+          {%- render 'icon', name: 'chevron-down', size: 16 -%}
+        </summary>
+        <div class="pdp__collapsible-body">
+          {% if block.settings.content_source == 'description' %}
+            {{ product.description }}
+          {% else %}
+            {{ block.settings.content }}
+          {% endif %}
+        </div>
+      </details>
+
+    {%- when 'custom_liquid' -%}
+      <div {{ block.shopify_attributes }}>
+        {{ block.settings.liquid }}
+      </div>
+
+  {%- endcase -%}
+{% endfor %}

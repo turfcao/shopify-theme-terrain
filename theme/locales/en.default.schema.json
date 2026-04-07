@@ -541,6 +541,10 @@
     "main_page": {
       "name": "Page"
     },
+    "main_product_fullwidth": { "name": "Product — Full-width" },
+    "main_product_sticky": { "name": "Product — Sticky info" },
+    "main_product_centered": { "name": "Product — Centered" },
+    "main_product_gallery": { "name": "Product — Gallery focus" },
     "main_product": {
       "name": "Product",
       "settings": {

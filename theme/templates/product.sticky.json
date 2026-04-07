@@ -1,26 +1,19 @@
 {
   "sections": {
     "main": {
-      "type": "main-product",
+      "type": "main-product-sticky",
       "settings": {
-        "pdp_layout": "sticky",
         "show_breadcrumb": true,
-        "gallery_layout": "grid",
         "grid_columns": "2",
         "first_image_full": true,
-        "enable_zoom": true
+        "enable_zoom": true,
+        "hide_unselected_variants": true
       },
       "blocks": {
         "title_1": { "type": "title", "settings": {} },
         "price_1": { "type": "price", "settings": {} },
         "variant_1": { "type": "variant_picker", "settings": { "show_quantity": true } },
-        "trust_1": {
-          "type": "trust_badges",
-          "settings": {
-            "badges": "Hassle Free Returns, Fast Shipping, DIY Install, Ship From USA",
-            "icons": "refresh, truck, wrench, flag"
-          }
-        },
+        "trust_1": { "type": "trust_badges", "settings": { "badges": "Hassle Free Returns, Fast Shipping, DIY Install, Ship From USA", "icons": "refresh, truck, wrench, flag" } },
         "tab_1": { "type": "collapsible_tab", "settings": { "heading": "Description", "content_source": "description" } },
         "tab_2": { "type": "collapsible_tab", "settings": { "heading": "Shipping", "content_source": "custom", "content": "<p>Free shipping on orders over $50.</p>" } }
       },
@@ -28,13 +21,7 @@
     },
     "recommendations": {
       "type": "product-recommendations",
-      "settings": {
-        "heading": "You may also like",
-        "products_to_show": 4,
-        "columns": "4",
-        "color_scheme": "1",
-        "card_style": "bordered"
-      }
+      "settings": { "heading": "You may also like", "products_to_show": 4, "columns": "4", "color_scheme": "1", "card_style": "bordered" }
     }
   },
   "order": ["main", "recommendations"]

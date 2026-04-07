@@ -1,14 +1,11 @@
 {
   "sections": {
     "main": {
-      "type": "main-product",
+      "type": "main-product-centered",
       "settings": {
-        "pdp_layout": "centered",
         "show_breadcrumb": true,
-        "gallery_layout": "carousel",
-        "mobile_pagination": "dots",
-        "desktop_pagination": "dots",
-        "enable_zoom": true
+        "enable_zoom": true,
+        "mobile_pagination": "dots"
       },
       "blocks": {
         "title_1": { "type": "title", "settings": {} },

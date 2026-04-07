@@ -1,0 +1,323 @@
+{%- liquid
+  assign cols = section.settings.grid_columns
+  assign gap = section.settings.grid_gap
+  assign first_full = section.settings.first_image_full
+  assign ratio = section.settings.image_ratio
+  assign fit = section.settings.media_fit
+  assign radius = section.settings.media_radius
+  assign zoom = section.settings.enable_zoom
+  assign vloop = section.settings.enable_video_loop
+  assign hide_variant_media = section.settings.hide_unselected_variants
+  assign pagination = section.settings.mobile_pagination
+  assign pt = section.settings.padding_top
+  assign pb = section.settings.padding_bottom
+-%}
+
+<div class="pdp-gf" data-product-handle="{{ product.handle }}" style="padding-top:{{ pt }}px;padding-bottom:{{ pb }}px;">
+  <div class="page-width">
+    {% if section.settings.show_breadcrumb %}
+      {% render 'breadcrumbs' %}
+    {% endif %}
+
+    <div class="pdp-gf__layout">
+      {%- comment -%} ===== Gallery-dominant: 65% width on desktop, grid 2-col, first full ===== {%- endcomment -%}
+      <div class="pdp-gf__gallery">
+        {% render 'product-media-gallery',
+          product: product,
+          variant: product.selected_or_first_available_variant,
+          layout: 'grid',
+          columns: cols,
+          gap: gap,
+          first_full: first_full,
+          ratio: ratio,
+          fit: fit,
+          radius: radius,
+          zoom: zoom,
+          vloop: vloop,
+          hide_variants: hide_variant_media,
+          pagination: pagination,
+          section_id: section.id
+        %}
+      </div>
+
+      {%- comment -%} ===== Compact info sidebar: 35% width on desktop ===== {%- endcomment -%}
+      <div class="pdp-gf__info">
+        {% render 'product-blocks', blocks: section.blocks, product: product, show_vendor: section.settings.show_vendor, show_sku: section.settings.show_sku %}
+      </div>
+    </div>
+  </div>
+
+  {%- if section.settings.enable_sticky_atc -%}
+    {% render 'product-sticky-atc', product: product %}
+  {%- endif -%}
+</div>
+
+{% schema %}
+{
+  "name": "t:sections.main_product_gallery.name",
+  "tag": "section",
+  "class": "section-main-product-gallery",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "enable_sticky_atc",
+      "label": "t:sections.main_product.settings.enable_sticky_atc.label",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_breadcrumb",
+      "label": "t:sections.main_product.settings.show_breadcrumb.label",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_vendor",
+      "label": "t:sections.main_product.settings.show_vendor.label",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "show_sku",
+      "label": "t:sections.main_product.settings.show_sku.label",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "t:sections.main_product.headers.media"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.main_product.headers.grid"
+    },
+    {
+      "type": "select",
+      "id": "grid_columns",
+      "label": "t:sections.main_product.settings.grid_columns.label",
+      "options": [
+        { "value": "1", "label": "t:sections.main_product.settings.grid_columns.options.1" },
+        { "value": "2", "label": "t:sections.main_product.settings.grid_columns.options.2" }
+      ],
+      "default": "2"
+    },
+    {
+      "type": "range",
+      "id": "grid_gap",
+      "label": "t:sections.main_product.settings.grid_gap.label",
+      "min": 0,
+      "max": 20,
+      "step": 2,
+      "unit": "px",
+      "default": 4
+    },
+    {
+      "type": "checkbox",
+      "id": "first_image_full",
+      "label": "t:sections.main_product.settings.first_image_full.label",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "t:sections.main_product.headers.carousel"
+    },
+    {
+      "type": "select",
+      "id": "mobile_pagination",
+      "label": "t:sections.main_product.settings.mobile_pagination.label",
+      "options": [
+        { "value": "dots", "label": "t:sections.main_product.settings.mobile_pagination.options.dots" },
+        { "value": "counter", "label": "t:sections.main_product.settings.mobile_pagination.options.counter" },
+        { "value": "hint", "label": "Hint" },
+        { "value": "none", "label": "t:sections.main_product.settings.mobile_pagination.options.none" }
+      ],
+      "default": "dots"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.main_product.headers.media_settings"
+    },
+    {
+      "type": "select",
+      "id": "image_ratio",
+      "label": "t:sections.main_product.settings.image_ratio.label",
+      "options": [
+        { "value": "auto", "label": "t:sections.main_product.settings.image_ratio.options.auto" },
+        { "value": "3/4", "label": "t:sections.main_product.settings.image_ratio.options.3_4" },
+        { "value": "1/1", "label": "t:sections.main_product.settings.image_ratio.options.1_1" },
+        { "value": "4/3", "label": "t:sections.main_product.settings.image_ratio.options.4_3" }
+      ],
+      "default": "auto"
+    },
+    {
+      "type": "select",
+      "id": "media_fit",
+      "label": "t:sections.main_product.settings.media_fit.label",
+      "options": [
+        { "value": "cover", "label": "t:sections.main_product.settings.media_fit.options.cover" },
+        { "value": "contain", "label": "t:sections.main_product.settings.media_fit.options.contain" }
+      ],
+      "default": "contain"
+    },
+    {
+      "type": "range",
+      "id": "media_radius",
+      "label": "t:sections.main_product.settings.media_radius.label",
+      "min": 0,
+      "max": 24,
+      "step": 2,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_zoom",
+      "label": "t:sections.main_product.settings.enable_zoom.label",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_video_loop",
+      "label": "t:sections.main_product.settings.enable_video_loop.label",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "hide_unselected_variants",
+      "label": "t:sections.main_product.settings.hide_unselected_variants.label",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "t:sections.main_product.headers.padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "t:sections.main_product.settings.padding_top.label",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "t:sections.main_product.settings.padding_bottom.label",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 0
+    }
+  ],
+  "blocks": [
+    {
+      "type": "title",
+      "name": "t:sections.main_product.blocks.title.name",
+      "limit": 1,
+      "settings": []
+    },
+    {
+      "type": "price",
+      "name": "t:sections.main_product.blocks.price.name",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "sale_label",
+          "label": "t:sections.main_product.blocks.price.settings.sale_label.label",
+          "default": "Price Drop"
+        }
+      ]
+    },
+    {
+      "type": "description",
+      "name": "t:sections.main_product.blocks.description.name",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "range",
+          "id": "truncate_length",
+          "label": "t:sections.main_product.blocks.description.settings.truncate_length.label",
+          "min": 100,
+          "max": 500,
+          "step": 50,
+          "default": 200
+        }
+      ]
+    },
+    {
+      "type": "variant_picker",
+      "name": "t:sections.main_product.blocks.variant_picker.name",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "checkbox",
+          "id": "show_quantity",
+          "label": "t:sections.main_product.blocks.variant_picker.settings.show_quantity.label",
+          "default": true
+        }
+      ]
+    },
+    {
+      "type": "trust_badges",
+      "name": "t:sections.main_product.blocks.trust_badges.name",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "badges",
+          "label": "t:sections.main_product.blocks.trust_badges.settings.badges.label",
+          "default": "Hassle Free Returns, Fast Shipping, DIY Install, Ship From USA"
+        },
+        {
+          "type": "text",
+          "id": "icons",
+          "label": "t:sections.main_product.blocks.trust_badges.settings.icons.label",
+          "default": "refresh, truck, wrench, flag"
+        }
+      ]
+    },
+    {
+      "type": "collapsible_tab",
+      "name": "t:sections.main_product.blocks.collapsible_tab.name",
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "t:sections.main_product.blocks.collapsible_tab.settings.heading.label",
+          "default": "Description"
+        },
+        {
+          "type": "select",
+          "id": "content_source",
+          "label": "t:sections.main_product.blocks.collapsible_tab.settings.content_source.label",
+          "options": [
+            { "value": "description", "label": "t:sections.main_product.blocks.collapsible_tab.settings.content_source.options.description" },
+            { "value": "custom", "label": "t:sections.main_product.blocks.collapsible_tab.settings.content_source.options.custom" }
+          ],
+          "default": "custom"
+        },
+        {
+          "type": "richtext",
+          "id": "content",
+          "label": "t:sections.main_product.blocks.collapsible_tab.settings.content.label",
+          "default": "<p>Add your content here.</p>"
+        }
+      ]
+    },
+    {
+      "type": "custom_liquid",
+      "name": "t:sections.main_product.blocks.custom_liquid.name",
+      "settings": [
+        {
+          "type": "liquid",
+          "id": "liquid",
+          "label": "t:sections.main_product.blocks.custom_liquid.settings.liquid.label"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

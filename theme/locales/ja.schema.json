@@ -541,6 +541,10 @@
     "main_page": {
       "name": "ページ"
     },
+    "main_product_fullwidth": { "name": "商品 — フルワイド" },
+    "main_product_sticky": { "name": "商品 — 固定情報パネル" },
+    "main_product_centered": { "name": "商品 — センター配置" },
+    "main_product_gallery": { "name": "商品 — ギャラリー重視" },
     "main_product": {
       "name": "商品",
       "settings": {
