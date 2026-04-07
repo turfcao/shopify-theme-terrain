@@ -544,6 +544,17 @@
     "main_product": {
       "name": "Product",
       "settings": {
+        "pdp_layout": {
+          "label": "Page layout",
+          "info": "Choose a layout or assign alternate product templates per-product",
+          "options": {
+            "standard": "Standard",
+            "full_width": "Full-width media",
+            "sticky": "Sticky info",
+            "centered": "Centered",
+            "gallery_focus": "Gallery focus"
+          }
+        },
         "enable_sticky_atc": {
           "label": "Enable sticky add-to-cart bar"
         },

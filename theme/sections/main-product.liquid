@@ -1,4 +1,5 @@
 {%- liquid
+  assign pdp_layout = section.settings.pdp_layout | default: 'standard'
   assign gl = section.settings.gallery_layout
   assign cols = section.settings.grid_columns
   assign gap = section.settings.grid_gap
@@ -24,7 +25,7 @@
       {% render 'breadcrumbs' %}
     {% endif %}
 
-    <div class="pdp__layout">
+    <div class="pdp__layout pdp__layout--{{ pdp_layout }}">
       {%- comment -%} ===== Product Media Gallery ===== {%- endcomment -%}
       {% render 'product-media-gallery',
         product: product,
@@ -218,6 +219,20 @@
   "tag": "section",
   "class": "section-main-product",
   "settings": [
+    {
+      "type": "select",
+      "id": "pdp_layout",
+      "label": "t:sections.main_product.settings.pdp_layout.label",
+      "options": [
+        { "value": "standard", "label": "t:sections.main_product.settings.pdp_layout.options.standard" },
+        { "value": "full-width", "label": "t:sections.main_product.settings.pdp_layout.options.full_width" },
+        { "value": "sticky", "label": "t:sections.main_product.settings.pdp_layout.options.sticky" },
+        { "value": "centered", "label": "t:sections.main_product.settings.pdp_layout.options.centered" },
+        { "value": "gallery-focus", "label": "t:sections.main_product.settings.pdp_layout.options.gallery_focus" }
+      ],
+      "default": "standard",
+      "info": "t:sections.main_product.settings.pdp_layout.info"
+    },
     {
       "type": "checkbox",
       "id": "enable_sticky_atc",

@@ -544,6 +544,17 @@
     "main_product": {
       "name": "商品",
       "settings": {
+        "pdp_layout": {
+          "label": "ページレイアウト",
+          "info": "レイアウトを選択、または商品ごとに別テンプレートを割り当て可能",
+          "options": {
+            "standard": "スタンダード",
+            "full_width": "フルワイドメディア",
+            "sticky": "固定情報パネル",
+            "centered": "センター配置",
+            "gallery_focus": "ギャラリー重視"
+          }
+        },
         "enable_sticky_atc": {
           "label": "固定カートバーを有効にする"
         },

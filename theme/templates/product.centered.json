@@ -1,0 +1,23 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "settings": {
+        "pdp_layout": "centered",
+        "show_breadcrumb": true,
+        "gallery_layout": "carousel",
+        "mobile_pagination": "dots",
+        "desktop_pagination": "dots",
+        "enable_zoom": true
+      },
+      "blocks": {
+        "title_1": { "type": "title", "settings": {} },
+        "price_1": { "type": "price", "settings": {} },
+        "desc_1": { "type": "description", "settings": { "truncate_length": 200 } },
+        "variant_1": { "type": "variant_picker", "settings": { "show_quantity": false } }
+      },
+      "block_order": ["title_1", "price_1", "desc_1", "variant_1"]
+    }
+  },
+  "order": ["main"]
+}
