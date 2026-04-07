@@ -363,7 +363,12 @@
     "footer_policies": {
       "name": "ポリシーとリンク",
       "blocks": {
-        "payment_icons": { "name": "支払いアイコン" },
+        "payment_icon": {
+          "name": "支払いアイコン",
+          "settings": {
+            "type": { "label": "支払い方法" }
+          }
+        },
         "copyright": {
           "name": "著作権",
           "settings": { "text": { "label": "追加テキスト" } }

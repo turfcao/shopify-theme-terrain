@@ -2,17 +2,28 @@
 <div class="footer-policies">
   <div class="page-width">
     <div class="footer-policies__inner">
+
+      {%- comment -%} Payment icons (grouped from all payment_icon blocks) {%- endcomment -%}
+      {%- assign has_payment = false -%}
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'payment_icon' -%}{%- assign has_payment = true -%}{%- break -%}{%- endif -%}
+      {%- endfor -%}
+      {%- if has_payment -%}
+        <div class="footer-policies__segment">
+          <div class="footer-policies__payments" role="list" aria-label="{{ 'blocks.payment_methods' | t }}">
+            {%- for block in section.blocks -%}
+              {%- if block.type == 'payment_icon' -%}
+                <span class="footer__payment-icon" role="listitem" {{ block.shopify_attributes }}>
+                  {%- render 'payment-icon', name: block.settings.type -%}
+                </span>
+              {%- endif -%}
+            {%- endfor -%}
+          </div>
+        </div>
+      {%- endif -%}
+
       {% for block in section.blocks %}
         {% case block.type %}
-
-          {% when 'payment_icons' %}
-            <div class="footer-policies__segment" {{ block.shopify_attributes }}>
-              <div class="footer-policies__payments" role="list" aria-label="{{ 'blocks.payment_methods' | t }}">
-                {%- for type in shop.enabled_payment_types -%}
-                  <span class="footer__payment-icon" role="listitem">{{ type | payment_type_svg_tag }}</span>
-                {%- endfor -%}
-              </div>
-            </div>
 
           {% when 'copyright' %}
             <div class="footer-policies__segment footer-policies__segment--center" {{ block.shopify_attributes }}>
@@ -70,10 +81,38 @@
   "settings": [],
   "blocks": [
     {
-      "type": "payment_icons",
-      "name": "t:sections.footer_policies.blocks.payment_icons.name",
-      "limit": 1,
-      "settings": []
+      "type": "payment_icon",
+      "name": "t:sections.footer_policies.blocks.payment_icon.name",
+      "settings": [
+        {
+          "type": "select",
+          "id": "type",
+          "label": "t:sections.footer_policies.blocks.payment_icon.settings.type.label",
+          "options": [
+            { "value": "visa", "label": "Visa" },
+            { "value": "mastercard", "label": "Mastercard" },
+            { "value": "american-express", "label": "American Express" },
+            { "value": "apple-pay", "label": "Apple Pay" },
+            { "value": "google-pay", "label": "Google Pay" },
+            { "value": "shopify-pay", "label": "Shop Pay" },
+            { "value": "paypal", "label": "PayPal" },
+            { "value": "jcb", "label": "JCB" },
+            { "value": "discover", "label": "Discover" },
+            { "value": "diners-club", "label": "Diners Club" },
+            { "value": "unionpay", "label": "UnionPay" },
+            { "value": "alipay", "label": "Alipay" },
+            { "value": "wechat-pay", "label": "WeChat Pay" },
+            { "value": "klarna", "label": "Klarna" },
+            { "value": "afterpay", "label": "Afterpay" },
+            { "value": "bitcoin", "label": "Bitcoin" },
+            { "value": "cash-app-pay", "label": "Cash App Pay" },
+            { "value": "venmo", "label": "Venmo" },
+            { "value": "affirm", "label": "Affirm" },
+            { "value": "pix", "label": "Pix" }
+          ],
+          "default": "visa"
+        }
+      ]
     },
     {
       "type": "copyright",

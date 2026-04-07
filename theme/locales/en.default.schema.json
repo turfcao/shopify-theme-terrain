@@ -363,7 +363,12 @@
     "footer_policies": {
       "name": "Policies & links",
       "blocks": {
-        "payment_icons": { "name": "Payment icons" },
+        "payment_icon": {
+          "name": "Payment icon",
+          "settings": {
+            "type": { "label": "Payment method" }
+          }
+        },
         "copyright": {
           "name": "Copyright",
           "settings": { "text": { "label": "Additional text" } }
