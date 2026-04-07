@@ -5,13 +5,7 @@
     "footer": {
       "type": "footer",
       "settings": {
-        "show_social": true,
-        "instagram_url": "https://instagram.com/kemimoto_official",
-        "facebook_url": "https://facebook.com/kemimoto",
-        "youtube_url": "https://youtube.com/@kemimoto",
-        "x_url": "https://x.com/kemimoto",
-        "tiktok_url": "https://tiktok.com/@kemimoto",
-        "linkedin_url": "https://linkedin.com/company/kemimoto"
+        "show_social": true
       },
       "blocks": {
         "contact": {
@@ -42,36 +36,11 @@
     },
     "footer-policies": {
       "type": "footer-policies",
-      "settings": {},
+      "settings": {
+        "show_payment_icons": true,
+        "custom_payment_icons": "visa, master, american_express, apple_pay, google_pay, shopify_pay, paypal"
+      },
       "blocks": {
-        "pay_visa": {
-          "type": "payment_icon",
-          "settings": { "type": "visa" }
-        },
-        "pay_mc": {
-          "type": "payment_icon",
-          "settings": { "type": "master" }
-        },
-        "pay_amex": {
-          "type": "payment_icon",
-          "settings": { "type": "american_express" }
-        },
-        "pay_apple": {
-          "type": "payment_icon",
-          "settings": { "type": "apple_pay" }
-        },
-        "pay_google": {
-          "type": "payment_icon",
-          "settings": { "type": "google_pay" }
-        },
-        "pay_shop": {
-          "type": "payment_icon",
-          "settings": { "type": "shopify_pay" }
-        },
-        "pay_paypal": {
-          "type": "payment_icon",
-          "settings": { "type": "paypal" }
-        },
         "copyright": {
           "type": "copyright",
           "settings": { "text": "All rights reserved." }
@@ -84,7 +53,7 @@
           }
         }
       },
-      "block_order": ["pay_visa", "pay_mc", "pay_amex", "pay_apple", "pay_google", "pay_shop", "pay_paypal", "copyright", "trust"]
+      "block_order": ["copyright", "trust"]
     }
   },
   "order": ["footer", "footer-policies"]
