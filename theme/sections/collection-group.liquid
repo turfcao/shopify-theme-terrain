@@ -1,0 +1,191 @@
+{%- comment -%}
+  Collection Group — collection recommendation list.
+  Shows collection cards with preview images, product count, and "More" link.
+  Data source: manual collection list blocks, each bound to a real collection.
+{%- endcomment -%}
+
+{%- liquid
+  assign scheme = section.settings.color_scheme | default: '1'
+  assign cols = section.settings.columns | default: '4'
+-%}
+
+<section class="cg color-scheme-{{ scheme }}"
+         style="padding-top:{{ section.settings.padding_top }}px;padding-bottom:{{ section.settings.padding_bottom }}px;">
+  <div class="page-width">
+
+    {%- if section.settings.heading != blank -%}
+      <h2 class="cg__heading">{{ section.settings.heading }}</h2>
+    {%- endif -%}
+
+    <div class="cg__grid" style="--cg-cols:{{ cols }};">
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'collection_card' -%}
+          {%- assign col = block.settings.collection -%}
+          {%- assign coll = collections[col] -%}
+
+          <div class="cg__card" {{ block.shopify_attributes }}>
+            {%- comment -%} Preview thumbnails — first 3 product images {%- endcomment -%}
+            <div class="cg__card-previews">
+              {%- if block.settings.image != blank -%}
+                {%- comment -%} Custom image override {%- endcomment -%}
+                <div class="cg__card-thumb cg__card-thumb--full">
+                  {{ block.settings.image | image_url: width: 480 | image_tag: loading: 'lazy', class: 'cg__thumb-img' }}
+                </div>
+              {%- elsif coll != blank -%}
+                {%- for product in coll.products limit: 3 -%}
+                  {%- if product.featured_image -%}
+                    <div class="cg__card-thumb">
+                      {{ product.featured_image | image_url: width: 200 | image_tag: loading: 'lazy', class: 'cg__thumb-img' }}
+                    </div>
+                  {%- else -%}
+                    <div class="cg__card-thumb cg__card-thumb--empty">
+                      <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="1" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="2"/></svg>
+                    </div>
+                  {%- endif -%}
+                {%- endfor -%}
+              {%- else -%}
+                <div class="cg__card-thumb cg__card-thumb--full cg__card-thumb--empty">
+                  <svg width="40" height="40" fill="none" stroke="currentColor" stroke-width="1" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="2"/></svg>
+                </div>
+              {%- endif -%}
+            </div>
+
+            {%- comment -%} Card info {%- endcomment -%}
+            <div class="cg__card-info">
+              <h3 class="cg__card-title">
+                {%- if block.settings.custom_title != blank -%}
+                  {{ block.settings.custom_title }}
+                {%- elsif coll != blank -%}
+                  {{ coll.title }}
+                {%- else -%}
+                  {{ 'sections.collection_group.placeholder_title' | t }}
+                {%- endif -%}
+              </h3>
+
+              <p class="cg__card-count">
+                {%- if coll != blank -%}
+                  {{ coll.products_count }} {{ 'sections.collection_group.products' | t }}
+                {%- endif -%}
+              </p>
+
+              <a href="{{ coll.url | default: '#' }}" class="cg__card-more">
+                {{ block.settings.more_label | default: section.settings.default_more_label }}
+                <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>
+              </a>
+            </div>
+          </div>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.collection_group.name",
+  "tag": "section",
+  "class": "section-collection-group",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:sections.collection_group.settings.heading.label",
+      "default": "Collections that Might Interest You"
+    },
+    {
+      "type": "select",
+      "id": "columns",
+      "label": "t:sections.collection_group.settings.columns.label",
+      "options": [
+        { "value": "2", "label": "2" },
+        { "value": "3", "label": "3" },
+        { "value": "4", "label": "4" }
+      ],
+      "default": "4"
+    },
+    {
+      "type": "text",
+      "id": "default_more_label",
+      "label": "t:sections.collection_group.settings.default_more_label.label",
+      "default": "More"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.collection_group.headers.style"
+    },
+    {
+      "type": "select",
+      "id": "color_scheme",
+      "label": "t:sections.collection_group.settings.color_scheme.label",
+      "options": [
+        { "value": "1", "label": "t:sections.collection_group.settings.color_scheme.options.1" },
+        { "value": "2", "label": "t:sections.collection_group.settings.color_scheme.options.2" },
+        { "value": "3", "label": "t:sections.collection_group.settings.color_scheme.options.3" }
+      ],
+      "default": "1"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "t:sections.collection_group.settings.padding_top.label",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 48
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "t:sections.collection_group.settings.padding_bottom.label",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 48
+    }
+  ],
+  "blocks": [
+    {
+      "type": "collection_card",
+      "name": "t:sections.collection_group.blocks.collection_card.name",
+      "settings": [
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "t:sections.collection_group.blocks.collection_card.settings.collection.label"
+        },
+        {
+          "type": "text",
+          "id": "custom_title",
+          "label": "t:sections.collection_group.blocks.collection_card.settings.custom_title.label",
+          "info": "t:sections.collection_group.blocks.collection_card.settings.custom_title.info"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "t:sections.collection_group.blocks.collection_card.settings.image.label",
+          "info": "t:sections.collection_group.blocks.collection_card.settings.image.info"
+        },
+        {
+          "type": "text",
+          "id": "more_label",
+          "label": "t:sections.collection_group.blocks.collection_card.settings.more_label.label"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.collection_group.presets.collection_group.name",
+      "blocks": [
+        { "type": "collection_card" },
+        { "type": "collection_card" },
+        { "type": "collection_card" },
+        { "type": "collection_card" }
+      ]
+    }
+  ]
+}
+{% endschema %}

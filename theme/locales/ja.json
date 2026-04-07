@@ -289,6 +289,10 @@
     "blog_post_description": "ブログ記事の内容の抜粋"
   },
   "sections": {
+    "collection_group": {
+      "products": "商品",
+      "placeholder_title": "コレクション"
+    },
     "compare": {
       "fields": {
         "title": "商品名",

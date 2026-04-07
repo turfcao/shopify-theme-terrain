@@ -237,6 +237,10 @@
     "blog_post_description": "An excerpt of your blog post's content"
   },
   "sections": {
+    "collection_group": {
+      "products": "Products",
+      "placeholder_title": "Collection"
+    },
     "compare": {
       "fields": {
         "title": "Product",

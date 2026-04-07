@@ -1051,6 +1051,30 @@
       },
       "presets": { "compare_products": { "name": "Compare with similar items" } }
     },
+    "collection_group": {
+      "name": "Collection group",
+      "settings": {
+        "heading": { "label": "Heading" },
+        "columns": { "label": "Columns" },
+        "default_more_label": { "label": "Default \"More\" label" },
+        "color_scheme": { "label": "Color scheme", "options": { "1": "Scheme 1", "2": "Scheme 2", "3": "Scheme 3" } },
+        "padding_top": { "label": "Top padding" },
+        "padding_bottom": { "label": "Bottom padding" }
+      },
+      "headers": { "style": "Style" },
+      "blocks": {
+        "collection_card": {
+          "name": "Collection",
+          "settings": {
+            "collection": { "label": "Collection" },
+            "custom_title": { "label": "Custom title", "info": "Overrides the collection title" },
+            "image": { "label": "Custom image", "info": "Overrides the auto product preview" },
+            "more_label": { "label": "\"More\" label override" }
+          }
+        }
+      },
+      "presets": { "collection_group": { "name": "Collection group" } }
+    },
     "featured_product_group": {
       "name": "Featured product group",
       "settings": {

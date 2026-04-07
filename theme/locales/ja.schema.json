@@ -1051,6 +1051,30 @@
       },
       "presets": { "compare_products": { "name": "類似商品と比較" } }
     },
+    "collection_group": {
+      "name": "コレクショングループ",
+      "settings": {
+        "heading": { "label": "見出し" },
+        "columns": { "label": "列数" },
+        "default_more_label": { "label": "デフォルトの「もっと見る」ラベル" },
+        "color_scheme": { "label": "カラース��ーム", "options": { "1": "スキーム1", "2": "スキーム2", "3": "ス���ーム3" } },
+        "padding_top": { "label": "上余白" },
+        "padding_bottom": { "label": "下余白" }
+      },
+      "headers": { "style": "スタイル" },
+      "blocks": {
+        "collection_card": {
+          "name": "コレクション",
+          "settings": {
+            "collection": { "label": "コレクション" },
+            "custom_title": { "label": "カスタムタイトル", "info": "コレクションのタイトルを上書き" },
+            "image": { "label": "カスタム画像", "info": "自動プレビューを上書き" },
+            "more_label": { "label": "「もっと見る」ラベル上書き" }
+          }
+        }
+      },
+      "presets": { "collection_group": { "name": "コレクショングループ" } }
+    },
     "featured_product_group": {
       "name": "精選商品グループ",
       "settings": {
