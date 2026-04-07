@@ -915,6 +915,64 @@
       },
       "presets": { "product_list": { "name": "商品リスト" } }
     },
+    "collection_overlay": {
+      "name": "コレクションオーバーレイ",
+      "settings": {
+        "color_scheme": { "label": "カラースキーム", "options": { "1": "スキーム1", "2": "スキーム2", "3": "スキーム3" } },
+        "padding_top": { "label": "上余白" },
+        "padding_bottom": { "label": "下余白" }
+      },
+      "blocks": {
+        "topic_nav": {
+          "name": "トピックナビゲーション",
+          "settings": { "menu": { "label": "メニュー" } }
+        },
+        "product_compare": {
+          "name": "商品比較",
+          "settings": {
+            "heading": { "label": "見出し" },
+            "product_list": { "label": "商品" },
+            "collection": { "label": "コレクション", "info": "商品が未選択の場合のフォールバック" },
+            "products_to_show": { "label": "表示する商品数" },
+            "columns": { "label": "列数" },
+            "show_vendor": { "label": "販売元を表示" },
+            "show_badge": { "label": "セールバッジを表示" }
+          }
+        },
+        "description": {
+          "name": "説明",
+          "settings": {
+            "use_collection_description": { "label": "コレクションの説明を使用" },
+            "text": { "label": "カスタムテキスト" }
+          }
+        },
+        "vendor": {
+          "name": "販売元名",
+          "settings": { "text": { "label": "販売元名" } }
+        },
+        "button": {
+          "name": "ボタン",
+          "settings": {
+            "label": { "label": "ラベル" },
+            "link": { "label": "リンク" },
+            "style": { "label": "スタイル", "options": { "primary": "プライマリ", "outline": "アウトライン" } }
+          }
+        },
+        "quick_view": {
+          "name": "クイックビュー",
+          "settings": { "product": { "label": "商品" } }
+        },
+        "store_locator": {
+          "name": "店舗検索",
+          "settings": {
+            "heading": { "label": "見出し" },
+            "link_label": { "label": "リンクラベル" },
+            "link": { "label": "リンク" }
+          }
+        }
+      },
+      "presets": { "collection_overlay": { "name": "コレクションオーバーレイ" } }
+    },
     "collection_list": {
       "name": "注目カテゴリー",
       "settings": {

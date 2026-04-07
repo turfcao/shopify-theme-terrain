@@ -915,6 +915,64 @@
       },
       "presets": { "product_list": { "name": "Product list" } }
     },
+    "collection_overlay": {
+      "name": "Collection overlay",
+      "settings": {
+        "color_scheme": { "label": "Color scheme", "options": { "1": "Scheme 1", "2": "Scheme 2", "3": "Scheme 3" } },
+        "padding_top": { "label": "Top padding" },
+        "padding_bottom": { "label": "Bottom padding" }
+      },
+      "blocks": {
+        "topic_nav": {
+          "name": "Topic navigation",
+          "settings": { "menu": { "label": "Menu" } }
+        },
+        "product_compare": {
+          "name": "Product compare",
+          "settings": {
+            "heading": { "label": "Heading" },
+            "product_list": { "label": "Products" },
+            "collection": { "label": "Collection", "info": "Fallback if no products are selected" },
+            "products_to_show": { "label": "Products to show" },
+            "columns": { "label": "Columns" },
+            "show_vendor": { "label": "Show vendor" },
+            "show_badge": { "label": "Show sale badge" }
+          }
+        },
+        "description": {
+          "name": "Description",
+          "settings": {
+            "use_collection_description": { "label": "Use collection description" },
+            "text": { "label": "Custom text" }
+          }
+        },
+        "vendor": {
+          "name": "Vendor name",
+          "settings": { "text": { "label": "Vendor name" } }
+        },
+        "button": {
+          "name": "Button",
+          "settings": {
+            "label": { "label": "Label" },
+            "link": { "label": "Link" },
+            "style": { "label": "Style", "options": { "primary": "Primary", "outline": "Outline" } }
+          }
+        },
+        "quick_view": {
+          "name": "Quick view",
+          "settings": { "product": { "label": "Product" } }
+        },
+        "store_locator": {
+          "name": "Store locator",
+          "settings": {
+            "heading": { "label": "Heading" },
+            "link_label": { "label": "Link label" },
+            "link": { "label": "Link" }
+          }
+        }
+      },
+      "presets": { "collection_overlay": { "name": "Collection overlay" } }
+    },
     "collection_list": {
       "name": "Featured categories",
       "settings": {

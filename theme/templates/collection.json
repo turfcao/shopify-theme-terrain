@@ -1,9 +1,35 @@
 {
   "sections": {
+    "overlay": {
+      "type": "collection-overlay",
+      "settings": {},
+      "blocks": {
+        "topics": {
+          "type": "topic_nav",
+          "settings": {}
+        },
+        "compare": {
+          "type": "product_compare",
+          "settings": {
+            "products_to_show": 4,
+            "columns": "4",
+            "show_vendor": true,
+            "show_badge": true
+          }
+        },
+        "desc": {
+          "type": "description",
+          "settings": {
+            "use_collection_description": true
+          }
+        }
+      },
+      "block_order": ["topics", "compare", "desc"]
+    },
     "main": {
       "type": "main-collection",
       "settings": {}
     }
   },
-  "order": ["main"]
+  "order": ["overlay", "main"]
 }
