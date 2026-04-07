@@ -68,25 +68,25 @@
         "tab_1",
         "tab_2"
       ]
-    }
-  },
-  "recommendations": {
-    "type": "product-recommendations",
-    "settings": {
-      "heading": "You may also like",
-      "products_to_show": 4,
-      "columns": "4",
-      "color_scheme": "1",
-      "card_style": "bordered"
-    }
-  },
-  "recently_viewed": {
-    "type": "recently-viewed",
-    "settings": {
-      "heading": "Recently viewed",
-      "products_to_show": 5,
-      "columns": "5",
-      "color_scheme": "1"
+    },
+    "recommendations": {
+      "type": "product-recommendations",
+      "settings": {
+        "heading": "You may also like",
+        "products_to_show": 4,
+        "columns": "4",
+        "color_scheme": "1",
+        "card_style": "bordered"
+      }
+    },
+    "recently_viewed": {
+      "type": "recently-viewed",
+      "settings": {
+        "heading": "Recently viewed",
+        "products_to_show": 5,
+        "columns": "5",
+        "color_scheme": "1"
+      }
     }
   },
   "order": [
