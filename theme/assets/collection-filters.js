@@ -1,5 +1,5 @@
 /**
- * UTV Theme — Collection Filters
+ * Terrain — Collection Filters
  *
  * Mobile filter drawer toggle.
  */

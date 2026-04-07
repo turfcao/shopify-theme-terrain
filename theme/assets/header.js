@@ -1,5 +1,5 @@
 /**
- * UTV Theme — Header
+ * Terrain — Header
  *
  * Desktop: mega menu on hover with chevron flip
  * Mobile: drill-down navigation (main → sub with ← back + accordion categories)

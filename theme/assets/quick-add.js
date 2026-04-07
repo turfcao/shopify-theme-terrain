@@ -1,5 +1,5 @@
 /**
- * UTV Theme — Quick Add Modal
+ * Terrain — Quick Add Modal
  *
  * Opens a modal with the product form fetched via Section Rendering API.
  * Variant picker + ATC button, no full page navigation.

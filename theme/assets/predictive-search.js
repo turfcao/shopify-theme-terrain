@@ -1,5 +1,5 @@
 /**
- * UTV Theme — Predictive Search
+ * Terrain — Predictive Search
  *
  * Opens search panel from header icon. Fetches results from Shopify's
  * predictive search API as user types. Debounces input at 300ms.

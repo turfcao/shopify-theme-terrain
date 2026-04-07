@@ -1,5 +1,5 @@
 /**
- * UTV Theme — Cart Drawer
+ * Terrain — Cart Drawer
  *
  * Slide-out cart panel using native <dialog>.
  * Opens on add-to-cart and header cart icon click.

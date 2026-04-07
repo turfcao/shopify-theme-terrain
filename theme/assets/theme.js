@@ -1,5 +1,5 @@
 /**
- * UTV Theme — Entry Point
+ * Terrain — Entry Point
  *
  * Architecture: ES modules + import map (same pattern as Shopify official themes).
  * All code is original.

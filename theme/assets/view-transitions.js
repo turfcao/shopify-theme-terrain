@@ -1,5 +1,5 @@
 /**
- * UTV Theme — View Transitions
+ * Terrain — View Transitions
  *
  * Smooth page-to-page navigation using the View Transitions API.
  * Falls back to normal navigation when unsupported.

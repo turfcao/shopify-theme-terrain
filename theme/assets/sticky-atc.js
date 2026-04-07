@@ -1,5 +1,5 @@
 /**
- * UTV Theme — Sticky Add-to-Cart Bar
+ * Terrain — Sticky Add-to-Cart Bar
  *
  * Shows a fixed bottom bar when the main ATC button scrolls out of view.
  * Uses IntersectionObserver for performant scroll detection.

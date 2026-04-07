@@ -1,5 +1,5 @@
 /**
- * UTV Theme — Cart Page
+ * Terrain — Cart Page
  *
  * Quantity change on the full cart page (/cart).
  */

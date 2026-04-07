@@ -1,5 +1,5 @@
 /**
- * UTV Theme — Product List Carousel
+ * Terrain — Product List Carousel
  */
 
 export function init() {

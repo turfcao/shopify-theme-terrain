@@ -1,5 +1,5 @@
 /**
- * UTV Theme — Product Gallery
+ * Terrain — Product Gallery
  *
  * Carousel  — touch swipe, arrows, dots/counter, thumbnail sync
  * Zoom      — native <dialog>, hi-res images, thumbnail nav, keyboard nav

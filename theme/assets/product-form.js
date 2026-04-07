@@ -1,5 +1,5 @@
 /**
- * UTV Theme — Product Form (AJAX add-to-cart)
+ * Terrain — Product Form (AJAX add-to-cart)
  *
  * Intercepts product forms, posts via AJAX, dispatches events, opens cart drawer.
  */

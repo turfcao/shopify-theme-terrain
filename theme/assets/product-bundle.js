@@ -1,5 +1,5 @@
 /**
- * UTV Theme — Product Bundle
+ * Terrain — Product Bundle
  *
  * Stateful bundle builder: group-based product selection,
  * live summary with discount calculation, batch add-to-cart.

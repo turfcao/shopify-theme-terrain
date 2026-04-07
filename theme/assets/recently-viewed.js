@@ -1,5 +1,5 @@
 /**
- * UTV Theme — Recently Viewed Products
+ * Terrain — Recently Viewed Products
  *
  * Tracks product views in localStorage. Renders cards via Section
  * Rendering API (fetches /recommendations/products?section_id=...).
