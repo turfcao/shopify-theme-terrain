@@ -3,7 +3,7 @@
   {% if section.settings.show_social %}
     <div class="footer__social-mobile">
       <div class="page-width">
-        {% render 'footer-social-icons', block: section %}
+        {% render 'footer-social-icons' %}
       </div>
     </div>
   {% endif %}
@@ -105,7 +105,7 @@
   {% if section.settings.show_social %}
     <div class="footer__social-desktop">
       <div class="page-width">
-        {% render 'footer-social-icons', block: section %}
+        {% render 'footer-social-icons' %}
       </div>
     </div>
   {% endif %}
@@ -121,31 +121,9 @@
       "type": "checkbox",
       "id": "show_social",
       "label": "t:sections.footer.settings.show_social.label",
+      "info": "t:sections.footer.settings.show_social.info",
       "default": true
-    },
-    {
-      "type": "header",
-      "content": "t:sections.footer.headers.social"
-    },
-    { "type": "url", "id": "instagram_url", "label": "t:sections.footer.settings.instagram_url.label" },
-    { "type": "url", "id": "facebook_url", "label": "t:sections.footer.settings.facebook_url.label" },
-    { "type": "url", "id": "youtube_url", "label": "t:sections.footer.settings.youtube_url.label" },
-    { "type": "url", "id": "x_url", "label": "t:sections.footer.settings.x_url.label" },
-    { "type": "url", "id": "tiktok_url", "label": "t:sections.footer.settings.tiktok_url.label" },
-    { "type": "url", "id": "linkedin_url", "label": "t:sections.footer.settings.linkedin_url.label" },
-    { "type": "url", "id": "threads_url", "label": "t:sections.footer.settings.threads_url.label" },
-    { "type": "url", "id": "discord_url", "label": "t:sections.footer.settings.discord_url.label" },
-    { "type": "url", "id": "reddit_url", "label": "t:sections.footer.settings.reddit_url.label" },
-    { "type": "url", "id": "whatsapp_url", "label": "t:sections.footer.settings.whatsapp_url.label" },
-    { "type": "url", "id": "telegram_url", "label": "t:sections.footer.settings.telegram_url.label" },
-    { "type": "url", "id": "pinterest_url", "label": "t:sections.footer.settings.pinterest_url.label" },
-    { "type": "url", "id": "snapchat_url", "label": "t:sections.footer.settings.snapchat_url.label" },
-    { "type": "url", "id": "spotify_url", "label": "t:sections.footer.settings.spotify_url.label" },
-    { "type": "url", "id": "twitch_url", "label": "t:sections.footer.settings.twitch_url.label" },
-    { "type": "url", "id": "signal_url", "label": "t:sections.footer.settings.signal_url.label" },
-    { "type": "url", "id": "mastodon_url", "label": "t:sections.footer.settings.mastodon_url.label" },
-    { "type": "url", "id": "line_url", "label": "t:sections.footer.settings.line_url.label" },
-    { "type": "url", "id": "custom_url", "label": "t:sections.footer.settings.custom_url.label" }
+    }
   ],
   "blocks": [
     {

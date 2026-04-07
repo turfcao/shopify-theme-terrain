@@ -1,14 +1,15 @@
 {%- comment -%}
-  Renders social icons from a block or section's URL settings.
-  Usage: {% render 'footer-social-icons', block: block %}
-         {% render 'footer-social-icons', block: section %}
+  Renders social icons from global theme settings (settings_schema.json).
+  All URLs are read from settings.social_xxx_url.
+  Usage: {% render 'footer-social-icons' %}
 {%- endcomment -%}
 
-{%- assign social_keys = 'instagram_url,facebook_url,youtube_url,x_url,tiktok_url,linkedin_url,threads_url,discord_url,reddit_url,whatsapp_url,telegram_url,pinterest_url,spotify_url,snapchat_url,twitch_url,signal_url,mastodon_url,line_url,custom_url' | split: ',' -%}
+{%- assign social_keys = 'instagram,facebook,youtube,x,tiktok,linkedin,threads,discord,reddit,whatsapp,telegram,pinterest,spotify,snapchat,twitch,signal,mastodon,line,custom' | split: ',' -%}
 
 {%- assign has_any = false -%}
 {%- for key in social_keys -%}
-  {%- if block.settings[key] != blank -%}
+  {%- assign setting_key = 'social_' | append: key | append: '_url' -%}
+  {%- if settings[setting_key] != blank -%}
     {%- assign has_any = true -%}
     {%- break -%}
   {%- endif -%}
@@ -17,10 +18,11 @@
 {%- if has_any -%}
   <div class="social-icons">
     {%- for key in social_keys -%}
-      {%- assign url = block.settings[key] -%}
+      {%- assign setting_key = 'social_' | append: key | append: '_url' -%}
+      {%- assign url = settings[setting_key] -%}
       {%- if url != blank -%}
         {%- liquid
-          assign platform = key | remove: '_url'
+          assign platform = key
           if platform == 'custom'
             assign platform = url | split: '//' | last | remove: 'www.' | split: '.' | first
           endif
