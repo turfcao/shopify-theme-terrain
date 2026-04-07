@@ -18,6 +18,7 @@ import { init as initRecentlyViewed } from '@theme/recently-viewed';
 import { init as initStickyAtc } from '@theme/sticky-atc';
 import { init as initQuickAdd } from '@theme/quick-add';
 import { init as initViewTransitions } from '@theme/view-transitions';
+import { init as initProductBundle } from '@theme/product-bundle';
 
 function init() {
   initHeader();
@@ -32,6 +33,7 @@ function init() {
   initStickyAtc();
   initQuickAdd();
   initViewTransitions();
+  initProductBundle();
 }
 
 onDocumentReady(init);
