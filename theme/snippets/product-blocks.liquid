@@ -80,15 +80,88 @@
             </div>
           {% endif %}
 
+          {%- liquid
+            assign is_preorder = false
+            if settings.preorder_enabled == 'yes'
+              if settings.preorder_product != blank and product.id == settings.preorder_product.id
+                assign is_preorder = true
+              elsif settings.preorder_collection != blank
+                for col in product.collections
+                  if col.id == settings.preorder_collection.id
+                    assign is_preorder = true
+                    break
+                  endif
+                endfor
+              elsif settings.preorder_product == blank and settings.preorder_collection == blank
+                assign is_preorder = true
+              endif
+            elsif settings.preorder_enabled == 'out_of_stock'
+              assign pv = product.selected_or_first_available_variant
+              if pv.inventory_quantity <= 0 and pv.inventory_policy == 'continue'
+                assign is_preorder = true
+              endif
+            endif
+            assign atc_label = 'products.product.add_to_cart' | t
+            if is_preorder
+              assign atc_label = settings.preorder_button_label | default: 'Pre-order'
+            endif
+          -%}
           <button type="submit" class="btn btn-outline btn-full" data-atc-button style="height:3.5rem;margin-bottom:.75rem;letter-spacing:.2em;"
                   data-adding="{{ 'products.product.adding_to_cart' | t }}"
                   data-added="{{ 'products.product.added_to_cart' | t }}"
                   {% unless product.selected_or_first_available_variant.available %}disabled{% endunless %}>
-            {% if product.selected_or_first_available_variant.available %}{{ 'products.product.add_to_cart' | t }}{% else %}{{ 'products.product.sold_out' | t }}{% endif %}
+            {% if product.selected_or_first_available_variant.available %}{{ atc_label }}{% else %}{{ 'products.product.sold_out' | t }}{% endif %}
           </button>
+          {%- if is_preorder and settings.preorder_message != blank -%}
+            <p class="pdp__preorder-msg">{{ settings.preorder_message }}</p>
+          {%- endif -%}
         {% endform %}
 
         {{ form | payment_button }}
+      </div>
+
+    {%- when 'inventory' -%}
+      {%- liquid
+        assign v = product.selected_or_first_available_variant
+        assign threshold = settings.inventory_threshold | default: 4
+        assign custom_in = settings.inventory_in_stock_message
+        assign custom_low = settings.inventory_low_stock_message
+      -%}
+      <div class="pdp__inventory" {{ block.shopify_attributes }}>
+        {%- if v.available == false -%}
+          <span class="pdp__inventory-dot pdp__inventory-dot--out"></span>
+          <span class="pdp__inventory-text pdp__inventory-text--out">{{ 'products.inventory.out_of_stock' | t | default: 'Out of stock' }}</span>
+        {%- elsif v.inventory_management == blank -%}
+          <span class="pdp__inventory-dot pdp__inventory-dot--in"></span>
+          <span class="pdp__inventory-text pdp__inventory-text--in">
+            {%- if custom_in != blank -%}
+              {{ custom_in | replace: '{qty}', '∞' }}
+            {%- else -%}
+              {{ 'products.inventory.in_stock' | t | default: 'In stock' }}
+            {%- endif -%}
+          </span>
+        {%- elsif v.inventory_quantity <= 0 and v.inventory_policy == 'continue' -%}
+          <span class="pdp__inventory-dot pdp__inventory-dot--backorder"></span>
+          <span class="pdp__inventory-text pdp__inventory-text--backorder">{{ 'products.inventory.backorder' | t | default: 'Available on backorder' }}</span>
+        {%- elsif v.inventory_quantity <= threshold -%}
+          <span class="pdp__inventory-dot pdp__inventory-dot--low"></span>
+          <span class="pdp__inventory-text pdp__inventory-text--low">
+            {%- if custom_low != blank -%}
+              {{ custom_low | replace: '{qty}', v.inventory_quantity }}
+            {%- else -%}
+              {{ 'products.inventory.low_stock_count' | t: count: v.inventory_quantity | default: 'Low stock' }}
+            {%- endif -%}
+          </span>
+        {%- else -%}
+          <span class="pdp__inventory-dot pdp__inventory-dot--in"></span>
+          <span class="pdp__inventory-text pdp__inventory-text--in">
+            {%- if custom_in != blank -%}
+              {{ custom_in | replace: '{qty}', v.inventory_quantity }}
+            {%- else -%}
+              {{ 'products.inventory.in_stock' | t | default: 'In stock' }}
+            {%- endif -%}
+          </span>
+        {%- endif -%}
       </div>
 
     {%- when 'trust_badges' -%}
@@ -120,6 +193,73 @@
           {% endif %}
         </div>
       </details>
+
+    {%- when 'social_share' -%}
+      {%- liquid
+        assign share_url = canonical_url | default: request.origin | append: request.path
+        assign share_title = product.title | default: page_title | default: shop.name
+        assign share_image = product.featured_image | image_url: width: 1200
+        assign share_platforms = block.settings.platforms | split: ','
+      -%}
+      <div class="ss__row" {{ block.shopify_attributes }}>
+        {%- if block.settings.heading != blank -%}
+          <p class="ss__heading">{{ block.settings.heading }}</p>
+        {%- endif -%}
+        <div class="ss__list">
+          {%- for raw_platform in share_platforms -%}
+            {%- assign platform = raw_platform | strip -%}
+            {%- if platform == blank -%}{%- continue -%}{%- endif -%}
+
+            {%- liquid
+              assign href = ''
+              case platform
+                when 'facebook'
+                  assign href = 'https://www.facebook.com/sharer/sharer.php?u=' | append: share_url
+                when 'x'
+                  assign href = 'https://twitter.com/intent/tweet?url=' | append: share_url | append: '&text=' | append: share_title | url_encode
+                when 'pinterest'
+                  assign href = 'https://pinterest.com/pin/create/button/?url=' | append: share_url | append: '&media=' | append: share_image | append: '&description=' | append: share_title | url_encode
+                when 'line'
+                  assign href = 'https://social-plugins.line.me/lineit/share?url=' | append: share_url
+                when 'whatsapp'
+                  assign href = 'https://wa.me/?text=' | append: share_title | url_encode | append: '%20' | append: share_url
+                when 'telegram'
+                  assign href = 'https://t.me/share/url?url=' | append: share_url | append: '&text=' | append: share_title | url_encode
+                when 'messenger'
+                  assign href = 'https://www.facebook.com/dialog/send?link=' | append: share_url | append: '&app_id=291494419107518&redirect_uri=' | append: share_url
+                when 'email'
+                  assign href = 'mailto:?subject=' | append: share_title | url_encode | append: '&body=' | append: share_url
+                when 'copy_link'
+                  assign href = '#'
+              endcase
+            -%}
+
+            {%- if href != blank -%}
+              {%- if platform == 'copy_link' -%}
+                <button type="button" class="ss__btn" data-ss-copy="{{ share_url }}" aria-label="{{ 'sections.social_share.copy_link' | t | default: 'Copy link' }}">
+                  <span class="ss__icon">{%- render 'social-svg', platform: platform -%}</span>
+                </button>
+              {%- else -%}
+                <a class="ss__btn" href="{{ href }}" aria-label="{{ platform | capitalize }}" target="_blank" rel="noopener noreferrer">
+                  <span class="ss__icon">{%- render 'social-svg', platform: platform -%}</span>
+                </a>
+              {%- endif -%}
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
+      </div>
+
+      <script>
+        document.addEventListener('click', function(e) {
+          var btn = e.target.closest('[data-ss-copy]');
+          if (!btn) return;
+          e.preventDefault();
+          navigator.clipboard.writeText(btn.getAttribute('data-ss-copy')).then(function() {
+            btn.classList.add('ss__btn--copied');
+            setTimeout(function() { btn.classList.remove('ss__btn--copied'); }, 1500);
+          }).catch(function() {});
+        });
+      </script>
 
     {%- when 'custom_liquid' -%}
       <div {{ block.shopify_attributes }}>

@@ -1,0 +1,259 @@
+{%- comment -%}
+  Social Share — block-based share bar.
+  Each block is a share_item with a platform selector.
+  Share URLs are built from the current page URL and title.
+{%- endcomment -%}
+
+{%- liquid
+  assign scheme = section.settings.color_scheme | default: '1'
+  assign icon_size = section.settings.icon_size | default: 'medium'
+  assign share_url = canonical_url | default: request.origin | append: request.path
+  assign share_title = product.title | default: article.title | default: page_title | default: shop.name
+  assign share_image = product.featured_image | image_url: width: 1200
+-%}
+
+<section class="ss color-scheme-{{ scheme }}"
+         style="padding-top:{{ section.settings.padding_top }}px;padding-bottom:{{ section.settings.padding_bottom }}px;">
+  <div class="page-width">
+
+    {%- if section.blocks.size > 0 -%}
+      <div class="ss__row">
+      {%- if section.settings.heading != blank -%}
+        <p class="ss__heading">{{ section.settings.heading }}</p>
+      {%- endif -%}
+      <div class="ss__list ss__list--{{ icon_size }}">
+        {%- for block in section.blocks -%}
+          {%- liquid
+            assign platform = block.settings.platform
+            assign label = block.settings.label
+            if label == blank
+              assign label = platform | replace: '_', ' ' | capitalize
+              if platform == 'x'
+                assign label = 'X'
+              elsif platform == 'copy_link'
+                assign label = section.settings.copy_label | default: 'Copy link'
+              endif
+            endif
+
+            assign href = ''
+
+            case platform
+              when 'facebook'
+                assign href = 'https://www.facebook.com/sharer/sharer.php?u=' | append: share_url
+              when 'x'
+                assign href = 'https://twitter.com/intent/tweet?url=' | append: share_url | append: '&text=' | append: share_title | url_encode
+              when 'pinterest'
+                assign href = 'https://pinterest.com/pin/create/button/?url=' | append: share_url | append: '&media=' | append: share_image | append: '&description=' | append: share_title | url_encode
+              when 'line'
+                assign href = 'https://social-plugins.line.me/lineit/share?url=' | append: share_url
+              when 'whatsapp'
+                assign href = 'https://wa.me/?text=' | append: share_title | url_encode | append: '%20' | append: share_url
+              when 'telegram'
+                assign href = 'https://t.me/share/url?url=' | append: share_url | append: '&text=' | append: share_title | url_encode
+              when 'messenger'
+                assign href = 'https://www.facebook.com/dialog/send?link=' | append: share_url | append: '&app_id=291494419107518&redirect_uri=' | append: share_url
+              when 'email'
+                assign href = 'mailto:?subject=' | append: share_title | url_encode | append: '&body=' | append: share_url
+              when 'copy_link'
+                assign href = '#'
+              when 'custom'
+                assign href = block.settings.custom_url
+            endcase
+          -%}
+
+          {%- if href != blank -%}
+            <div class="ss__item" {{ block.shopify_attributes }}>
+              {%- if platform == 'copy_link' -%}
+                <button type="button"
+                        class="ss__btn ss__btn--{{ platform }}"
+                        data-ss-copy="{{ share_url }}"
+                        aria-label="{{ label }}">
+                  <span class="ss__icon">{%- render 'social-svg', platform: platform -%}</span>
+                  {%- if section.settings.show_labels -%}
+                    <span class="ss__label" data-ss-copy-label>{{ label }}</span>
+                  {%- endif -%}
+                </button>
+              {%- else -%}
+                <a class="ss__btn ss__btn--{{ platform }}"
+                   href="{{ href }}"
+                   aria-label="{{ label }}"
+                   {% if block.settings.new_tab %}target="_blank" rel="noopener noreferrer"{% endif %}>
+                  <span class="ss__icon">{%- render 'social-svg', platform: platform -%}</span>
+                  {%- if section.settings.show_labels -%}
+                    <span class="ss__label">{{ label }}</span>
+                  {%- endif -%}
+                </a>
+              {%- endif -%}
+            </div>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+      </div>
+    {%- endif -%}
+
+  </div>
+</section>
+
+<script>
+  document.addEventListener('click', function (e) {
+    var btn = e.target.closest('[data-ss-copy]');
+    if (!btn) return;
+    e.preventDefault();
+    var url = btn.getAttribute('data-ss-copy');
+    if (!url) return;
+    navigator.clipboard.writeText(url).then(function () {
+      var label = btn.querySelector('[data-ss-copy-label]');
+      if (label) {
+        var orig = label.textContent;
+        label.textContent = '{{ section.settings.copied_label | default: "Copied!" }}';
+        setTimeout(function () { label.textContent = orig; }, 1500);
+      }
+      btn.classList.add('ss__btn--copied');
+      setTimeout(function () { btn.classList.remove('ss__btn--copied'); }, 1500);
+    }).catch(function () {});
+  });
+</script>
+
+{% schema %}
+{
+  "name": "t:sections.social_share.name",
+  "tag": "section",
+  "class": "section-social-share",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:sections.social_share.settings.heading.label",
+      "default": "Share:"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_labels",
+      "label": "t:sections.social_share.settings.show_labels.label",
+      "default": false
+    },
+    {
+      "type": "select",
+      "id": "icon_size",
+      "label": "t:sections.social_share.settings.icon_size.label",
+      "options": [
+        { "value": "small", "label": "t:sections.social_share.settings.icon_size.options.small" },
+        { "value": "medium", "label": "t:sections.social_share.settings.icon_size.options.medium" },
+        { "value": "large", "label": "t:sections.social_share.settings.icon_size.options.large" }
+      ],
+      "default": "medium"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.social_share.headers.labels"
+    },
+    {
+      "type": "text",
+      "id": "copy_label",
+      "label": "t:sections.social_share.settings.copy_label.label",
+      "default": "Copy link"
+    },
+    {
+      "type": "text",
+      "id": "copied_label",
+      "label": "t:sections.social_share.settings.copied_label.label",
+      "default": "Copied!"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.social_share.headers.style"
+    },
+    {
+      "type": "select",
+      "id": "color_scheme",
+      "label": "t:sections.social_share.settings.color_scheme.label",
+      "options": [
+        { "value": "1", "label": "t:sections.social_share.settings.color_scheme.options.1" },
+        { "value": "2", "label": "t:sections.social_share.settings.color_scheme.options.2" },
+        { "value": "3", "label": "t:sections.social_share.settings.color_scheme.options.3" }
+      ],
+      "default": "1"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "t:sections.social_share.settings.padding_top.label",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 24
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "t:sections.social_share.settings.padding_bottom.label",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 24
+    }
+  ],
+  "max_blocks": 12,
+  "blocks": [
+    {
+      "type": "share_item",
+      "name": "t:sections.social_share.blocks.share_item.name",
+      "settings": [
+        {
+          "type": "select",
+          "id": "platform",
+          "label": "t:sections.social_share.blocks.share_item.settings.platform.label",
+          "options": [
+            { "value": "facebook", "label": "Facebook" },
+            { "value": "x", "label": "X" },
+            { "value": "pinterest", "label": "Pinterest" },
+            { "value": "line", "label": "LINE" },
+            { "value": "whatsapp", "label": "WhatsApp" },
+            { "value": "telegram", "label": "Telegram" },
+            { "value": "messenger", "label": "Messenger" },
+            { "value": "email", "label": "Email" },
+            { "value": "copy_link", "label": "Copy link" },
+            { "value": "custom", "label": "Custom" }
+          ],
+          "default": "line"
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "label": "t:sections.social_share.blocks.share_item.settings.label.label"
+        },
+        {
+          "type": "url",
+          "id": "custom_url",
+          "label": "t:sections.social_share.blocks.share_item.settings.custom_url.label",
+          "info": "t:sections.social_share.blocks.share_item.settings.custom_url.info"
+        },
+        {
+          "type": "checkbox",
+          "id": "new_tab",
+          "label": "t:sections.social_share.blocks.share_item.settings.new_tab.label",
+          "default": true
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.social_share.presets.social_share.name",
+      "blocks": [
+        { "type": "share_item", "settings": { "platform": "line" } },
+        { "type": "share_item", "settings": { "platform": "whatsapp" } },
+        { "type": "share_item", "settings": { "platform": "telegram" } },
+        { "type": "share_item", "settings": { "platform": "messenger" } },
+        { "type": "share_item", "settings": { "platform": "email" } },
+        { "type": "share_item", "settings": { "platform": "copy_link" } },
+        { "type": "share_item", "settings": { "platform": "facebook" } },
+        { "type": "share_item", "settings": { "platform": "x" } },
+        { "type": "share_item", "settings": { "platform": "pinterest" } }
+      ]
+    }
+  ]
+}
+{% endschema %}
