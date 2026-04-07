@@ -1020,6 +1020,37 @@
       },
       "presets": { "deals_related": { "name": "Deals on related products" } }
     },
+    "compare_products": {
+      "name": "Compare with similar items",
+      "settings": {
+        "heading": { "label": "Heading" },
+        "subheading": { "label": "Subheading" },
+        "source": {
+          "label": "Product source",
+          "info": "'Auto-recommendations' only works on product pages",
+          "options": {
+            "product_list": "Manual selection",
+            "collection": "Collection",
+            "recommendations": "Auto-recommendations"
+          }
+        },
+        "product_list": { "label": "Products" },
+        "collection": { "label": "Collection" },
+        "products_to_show": { "label": "Products to show" },
+        "columns": { "label": "Columns" },
+        "show_rating": { "label": "Show rating", "info": "Uses reviews.rating metafield" },
+        "show_variant": { "label": "Show variant name" },
+        "color_scheme": { "label": "Color scheme", "options": { "1": "Scheme 1", "2": "Scheme 2", "3": "Scheme 3" } },
+        "padding_top": { "label": "Top padding" },
+        "padding_bottom": { "label": "Bottom padding" }
+      },
+      "headers": {
+        "source": "Data source",
+        "fields": "Compare fields",
+        "style": "Style"
+      },
+      "presets": { "compare_products": { "name": "Compare with similar items" } }
+    },
     "collection_list": {
       "name": "Featured categories",
       "settings": {

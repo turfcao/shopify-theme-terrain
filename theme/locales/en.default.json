@@ -236,6 +236,19 @@
     "blog_post_date": "Date",
     "blog_post_description": "An excerpt of your blog post's content"
   },
+  "sections": {
+    "compare": {
+      "fields": {
+        "title": "Product",
+        "price": "Price",
+        "vendor": "Brand",
+        "rating": "Rating",
+        "description": "Description",
+        "variant": "Variant"
+      },
+      "view_detail": "View detail"
+    }
+  },
   "password": {
     "days": "Days",
     "hours": "Hours",

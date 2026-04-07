@@ -1,0 +1,89 @@
+{%- comment -%}
+  Product comparison card with fixed attribute rows.
+  @param product       — product object
+  @param show_rating   — show star rating (boolean)
+  @param show_variant  — show variant name (boolean)
+{%- endcomment -%}
+
+<div class="cmp-card">
+  <a href="{{ product.url }}" class="cmp-card__media">
+    {%- if product.featured_image -%}
+      {{ product.featured_image | image_url: width: 400 | image_tag: loading: 'lazy', class: 'cmp-card__img', sizes: '(min-width: 1024px) 20vw, 40vw' }}
+    {%- else -%}
+      <div class="cmp-card__placeholder">
+        <svg width="40" height="40" fill="none" stroke="currentColor" stroke-width="1" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="2"/><circle cx="8" cy="8" r="2"/><path d="M21 15l-5-5L5 21"/></svg>
+      </div>
+    {%- endif -%}
+  </a>
+
+  <div class="cmp-card__rows">
+    {%- comment -%} Title {%- endcomment -%}
+    <div class="cmp-card__row">
+      <span class="cmp-card__label">{{ 'sections.compare.fields.title' | t }}</span>
+      <a href="{{ product.url }}" class="cmp-card__value cmp-card__value--title">{{ product.title }}</a>
+    </div>
+
+    {%- comment -%} Price {%- endcomment -%}
+    <div class="cmp-card__row">
+      <span class="cmp-card__label">{{ 'sections.compare.fields.price' | t }}</span>
+      <span class="cmp-card__value cmp-card__value--price">
+        {{ product.price | money }}
+        {%- if product.compare_at_price > product.price -%}
+          <s class="cmp-card__compare-price">{{ product.compare_at_price | money }}</s>
+        {%- endif -%}
+      </span>
+    </div>
+
+    {%- comment -%} Vendor {%- endcomment -%}
+    {%- if product.vendor != blank -%}
+      <div class="cmp-card__row">
+        <span class="cmp-card__label">{{ 'sections.compare.fields.vendor' | t }}</span>
+        <span class="cmp-card__value">{{ product.vendor }}</span>
+      </div>
+    {%- endif -%}
+
+    {%- comment -%} Rating (from metafield if available) {%- endcomment -%}
+    {%- if show_rating -%}
+      <div class="cmp-card__row">
+        <span class="cmp-card__label">{{ 'sections.compare.fields.rating' | t }}</span>
+        <span class="cmp-card__value">
+          {%- if product.metafields.reviews.rating.value -%}
+            {%- assign rating_value = product.metafields.reviews.rating.value | round: 1 -%}
+            <span class="cmp-card__stars">
+              {%- for i in (1..5) -%}
+                {%- if i <= rating_value -%}
+                  <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                {%- else -%}
+                  <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                {%- endif -%}
+              {%- endfor -%}
+              <span class="cmp-card__rating-num">{{ rating_value }}</span>
+            </span>
+          {%- else -%}
+            <span class="cmp-card__na">—</span>
+          {%- endif -%}
+        </span>
+      </div>
+    {%- endif -%}
+
+    {%- comment -%} Description {%- endcomment -%}
+    {%- if product.description != blank -%}
+      <div class="cmp-card__row cmp-card__row--desc">
+        <span class="cmp-card__label">{{ 'sections.compare.fields.description' | t }}</span>
+        <span class="cmp-card__value cmp-card__value--desc">{{ product.description | strip_html | truncate: 120 }}</span>
+      </div>
+    {%- endif -%}
+
+    {%- comment -%} Variant name {%- endcomment -%}
+    {%- if show_variant -%}
+      <div class="cmp-card__row">
+        <span class="cmp-card__label">{{ 'sections.compare.fields.variant' | t }}</span>
+        <span class="cmp-card__value">{{ product.selected_or_first_available_variant.title }}</span>
+      </div>
+    {%- endif -%}
+  </div>
+
+  <div class="cmp-card__footer">
+    <a href="{{ product.url }}" class="btn btn-outline cmp-card__btn">{{ 'sections.compare.view_detail' | t }}</a>
+  </div>
+</div>

@@ -1,0 +1,199 @@
+{%- comment -%}
+  Compare with Similar Items — structured product comparison.
+  Fixed attribute rows for side-by-side decision making.
+{%- endcomment -%}
+
+{%- liquid
+  assign scheme = section.settings.color_scheme | default: '1'
+  assign source = section.settings.source
+  assign limit = section.settings.products_to_show
+  assign cols = section.settings.columns | default: '4'
+-%}
+
+<section class="compare color-scheme-{{ scheme }}"
+         style="padding-top:{{ section.settings.padding_top }}px;padding-bottom:{{ section.settings.padding_bottom }}px;">
+  <div class="page-width">
+
+    {%- if section.settings.heading != blank -%}
+      <h2 class="compare__heading">{{ section.settings.heading }}</h2>
+    {%- endif -%}
+    {%- if section.settings.subheading != blank -%}
+      <p class="compare__subheading">{{ section.settings.subheading }}</p>
+    {%- endif -%}
+
+    <div class="compare__grid" style="--cmp-cols:{{ cols }};">
+
+      {%- comment -%} Source: manual product list {%- endcomment -%}
+      {%- if source == 'product_list' and section.settings.product_list != blank -%}
+        {%- for product in section.settings.product_list -%}
+          {%- render 'compare-card',
+              product: product,
+              show_rating: section.settings.show_rating,
+              show_variant: section.settings.show_variant -%}
+        {%- endfor -%}
+
+      {%- comment -%} Source: collection {%- endcomment -%}
+      {%- elsif source == 'collection' -%}
+        {%- assign cmp_collection = collections[section.settings.collection] -%}
+        {%- for product in cmp_collection.products limit: limit -%}
+          {%- render 'compare-card',
+              product: product,
+              show_rating: section.settings.show_rating,
+              show_variant: section.settings.show_variant -%}
+        {%- endfor -%}
+
+      {%- comment -%} Source: auto-recommendations (product pages) {%- endcomment -%}
+      {%- elsif source == 'recommendations' and recommendations.performed -%}
+        {%- for product in recommendations.products limit: limit -%}
+          {%- render 'compare-card',
+              product: product,
+              show_rating: section.settings.show_rating,
+              show_variant: section.settings.show_variant -%}
+        {%- endfor -%}
+
+      {%- comment -%} Placeholders {%- endcomment -%}
+      {%- else -%}
+        {%- for i in (1..4) -%}
+          <div class="cmp-card">
+            <div class="cmp-card__media"><div class="cmp-card__placeholder"><svg width="40" height="40" fill="none" stroke="#d1d5db" stroke-width="1" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="2"/></svg></div></div>
+            <div class="cmp-card__rows">
+              {%- for j in (1..5) -%}
+                <div class="cmp-card__row">
+                  <span class="cmp-card__label"><span style="display:inline-block;height:.625rem;width:3rem;background:rgba(128,128,128,.12);border-radius:.25rem;"></span></span>
+                  <span class="cmp-card__value"><span style="display:inline-block;height:.75rem;width:5rem;background:rgba(128,128,128,.15);border-radius:.25rem;"></span></span>
+                </div>
+              {%- endfor -%}
+            </div>
+            <div class="cmp-card__footer"><span class="btn btn-outline cmp-card__btn" style="opacity:.3;">View detail</span></div>
+          </div>
+        {%- endfor -%}
+      {%- endif -%}
+
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.compare_products.name",
+  "tag": "section",
+  "class": "section-compare-products",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:sections.compare_products.settings.heading.label",
+      "default": "Compare with similar items"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "t:sections.compare_products.settings.subheading.label"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.compare_products.headers.source"
+    },
+    {
+      "type": "select",
+      "id": "source",
+      "label": "t:sections.compare_products.settings.source.label",
+      "options": [
+        { "value": "product_list", "label": "t:sections.compare_products.settings.source.options.product_list" },
+        { "value": "collection", "label": "t:sections.compare_products.settings.source.options.collection" },
+        { "value": "recommendations", "label": "t:sections.compare_products.settings.source.options.recommendations" }
+      ],
+      "default": "collection",
+      "info": "t:sections.compare_products.settings.source.info"
+    },
+    {
+      "type": "product_list",
+      "id": "product_list",
+      "label": "t:sections.compare_products.settings.product_list.label",
+      "limit": 6
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "t:sections.compare_products.settings.collection.label"
+    },
+    {
+      "type": "range",
+      "id": "products_to_show",
+      "label": "t:sections.compare_products.settings.products_to_show.label",
+      "min": 2,
+      "max": 6,
+      "step": 1,
+      "default": 4
+    },
+    {
+      "type": "select",
+      "id": "columns",
+      "label": "t:sections.compare_products.settings.columns.label",
+      "options": [
+        { "value": "2", "label": "2" },
+        { "value": "3", "label": "3" },
+        { "value": "4", "label": "4" }
+      ],
+      "default": "4"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.compare_products.headers.fields"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_rating",
+      "label": "t:sections.compare_products.settings.show_rating.label",
+      "default": true,
+      "info": "t:sections.compare_products.settings.show_rating.info"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_variant",
+      "label": "t:sections.compare_products.settings.show_variant.label",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "t:sections.compare_products.headers.style"
+    },
+    {
+      "type": "select",
+      "id": "color_scheme",
+      "label": "t:sections.compare_products.settings.color_scheme.label",
+      "options": [
+        { "value": "1", "label": "t:sections.compare_products.settings.color_scheme.options.1" },
+        { "value": "2", "label": "t:sections.compare_products.settings.color_scheme.options.2" },
+        { "value": "3", "label": "t:sections.compare_products.settings.color_scheme.options.3" }
+      ],
+      "default": "1"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "t:sections.compare_products.settings.padding_top.label",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 48
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "t:sections.compare_products.settings.padding_bottom.label",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 48
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.compare_products.presets.compare_products.name"
+    }
+  ]
+}
+{% endschema %}

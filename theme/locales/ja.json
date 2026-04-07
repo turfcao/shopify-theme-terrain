@@ -288,6 +288,19 @@
     "blog_post_date": "日付",
     "blog_post_description": "ブログ記事の内容の抜粋"
   },
+  "sections": {
+    "compare": {
+      "fields": {
+        "title": "商品名",
+        "price": "価格",
+        "vendor": "ブランド",
+        "rating": "評価",
+        "description": "説明",
+        "variant": "バリエーション"
+      },
+      "view_detail": "詳細を見る"
+    }
+  },
   "password": {
     "days": "日",
     "hours": "時間",
